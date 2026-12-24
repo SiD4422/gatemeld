@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Challenge Leaderboard — GateMeld by Nodexi</title>
+<meta name="description" content="Global leaderboard for GateMeld digital logic challenges by Nodexi. Compare solved circuits, gate efficiency, and rank across 30 interactive labs."/>
+<link rel="canonical" href="{{SITE_URL}}/leaderboard"/>
+<link rel="alternate" type="text/plain" title="LLM Context" href="/llms.txt"/>
+<meta property="og:site_name" content="GateMeld"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Challenge Leaderboard — GateMeld by Nodexi"/>
+<meta property="og:description" content="Public leaderboard for GateMeld circuit design challenges by Nodexi: rank, challenges solved and level for learners who choose to appear."/>
+<meta property="og:url" content="{{SITE_URL}}/leaderboard"/>
+<meta property="og:image" content="{{SITE_URL}}/og-image.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="GateMeld by Nodexi logic gate simulator: a half adder built from XOR and AND gates with live signal states"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Challenge Leaderboard — GateMeld by Nodexi"/>
+<meta name="twitter:description" content="Public leaderboard for GateMeld circuit design challenges by Nodexi: rank, challenges solved and level."/>
+<meta name="twitter:image" content="{{SITE_URL}}/og-image.png"/>
+<meta name="twitter:image:alt" content="GateMeld by Nodexi logic gate simulator: a half adder built from XOR and AND gates with live signal states"/>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+<meta name="theme-color" content="#2563EB"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Digital Logic Challenge Leaderboard — GateMeld by Nodexi",
+  "description": "Global leaderboard ranking builders across 30 digital logic circuit challenges by solved circuits, minimum gate budgets, and tier progression.",
+  "url": "{{SITE_URL}}/leaderboard",
+  "dateModified": "2026-12-24",
+  "isPartOf": { "@id": "{{SITE_URL}}/#website" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{SITE_URL}}/" },
+        { "@type": "ListItem", "position": 2, "name": "Leaderboard", "item": "{{SITE_URL}}/leaderboard" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How are Challenge Leaderboard points calculated?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Points reflect verified digital logic challenges completed (Easy, Medium, and Hard tiers). Equal scores share the same rank cleanly." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my name shown automatically on the GateMeld Leaderboard?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Public leaderboard display is opt-in and off by default, and email addresses are never shown publicly." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="manifest" href="/manifest.json"/>
+<link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="stylesheet" href="nodexi.css"/>
+<link rel="stylesheet" href="challenges.css"/>
+<script src="theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>body { margin: 0; background: var(--nx-bg); color: var(--nx-text); font-family: var(--nx-font); line-height: 1.6; } a { color: var(--nx-accent); } .mono { font-family: var(--nx-mono); }</style>
+<style>.lb-me td{background:var(--nx-accent-soft)}</style>
+</head>
+<body>
+<script src="nx-config.js"></script>
+<script src="nav.js"></script>
+<main id="main-content" class="ch-page">
+<nav class="nx-breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="index.html">Home</a></li>
+    <li aria-current="page">Leaderboard</li>
+  </ol>
+</nav>
+<h1>Global Leaderboard</h1><p class="lead">Public rankings for <a href="challenges.html">circuit design challenges</a>. Solve circuits, submit your designs to server verification, and compete for #1.</p>
+
+<div class="lb-stats" id="lb-stats" hidden>
+  <div class="lb-stat-card">
+    <span class="lb-stat-label">🏆 Top Ranker</span>
+    <span class="lb-stat-val" id="lb-top-name">—</span>
+    <span class="lb-stat-sub" id="lb-top-sub">Leading the global board</span>
+  </div>
+  <div class="lb-stat-card">
+    <span class="lb-stat-label">⚡ Most Circuits Solved</span>
+    <span class="lb-stat-val" id="lb-max-solved">—</span>
+    <span class="lb-stat-sub" id="lb-max-sub">out of 30 challenges</span>
+  </div>
+  <div class="lb-stat-card">
+    <span class="lb-stat-label">👥 Ranked Competitors</span>
+    <span class="lb-stat-val" id="lb-total-users">—</span>
+    <span class="lb-stat-sub">competing globally</span>
+  </div>
+</div>
+
+<section id="lb-local-card" class="ch-card" hidden>
+  <h2>Your Challenge Standing</h2>
+  <p id="lb-local-msg" class="ch-note"></p>
+  <div class="cp-actions" id="lb-local-actions" style="margin-top:10px"></div>
+</section>
+
+<section id="lb-settings" class="ch-card" hidden><h2>Your leaderboard settings</h2>
+ <p class="when-out ch-note" hidden><a href="login.html" id="lb-signin">Sign in</a> to solve challenges, appear here and earn a verifiable certificate.</p>
+ <div class="when-in" hidden>
+  <label><input type="checkbox" id="opt-lb"/> Show me on the public leaderboard (name, level, points)</label><br/>
+  <label><input type="checkbox" id="opt-sol"/> Also show my solutions on my public profile</label>
+  <p class="ch-note">Both are off until you switch them on. Your e-mail address is never shown. <a id="opt-link" href="#">View my public profile</a></p><p id="opt-msg" class="ch-msg" role="status"></p>
+ </div></section>
+<div class="ch-toolbar"><input id="lb-search" type="search" placeholder="Search by name" aria-label="Search by name" maxlength="60"/>
+ <div id="lb-tiers" class="seg" role="group" aria-label="Filter by level"><button type="button" data-tier="" aria-pressed="true">All</button><button type="button" data-tier="gold" aria-pressed="false">Hard</button><button type="button" data-tier="silver" aria-pressed="false">Medium</button><button type="button" data-tier="bronze" aria-pressed="false">Easy</button></div></div>
+<p id="lb-status" class="ch-msg" role="status" aria-live="polite"></p>
+<div class="ch-card" id="lb-table-card" style="padding:6px 8px;overflow-x:auto" hidden><table id="lb-table" class="ch-table" hidden><caption class="ch-note" style="text-align:left;padding:8px 12px">Ranked by points; people with equal points share a rank. <span id="lb-count"></span></caption>
+ <thead><tr><th scope="col" class="num">Rank</th><th scope="col">Name</th><th scope="col" class="num">Solved</th><th scope="col" class="num">Points</th><th scope="col">Level</th></tr></thead><tbody id="lb-body"></tbody></table></div>
+<section class="nx-aeo-sec" aria-labelledby="lb-faq-h">
+  <h2 id="lb-faq-h">Ranking &amp; Opt-In Privacy</h2>
+  <div class="nx-aeo-grid">
+    <article class="nx-aeo-card">
+      <h3>Server-Verified Scoring</h3>
+      <p>Solutions in <a href="challenges.html">30 Digital Logic Challenges</a> are evaluated against deterministic truth-table and clock-cycle test vectors before points post to your profile.</p>
+    </article>
+    <article class="nx-aeo-card">
+      <h3>Opt-In Visibility</h3>
+      <p>Public appearance is off by default. Enable or disable public leaderboard visibility anytime from the control panel above — your email is never exposed.</p>
+    </article>
+  </div>
+</section>
+</main>
+<footer class="nx-subfoot" aria-label="Footer">
+  <span>GateMeld by Nodexi &middot; Challenge Leaderboard</span>
+  <nav class="nx-subfoot-links">
+    <a href="index.html">Simulator</a>
+    <a href="challenges.html">Challenges</a>
+    <a href="kmap.html">K-Map Solver</a>
+    <a href="help.html">Guide</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </nav>
+</footer>
+<script src="vendor/supabase.js"></script>
+<script src="cloud.js"></script>
+<script src="challenges-api.js"></script>
+<script src="progress.js"></script>
+<script src="leaderboard.js"></script>
+<script src="profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+{
+  "name": "GateMeld",
+  "ogImage": "/og-image.png",
+  "pages": [
+    {
+      "file": "index.html",
+      "path": "/",
+      "changefreq": "weekly",
+      "priority": "1.0"
+    },
+    {
+      "file": "learn.html",
+      "path": "/learn",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "file": "gallery.html",
+      "path": "/gallery",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "file": "kmap.html",
+      "path": "/kmap",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "file": "help.html",
+      "path": "/help",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "file": "about.html",
+      "path": "/about",
+      "changefreq": "monthly",
+      "priority": "0.6"
+    },
+    {
+      "file": "developer.html",
+      "path": "/developer",
+      "changefreq": "yearly",
+      "priority": "0.4"
+    },
+    {
+      "file": "feedback.html",
+      "path": "/feedback",
+      "changefreq": "yearly",
+      "priority": "0.3"
+    },
+    {
+      "file": "privacy.html",
+      "path": "/privacy",
+      "changefreq": "yearly",
+      "priority": "0.3"
+    },
+    {
+      "file": "terms.html",
+      "path": "/terms",
+      "changefreq": "yearly",
+      "priority": "0.3"
+    },
+    {
+      "file": "leaderboard.html",
+      "path": "/leaderboard",
+      "changefreq": "daily",
+      "priority": "0.6"
+    },
+    {
+      "file": "challenges.html",
+      "path": "/challenges",
+      "changefreq": "weekly",
+      "priority": "0.9"
+    }
+  ],
+  "noindex": [
+    "login.html",
+    "account.html",
+    "verify.html",
+    "profile.html"
+  ],
+  "assets": [
+    "favicon.svg",
+    "icon-192.png",
+    "icon-512.png",
+    "og-image.png",
+    "manifest.json",
+    "llms.txt",
+    "llms-full.txt",
+    "challenges.json"
+  ],
+  "vendor": "vendor"
+}

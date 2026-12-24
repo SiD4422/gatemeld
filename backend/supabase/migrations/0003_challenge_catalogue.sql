@@ -1,0 +1,35 @@
+-- GENERATED from challenges.json by scripts/gen-challenge-sql.mjs — do not edit by hand. Re-run it and apply the new file when challenges change.
+insert into public.challenges (id, title, tier, points, position) values
+  ('half-adder', 'Half Adder', 'bronze', 10, 1),
+  ('xor-nand', 'XOR from NAND gates', 'bronze', 10, 2),
+  ('mux2-nand', '2:1 Multiplexer with NAND only', 'bronze', 10, 3),
+  ('majority3', 'Majority Vote (3 inputs)', 'bronze', 10, 4),
+  ('full-subtractor', 'Full Subtractor', 'bronze', 10, 5),
+  ('bcd-excess3', 'BCD to Excess-3 Converter', 'bronze', 10, 6),
+  ('mux4', '4:1 Multiplexer', 'silver', 25, 7),
+  ('comparator1', '1-bit Magnitude Comparator', 'silver', 25, 8),
+  ('decoder2to4', '2-to-4 Decoder', 'silver', 25, 9),
+  ('counter2-t', '2-bit Synchronous Up-Counter (T flip-flops)', 'silver', 25, 10),
+  ('jk-from-d', 'JK Flip-Flop from a D Flip-Flop', 'silver', 25, 11),
+  ('seq-1011', 'Sequence Detector 1011 (non-overlapping)', 'silver', 25, 12),
+  ('budget-xor-and', 'Gate Budget: (A XOR B)·(C XOR D)', 'gold', 50, 13),
+  ('budget-hidden', 'Gate Budget: the hidden simplification', 'gold', 50, 14),
+  ('cla4', '4-bit Carry-Lookahead Carries', 'gold', 50, 15),
+  ('mod5-counter', 'Synchronous Mod-5 Counter', 'gold', 50, 16),
+  ('serial-adder', 'Serial Adder', 'gold', 50, 17),
+  ('div3-50', 'Divide-by-3 Clock with 50% Duty Cycle', 'gold', 50, 18),
+  ('rca4', '4-bit Ripple-Carry Adder', 'gold', 50, 19),
+  ('mult2', '2-bit Binary Multiplier', 'gold', 50, 20),
+  ('comp4', '4-bit Magnitude Comparator', 'gold', 50, 21),
+  ('gray2bin', '4-bit Gray Code to Binary', 'gold', 50, 22),
+  ('bin2gray', '4-bit Binary to Gray Code', 'gold', 50, 23),
+  ('alu1', '1-bit ALU Slice', 'gold', 50, 24),
+  ('parity4', '4-bit Odd Parity Generator', 'silver', 25, 25),
+  ('prio3', '3-to-2 Priority Encoder', 'silver', 25, 26),
+  ('mod6-counter', 'Synchronous Mod-6 Counter', 'gold', 50, 27),
+  ('johnson3', '3-bit Johnson (Twisted Ring) Counter', 'gold', 50, 28),
+  ('and-nor', 'AND Gate from NOR Gates Only', 'bronze', 10, 29),
+  ('johnson4', '4-bit Johnson Counter', 'gold', 50, 30)
+on conflict (id) do update set title = excluded.title, tier = excluded.tier, points = excluded.points, position = excluded.position;
+-- challenges that no longer exist in challenges.json are NOT deleted here (people may already have solved them); remove them deliberately if needed.
+select public.refresh_profile_progress(id) from public.profiles;   -- tiers depend on the total number of challenges

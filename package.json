@@ -1,5 +1,22 @@
 {
-  "dependencies": {
-    "cheerio": "^1.2.0"
+  "name": "gatemeld-logic-simulator",
+  "private": true,
+  "version": "2.0.0",
+  "description": "GateMeld by Nodexi — Digital logic gate simulator, K-Map solver, 30 automated challenges & 9-language code export",
+  "scripts": {
+    "start": "python serve.py",
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/build.mjs",
+    "build:prod": "node scripts/build.mjs --require-site-url",
+    "test": "node tests/engine.test.js && node tests/boolparser.test.js && node tests/routes.test.js && node tests/expr.test.js && node tests/circuit.test.js && node tests/subcircuit.test.js && node tests/deeplink.test.js && node tests/cloudsync.test.js && node tests/progress.test.js && node tests/challenges.test.mjs && node scripts/gen-challenge-sql.mjs --check && node scripts/sync-functions.mjs --check && node tests/codegen.test.js && node tests/codegen.exec.test.js && node tests/build.test.js",
+    "test:ui": "python3 tests/ui.smoke.py && python3 tests/ui.deeplink.py && python3 tests/ui.touch.py && python3 tests/feedback.test.py && python3 tests/ui.export.py && python3 tests/ui.leaks.py",
+    "test:dist": "npm run build && NX_ROOT=dist NX_VERCEL_JSON=vercel.json python3 tests/ui.smoke.py && NX_ROOT=dist NX_VERCEL_JSON=vercel.json python3 tests/ui.deeplink.py",
+    "test:all": "npm run check && npm test && npm run test:db && npm run test:server && npm run test:ui && npm run test:cloud",
+    "test:update-golden": "node tests/engine.test.js --update",
+    "test:db": "bash tests/db/run.sh",
+    "test:cloud": "python3 tests/cloud.e2e.py && python3 tests/challenges.e2e.py",
+    "test:server": "node tests/function.test.mjs && python3 tests/cert.test.py",
+    "gen:challenges": "node scripts/gen-challenges.mjs && node scripts/gen-challenge-sql.mjs && node scripts/sync-functions.mjs",
+    "sync:functions": "node scripts/sync-functions.mjs"
   }
 }

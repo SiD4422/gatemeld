@@ -1,0 +1,193 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>30 Logic Design Challenges — GateMeld by Nodexi</title>
+<meta name="description" content="Master digital logic with 30 auto-graded circuit challenges from basic gates to ALU slices and counters. Real-time test vectors and certificates."/>
+<link rel="canonical" href="{{SITE_URL}}/challenges"/>
+<link rel="alternate" type="text/plain" title="LLM Context" href="/llms.txt"/>
+<meta property="og:site_name" content="GateMeld"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="30 Logic Design Challenges — GateMeld by Nodexi"/>
+<meta property="og:description" content="Solve 30 interactive digital logic design challenges in GateMeld by Nodexi — from basic gates and ripple-carry adders to 1-bit ALU slices and Johnson counters."/>
+<meta property="og:url" content="{{SITE_URL}}/challenges"/>
+<meta property="og:image" content="{{SITE_URL}}/og-image.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="GateMeld by Nodexi digital logic gate simulator: a half adder built from XOR and AND gates with live signal states"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="30 Logic Design Challenges — GateMeld by Nodexi"/>
+<meta name="twitter:description" content="Solve 30 interactive digital logic design challenges in GateMeld by Nodexi — from basic gates and ripple-carry adders to 1-bit ALU slices and Johnson counters."/>
+<meta name="twitter:image" content="{{SITE_URL}}/og-image.png"/>
+<meta name="twitter:image:alt" content="GateMeld by Nodexi digital logic gate simulator: a half adder built from XOR and AND gates with live signal states"/>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+<meta name="keywords" content="GateMeld, Nodexi, digital logic challenges, circuit challenges, leetcode for circuits, ripple carry adder, carry lookahead adder, alu slice, johnson counter, digital electronics test, verifiable certificate, logic gate simulator"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "GateMeld Digital Logic Circuit Design Challenges",
+  "description": "30 interactive digital electronics challenges with automated test vectors covering combinational logic, arithmetic circuits, code converters, and sequential finite state machines.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Nodexi"
+  },
+  "url": "{{SITE_URL}}/challenges",
+  "dateModified": "2026-12-24",
+  "isAccessibleForFree": true,
+  "isPartOf": { "@id": "{{SITE_URL}}/#website" },
+  "educationalLevel": "Beginner to Advanced",
+  "interactivityType": "active",
+  "teaches": "Digital logic gate design, Boolean algebra, arithmetic circuits, flip-flops, sequential counters, and finite state machines"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How are GateMeld digital logic challenges graded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every challenge runs an automated multi-vector test bench directly in your browser across combinational truth tables and sequential clock cycles, verifying every output bit before awarding completion and tier progress (7 Easy, 8 Medium, 15 Hard)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I solve GateMeld circuit challenges offline without creating an account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All 30 challenges, automated test vectors, and progress tracking run locally in your browser and offline once GateMeld is cached or installed as a PWA."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{SITE_URL}}/" },
+        { "@type": "ListItem", "position": 2, "name": "Challenges", "item": "{{SITE_URL}}/challenges" }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "{{SITE_URL}}/#organization",
+      "name": "Nodexi",
+      "url": "{{SITE_URL}}/"
+    }
+  ]
+}
+</script>
+<meta name="theme-color" content="#2563EB"/>
+<link rel="manifest" href="/manifest.json"/>
+<link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="stylesheet" href="nodexi.css"/>
+<link rel="stylesheet" href="challenges.css"/>
+<script src="theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>body { margin: 0; background: var(--nx-bg); color: var(--nx-text); font-family: var(--nx-font); line-height: 1.6; } a { color: var(--nx-accent); } .mono { font-family: var(--nx-mono); }</style>
+</head>
+<body>
+<script src="nx-config.js"></script>
+<script src="nav.js"></script>
+<main id="main-content" class="cp">
+<nav class="nx-breadcrumb" aria-label="Breadcrumb" style="margin:0 0 8px">
+  <ol>
+    <li><a href="index.html">Home</a></li>
+    <li aria-current="page">Challenges</li>
+  </ol>
+</nav>
+<header class="ch-head-bar">
+  <h1>30 Digital Logic Circuit Challenges</h1>
+  <p>GateMeld by Nodexi — 7 Easy · 8 Medium · 15 Hard · Automated test-bench verification</p>
+</header>
+<div id="cp-guest" class="nx-banner" hidden></div>
+<div class="cp-grid">
+ <section class="cp-left" aria-label="Challenges">
+  <div class="ch-card"><h2>Your progress</h2>
+   <p id="cp-count" class="cp-sum" style="margin:0"></p><div class="cp-bar" aria-hidden="true"><i id="cp-bar" style="width:0%"></i></div>
+   <p style="margin:6px 0"><span id="cp-tier"></span> <span id="cp-next" class="ch-note"></span></p>
+   <div id="cp-certs" class="cp-certs"></div><p id="cp-cert-msg" class="ch-msg" role="status"></p>
+   <p class="ch-note"><a href="leaderboard.html">Leaderboard</a> · <a href="verify.html">Verify a certificate</a></p></div>
+   <div class="ch-card"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;"><h2 style="margin:0">Challenges</h2><button type="button" class="nx-btn" id="cp-custom-btn" style="min-height:28px;padding:0 10px;font-size:12px">+ Custom Lab</button></div>
+    <div id="cp-tiers" class="seg" role="group" aria-label="Filter by level"><button type="button" data-tier="" aria-pressed="true">All (30)</button><button type="button" data-tier="bronze" aria-pressed="false">Easy (7)</button><button type="button" data-tier="silver" aria-pressed="false">Medium (8)</button><button type="button" data-tier="gold" aria-pressed="false">Hard (15)</button></div>
+    <div class="cp-seq-box">
+      <label title="Solve challenges in order, unlocking the next challenge as you complete each one"><input type="checkbox" id="cp-seq-mode" checked/> <span>Sequential unlock</span></label>
+      <span id="cp-unlocked-count"></span>
+    </div>
+    <ul id="cp-list" class="cp-list"></ul>
+    <nav class="nx-sr-only" aria-label="Index of Circuit Challenges">
+      <h3>All 30 Interactive Challenges</h3>
+      <ol>
+        <li id="half-adder"><a href="#half-adder">Half Adder</a> — Arithmetic design with XOR and AND gates.</li>
+        <li id="xor-nand"><a href="#xor-nand">XOR from NAND gates</a> — Universal NAND logic synthesis.</li>
+        <li id="mux2-nand"><a href="#mux2-nand">2:1 Multiplexer with NAND only</a> — Universal gate multiplexer.</li>
+        <li id="majority3"><a href="#majority3">Majority Vote (3 inputs)</a> — 3-input voting circuit logic.</li>
+        <li id="full-subtractor"><a href="#full-subtractor">Full Subtractor</a> — Binary subtraction with borrow in and borrow out.</li>
+        <li id="bcd-excess3"><a href="#bcd-excess3">BCD to Excess-3 Converter</a> — Code conversion arithmetic logic.</li>
+        <li id="mux4"><a href="#mux4">4:1 Multiplexer</a> — 4-channel data selector with dual select lines.</li>
+        <li id="comparator1"><a href="#comparator1">1-bit Magnitude Comparator</a> — Greater than, equal, and less than flags.</li>
+        <li id="decoder2to4"><a href="#decoder2to4">2-to-4 Decoder</a> — Active-high binary address decoding.</li>
+        <li id="counter2-t"><a href="#counter2-t">2-bit Synchronous Up-Counter</a> — T flip-flop synchronous counting.</li>
+        <li id="jk-from-d"><a href="#jk-from-d">JK Flip-Flop from a D Flip-Flop</a> — Flip-flop conversion using excitation logic.</li>
+        <li id="seq-1011"><a href="#seq-1011">Sequence Detector 1011</a> — Non-overlapping synchronous finite state machine.</li>
+        <li id="budget-xor-and"><a href="#budget-xor-and">Gate Budget: (A XOR B)·(C XOR D)</a> — Logic gate minimization.</li>
+        <li id="budget-hidden"><a href="#budget-hidden">Gate Budget: Hidden Simplification</a> — Optimal Boolean reduction.</li>
+        <li id="cla4"><a href="#cla4">4-bit Carry-Lookahead Carries</a> — Fast carry generator circuits.</li>
+        <li id="mod5-counter"><a href="#mod5-counter">Synchronous Mod-5 Counter</a> — Sequential modulo counter with state reset.</li>
+        <li id="serial-adder"><a href="#serial-adder">Serial Adder</a> — Single full adder with D flip-flop carry storage.</li>
+        <li id="div3-50"><a href="#div3-50">Divide-by-3 Clock with 50% Duty Cycle</a> — Dual-edge clock frequency divider.</li>
+        <li id="rca4"><a href="#rca4">4-bit Ripple-Carry Adder</a> — Multi-bit ripple carry adder from basic gates.</li>
+        <li id="mult2"><a href="#mult2">2-bit Binary Multiplier</a> — 2x2 bit unsigned array multiplier.</li>
+        <li id="comp4"><a href="#comp4">4-bit Magnitude Comparator</a> — 4-bit binary magnitude comparator.</li>
+        <li id="gray2bin"><a href="#gray2bin">4-bit Gray Code to Binary</a> — Gray code conversion using XOR cascade.</li>
+        <li id="bin2gray"><a href="#bin2gray">4-bit Binary to Gray Code</a> — Binary to reflected Gray code converter.</li>
+        <li id="alu1"><a href="#alu1">1-bit ALU Slice</a> — Multifunction Arithmetic Logic Unit slice with opcode decoding.</li>
+        <li id="parity4"><a href="#parity4">4-bit Odd Parity Generator</a> — Multi-bit error detection parity generator.</li>
+        <li id="prio3"><a href="#prio3">3-to-2 Priority Encoder</a> — Fixed priority arbitration with valid indicator.</li>
+        <li id="mod6-counter"><a href="#mod6-counter">Synchronous Mod-6 Counter</a> — Synchronous mod-6 count sequence with D flip-flops.</li>
+        <li id="johnson3"><a href="#johnson3">3-bit Johnson Counter</a> — Twisted ring counter with self-inverting feedback.</li>
+        <li id="and-nor"><a href="#and-nor">AND Gate from NOR Gates Only</a> — Universal NOR logic gate synthesis.</li>
+        <li id="johnson4"><a href="#johnson4">4-bit Johnson Counter</a> — 4-bit synchronous twisted ring counter sequence.</li>
+      </ol>
+    </nav>
+   </div>
+  <article id="cp-detail" class="ch-card" aria-label="Selected challenge"><p>Loading…</p></article>
+ </section>
+ <section class="cp-right" aria-label="Circuit editor"><iframe id="cp-frame" class="cp-frame" title="Circuit editor" loading="eager"></iframe></section>
+</div></main>
+<footer class="nx-subfoot" aria-label="Footer">
+  <span>GateMeld by Nodexi &middot; 30 Digital Logic Challenges</span>
+  <nav class="nx-subfoot-links">
+    <a href="index.html">Simulator</a>
+    <a href="kmap.html">K-Map Solver</a>
+    <a href="leaderboard.html">Leaderboard</a>
+    <a href="learn.html">Learn</a>
+    <a href="help.html">Guide</a>
+    <a href="privacy.html">Privacy</a>
+  </nav>
+</footer>
+<script src="gates.js"></script>
+<script src="circuit.js"></script>
+<script src="deeplink.js"></script>
+<script src="checker.js"></script>
+<script src="progress.js"></script>
+<script src="cert.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="cloud.js"></script>
+<script src="challenges-api.js"></script>
+<script src="challenges.js"></script>
+<script src="profile.js"></script>
+</body>
+</html>

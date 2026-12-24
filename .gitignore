@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+tests/_tmp_import/
+__pycache__/
+*.log
+
+.vercel
+.env*
+
+supabase/.temp/
+backend/supabase/.temp/

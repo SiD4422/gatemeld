@@ -1,0 +1,39 @@
+{
+  "id": "/",
+  "name": "GateMeld — Logic Gate Simulator by Nodexi",
+  "short_name": "GateMeld",
+  "description": "Free offline-ready digital logic gate simulator by Nodexi. Build circuits with gates, flip-flops, custom ICs & 4/8/16-bit buses. Solve 30 challenges & export to Verilog, SystemVerilog, VHDL, Arduino, C, C++, Python & JavaScript.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "background_color": "#F6F8FC",
+  "theme_color": "#2563EB",
+  "orientation": "any",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Logic Simulator",
+      "short_name": "Simulator",
+      "description": "Open the interactive circuit canvas offline",
+      "url": "/index.html"
+    },
+    {
+      "name": "30 Circuit Challenges",
+      "short_name": "Challenges",
+      "description": "Solve automated digital logic design challenges",
+      "url": "/challenges.html"
+    },
+    {
+      "name": "K-Map Solver",
+      "short_name": "K-Map",
+      "description": "Simplify 2-to-5 variable Boolean expressions",
+      "url": "/kmap.html"
+    }
+  ],
+  "categories": ["education", "productivity", "utilities"]
+}

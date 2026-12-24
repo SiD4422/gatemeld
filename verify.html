@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Verify a certificate — GateMeld by Nodexi</title>
+<meta name="description" content="Check that a GateMeld by Nodexi certificate ID is genuine: see who holds it, the level reached and the challenges the server verified."/>
+<meta name="robots" content="noindex, nofollow"/>
+<meta name="theme-color" content="#2563EB"/>
+<link rel="manifest" href="/manifest.json"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="stylesheet" href="nodexi.css"/>
+<link rel="stylesheet" href="challenges.css"/>
+<script src="theme.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>body { margin: 0; background: var(--nx-bg); color: var(--nx-text); font-family: var(--nx-font); line-height: 1.6; } a { color: var(--nx-accent); } .mono { font-family: var(--nx-mono); }</style>
+<style>.vf-dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:0 0 12px}.vf-dl dt{color:var(--nx-text-3)}.vf-dl dd{margin:0;color:var(--nx-text)}.vf-list{margin:6px 0 14px;padding-left:20px}.vf-ok{border-color:var(--nx-success)}.vf-bad{border-color:var(--nx-warning)}</style>
+</head>
+<body>
+<script src="nx-config.js"></script>
+<script src="nav.js"></script>
+<main id="main-content" class="ch-page">
+<h1>Verify a certificate</h1><p class="lead">Enter the certificate ID printed on the PDF (or scan its QR code).</p>
+<form id="vf-form" class="ch-toolbar" autocomplete="off"><label for="vf-input" class="ch-note">Certificate ID</label><input id="vf-input" type="search" class="mono" placeholder="NX-2026-0A1B2C3D4E5F" maxlength="40" spellcheck="false"/><button class="nx-btn primary" type="submit">Verify</button></form>
+<section id="vf-result" class="ch-card" aria-live="polite"></section>
+</main>
+<script src="cert.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="cloud.js"></script>
+<script src="challenges-api.js"></script>
+<script src="verify.js"></script>
+<script src="profile.js"></script>
+</body>
+</html>

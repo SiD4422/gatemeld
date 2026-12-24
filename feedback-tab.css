@@ -1,0 +1,482 @@
+/* =========================================================================
+   GateMeld Feedback Console — styles
+   Namespaced under .gtx-fb-* / #gtx-fb-* using GateMeld light/dark tokens.
+   ========================================================================= */
+
+.gtx-feedback-widget,
+.gtx-feedback-embed {
+  --gtx-fb-bg-deep: var(--nx-bg);
+  --gtx-fb-bg-panel: var(--nx-surface);
+  --gtx-fb-bg-raise: var(--nx-surface-2);
+  --gtx-fb-silk: var(--nx-text);
+  --gtx-fb-silk-dim: var(--nx-text-2);
+  --gtx-fb-copper: var(--nx-accent-solid);
+  --gtx-fb-copper-dim: var(--nx-border-strong);
+  --gtx-fb-led: var(--nx-danger-text);
+  --gtx-fb-trace: var(--nx-success-text);
+  --gtx-fb-font-mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  --gtx-fb-font-sans: var(--nx-font, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
+}
+
+.gtx-feedback-widget *,
+.gtx-feedback-embed * {
+  box-sizing: border-box;
+}
+
+/* ---------- edge tab ---------- */
+
+.gtx-fb-tab {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 10px;
+  background: var(--gtx-fb-bg-panel);
+  border: 1px solid var(--gtx-fb-copper-dim);
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+  color: var(--gtx-fb-silk);
+  font-family: var(--gtx-fb-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  cursor: pointer;
+  transform: translate(0, -50%);
+  transition: background-color 0.15s ease, padding-right 0.15s ease, transform 0.15s ease;
+  box-shadow: -2px 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.gtx-fb-tab:hover {
+  background: var(--gtx-fb-bg-raise);
+  padding-right: 14px;
+}
+
+.gtx-fb-tab:focus-visible {
+  outline: 2px solid var(--gtx-fb-copper);
+  outline-offset: 2px;
+}
+
+.gtx-fb-tab-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gtx-fb-trace);
+  box-shadow: 0 0 6px var(--gtx-fb-trace);
+  flex-shrink: 0;
+  animation: gtx-fb-pulse 2.4s ease-in-out infinite;
+}
+
+.gtx-feedback-widget[data-open="true"] .gtx-fb-tab {
+  transform: translate(100%, -50%);
+}
+
+/* ---------- overlay (mobile focus) ---------- */
+
+.gtx-fb-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482998;
+  background: color-mix(in srgb, var(--nx-success) 10%, var(--nx-surface));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.gtx-feedback-widget[data-open="true"] .gtx-fb-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---------- chat window ---------- */
+
+.gtx-chat-window {
+  display: flex;
+  flex-direction: column;
+  background: var(--nx-surface);
+  color: var(--gtx-fb-silk);
+  font-family: var(--gtx-fb-font-sans) !important;
+  border-radius: 16px;
+  border: 1px solid var(--nx-border-strong);
+  overflow: hidden;
+  box-shadow: var(--nx-shadow-md);
+  position: relative;
+}
+
+.gtx-chat-window::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--nx-accent-solid) 60%, transparent), transparent);
+}
+
+.gtx-chat-window-floating {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147482999;
+  width: min(380px, calc(100vw - 48px));
+  height: 600px;
+  max-height: calc(100vh - 48px);
+  transform: translateY(120%) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+.gtx-feedback-widget[data-open="true"] .gtx-chat-window-floating {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Embed specifically */
+.gtx-feedback-embed .gtx-chat-window {
+  width: 100%;
+  max-width: 600px;
+  height: 600px;
+  margin: 40px auto;
+}
+
+/* ---------- chat header ---------- */
+
+.gtx-chat-header {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  background: color-mix(in srgb, var(--nx-surface) 40%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--nx-text) 3%, transparent);
+  flex-shrink: 0;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+.gtx-chat-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--nx-text) 2%, transparent), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+
+.gtx-chat-header:hover::after {
+  transform: translateX(100%);
+}
+
+.gtx-chat-avatar {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--nx-accent-solid) 15%, transparent), color-mix(in srgb, var(--nx-accent-solid) 5%, transparent));
+  border: 1px solid color-mix(in srgb, var(--nx-accent) 20%, transparent);
+  color: var(--nx-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-right: 14px;
+  box-shadow: var(--nx-shadow-sm);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+}
+
+.gtx-chat-header:hover .gtx-chat-avatar {
+  transform: scale(1.05);
+  box-shadow: var(--nx-shadow-sm);
+}
+
+.status-dot {
+  position: absolute;
+  bottom: 0px;
+  right: 0px;
+  width: 12px;
+  height: 12px;
+  background: var(--nx-accent-solid);
+  border-radius: 50%;
+  border: 2px solid var(--gtx-fb-bg-panel);
+  animation: gtx-fb-pulse 2s infinite ease-in-out;
+  box-shadow: var(--nx-shadow-sm);
+}
+
+.gtx-chat-info h3 {
+  margin: 0 0 2px 0;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: var(--gtx-fb-font-sans) !important;
+  letter-spacing: normal !important;
+  color: var(--nx-text);
+}
+
+.gtx-chat-info p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--gtx-fb-silk-dim);
+}
+
+.gtx-chat-close {
+  background: none;
+  border: none;
+  color: var(--gtx-fb-silk-dim);
+  font-size: 18px;
+  margin-left: auto;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+
+.gtx-chat-close:hover {
+  background: color-mix(in srgb, var(--nx-text) 8%, transparent);
+  color:var(--nx-text);
+}
+.gtx-chat-close:active {
+  transform: scale(0.9);
+}
+
+/* ---------- chat feed ---------- */
+
+.gtx-chat-feed {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: 
+    radial-gradient(circle at 10% 20%, color-mix(in srgb, var(--nx-accent-solid) 4%, transparent) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(140, 120, 240, 0.03) 0%, transparent 40%),
+    transparent;
+}
+
+.gtx-chat-feed::-webkit-scrollbar {
+  width: 6px;
+}
+.gtx-chat-feed::-webkit-scrollbar-track {
+  background: transparent;
+}
+.gtx-chat-feed::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--nx-text) 10%, transparent);
+  border-radius: 4px;
+}
+
+.gtx-fb-empty, .gtx-fb-status {
+  text-align: center;
+  color: var(--gtx-fb-silk-dim);
+  font-family: var(--gtx-fb-font-mono);
+  font-size: 13px;
+  margin: auto 0;
+}
+
+/* chat bubbles */
+.gtx-chat-bubble-left,
+.gtx-chat-bubble-right {
+  display: flex;
+  flex-direction: column;
+  max-width: 82%;
+  animation: gtx-chat-slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+@keyframes gtx-chat-slide-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gtx-chat-bubble-left {
+  align-self: flex-start;
+}
+.gtx-chat-bubble-right {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.gtx-chat-bubble-inner {
+  padding: 12px 16px;
+  border-radius: 18px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  position: relative;
+}
+
+.gtx-chat-bubble-left .gtx-chat-bubble-inner {
+  background: var(--nx-surface-2);
+  color: var(--nx-text);
+  border-bottom-left-radius: 4px;
+  border: 1px solid var(--nx-border);
+  box-shadow: var(--nx-shadow-sm);
+}
+
+.gtx-chat-bubble-right .gtx-chat-bubble-inner {
+  background: linear-gradient(135deg, var(--nx-accent-solid) 0%, var(--nx-accent-solid) 100%);
+  color: var(--nx-on-accent);
+  font-weight: 500;
+  border-bottom-right-radius: 4px;
+  box-shadow: var(--nx-shadow-sm);
+}
+
+.gtx-chat-name-lbl {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--nx-accent);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.gtx-chat-bubble-right .gtx-chat-name-lbl {
+  display: none;
+}
+
+.gtx-chat-msg-text {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.gtx-chat-time {
+  font-size: 10px;
+  color: var(--gtx-fb-silk-dim);
+  margin-top: 6px;
+  padding: 0 4px;
+  opacity: 0.7;
+}
+
+/* ---------- chat input ---------- */
+
+.gtx-chat-input-bar {
+  padding: 16px 20px;
+  background: color-mix(in srgb, var(--nx-surface) 40%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--nx-text) 3%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.gtx-chat-name {
+  background: none;
+  border: none;
+  color: var(--gtx-fb-silk-dim);
+  font-family: var(--gtx-fb-font-sans) !important;
+  font-size: 12px;
+  padding: 0 4px;
+  transition: color 0.2s;
+}
+
+.gtx-chat-name:focus {
+  outline: none;
+  color: var(--gtx-fb-silk);
+}
+
+.gtx-chat-input-wrapper {
+  display: flex;
+  align-items: flex-end;
+  background: var(--nx-surface-2);
+  border: 1px solid var(--nx-border-strong);
+  border-radius: 24px;
+  padding: 6px 6px 6px 16px;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.gtx-chat-input-wrapper:focus-within {
+  background: var(--nx-surface);
+  border-color: var(--nx-accent);
+  box-shadow: var(--nx-shadow-sm);
+}
+
+.gtx-chat-textarea {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--gtx-fb-silk);
+  font-family: var(--gtx-fb-font-sans) !important;
+  font-size: 15px;
+  resize: none;
+  padding: 10px 0;
+  margin: 0;
+  max-height: 120px;
+  outline: none;
+}
+
+.gtx-chat-textarea::placeholder {
+  color: var(--gtx-fb-silk-dim);
+}
+
+.gtx-chat-send {
+  background: linear-gradient(135deg, var(--nx-accent-solid) 0%, var(--nx-accent-solid) 100%);
+  color: var(--nx-on-accent);
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-bottom: 2px;
+  margin-left: 8px;
+  flex-shrink: 0;
+  box-shadow: var(--nx-shadow-sm);
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s;
+}
+
+.gtx-chat-send:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--nx-shadow-sm);
+}
+
+.gtx-chat-send:active {
+  transform: scale(0.9);
+}
+
+.gtx-chat-send:disabled {
+  background: var(--gtx-fb-copper-dim);
+  color: var(--gtx-fb-silk-dim);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.gtx-fb-hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.gtx-fb-form-msg {
+  font-size: 12px;
+  margin: 4px 0 0 4px;
+}
+.gtx-fb-form-msg[data-kind="error"] { color: var(--gtx-fb-led); }
+.gtx-fb-form-msg[data-kind="ok"] { color: var(--gtx-fb-trace); }
+
+@media (max-width: 640px) {
+  .gtx-chat-window-floating {
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 85vh;
+    border-radius: 16px 16px 0 0;
+  }
+}
+
+/* message not yet confirmed by the server */
+.gtx-pending .gtx-chat-bubble-inner { opacity: .65; }
+.gtx-pending .gtx-chat-time { font-style: italic; }
