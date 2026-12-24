@@ -305,7 +305,7 @@
 <footer class="nx-subfoot" aria-label="Footer">
   <span>GateMeld by Nodexi &middot; K-Map Solver</span>
   <nav class="nx-subfoot-links">
-    <a href="index.html">Simulator</a>
+    <a href="simulator.html">Simulator</a>
     <a href="challenges.html">Challenges</a>
     <a href="learn.html">Learn</a>
     <a href="gallery.html">Gallery</a>
@@ -790,7 +790,7 @@ function exportToCanvas() {
   try {
     localStorage.setItem('lf_kmap_export',JSON.stringify(circuit));
     showToast('Circuit built! Sending to Simulator\u2026', 2200);
-    setTimeout(function(){window.location.href='index.html';},1800);
+    setTimeout(function(){window.location.href='simulator.html';},1800);
   } catch(e) {
     showToast('Export failed \u2014 localStorage full? Try fewer variables.');
   }

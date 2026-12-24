@@ -20,15 +20,15 @@ def labels(pg): return pg.evaluate('gates.map(g=>g.label)')
 with sync_playwright() as p:
     b = p.chromium.launch()
 
-    # 1. Guest-first visitor opens a template link -> loads directly in simulator without login bounce
+    # 1. Guest-first visitor opens a legacy /?tmpl= link -> forwards to simulator.html directly without login bounce
     pg = new_page(b, BASE, user=None)
     pg.goto(BASE + '/index.html?tmpl=fulladder', wait_until='domcontentloaded'); wait_app(pg)
-    chk('visitor ?tmpl= link opens simulator directly as Guest', pg.evaluate("sessionStorage.getItem('lf_user')") == 'Guest', pg.evaluate("sessionStorage.getItem('lf_user')"))
+    chk('visitor ?tmpl= link forwards to simulator.html directly as Guest', pg.evaluate("sessionStorage.getItem('lf_user')") == 'Guest' and pg.url.endswith('/simulator.html'), (pg.evaluate("sessionStorage.getItem('lf_user')"), pg.url))
     chk('the requested template (Full Adder, 10 components) is loaded', pg.evaluate('gates.length') == 10, pg.evaluate('gates.length'))
     chk('address bar is clean and no stale stash remains', '?' not in pg.url and pg.evaluate("sessionStorage.getItem('lf_next')") is None, pg.url)
     chk('no page errors / unhandled rejections in the flow', not pg.errs and not pg.evaluate('window.__rej'), (pg.errs, pg.evaluate('window.__rej')))
     navs = [n for n in pg.nav if n]
-    chk('no redirect loop (<= 4 navigations)', len(navs) <= 4, navs)
+    chk('no redirect loop (<= 5 navigations)', len(navs) <= 5, navs)
     pg.close()
 
     # 2. Guest-first visitor opens a SHARED CIRCUIT whose base64 contains '+' (old raw-link format) -> loads same circuit
@@ -40,36 +40,36 @@ with sync_playwright() as p:
     chk('share flow: no errors', not pg.errs and not pg.evaluate('window.__rej'), pg.errs); pg.close()
 
     # 3. new share links are percent-encoded and load for a logged-in user
-    pg = new_page(b, BASE); pg.goto(BASE + '/index.html', wait_until='domcontentloaded'); wait_app(pg)
+    pg = new_page(b, BASE); pg.goto(BASE + '/simulator.html', wait_until='domcontentloaded'); wait_app(pg)
     pg.evaluate("(s)=>{gates=s.gates.map(g=>({...g,clockVal:0,q:0,nq:1,prevClk:0}));connections=s.connections;nextId=s.nextId;window._conns=connections;simulate();render();}", STATE)
     link = pg.evaluate("(()=>{let u='';Object.defineProperty(navigator,'clipboard',{value:{writeText:t=>{u=t;return Promise.resolve()}},configurable:true});shareCircuit();return u})()")
     chk("Share button produces a percent-encoded link ('+' -> %2B)", '%2B' in link and '+' not in link.split('?circuit=')[1], link[:90])
-    pg2 = new_page(b, BASE); pg2.goto(link.replace(link.split('/index.html')[0], BASE), wait_until='domcontentloaded'); wait_app(pg2)
+    pg2 = new_page(b, BASE); pg2.goto(link.replace(link.split('/simulator.html')[0], BASE), wait_until='domcontentloaded'); wait_app(pg2)
     chk('new-format link round-trips (same labels, wiring and result)', labels(pg2) == [STATE['gates'][0]['label'], '', 'Q'] and pg2.evaluate('connections.length') == 2 and pg2.evaluate("sigVals['in_3']") == 0, labels(pg2))
     chk('URL is cleaned after loading a link', '?' not in pg2.url, pg2.url); pg2.close(); pg.close()
 
     # 4. hostile / malformed parameters are ignored safely (logged in)
     for q in ['?tmpl=constructor', '?tmpl=__proto__', '?tmpl=../../etc/passwd', '?tmpl=%3Cscript%3Ealert(1)%3C/script%3E', '?circuit=garbage!!', '?circuit=AAAA', '?circuit=' + base64.b64encode(b'{"gates":"x"}').decode(), '?tmpl=halfadder&circuit=%00', '?tmpl=', '?circuit=']:
-        pg = new_page(b, BASE); pg.goto(BASE + '/index.html' + q, wait_until='domcontentloaded'); wait_app(pg)
-        ok = not pg.errs and not pg.evaluate('window.__rej') and pg.evaluate('Array.isArray(gates)') and pg.url.endswith('/index.html')
+        pg = new_page(b, BASE); pg.goto(BASE + '/simulator.html' + q, wait_until='domcontentloaded'); wait_app(pg)
+        ok = not pg.errs and not pg.evaluate('window.__rej') and pg.evaluate('Array.isArray(gates)') and pg.url.endswith('/simulator.html')
         chk(f'hostile query {q[:44]!r}: app stays alive, no errors, no redirect', ok, (pg.errs, pg.url)); pg.close()
-    pg = new_page(b, BASE); pg.goto(BASE + '/index.html?tmpl=constructor', wait_until='domcontentloaded'); wait_app(pg)
+    pg = new_page(b, BASE); pg.goto(BASE + '/simulator.html?tmpl=constructor', wait_until='domcontentloaded'); wait_app(pg)
     chk('?tmpl=constructor (a real prototype property) is NOT treated as a template', pg.evaluate('gates.length') == 0); pg.close()
-    pg = new_page(b, BASE); pg.goto(BASE + '/index.html?tmpl=halfadder', wait_until='domcontentloaded'); wait_app(pg)
+    pg = new_page(b, BASE); pg.goto(BASE + '/simulator.html?tmpl=halfadder', wait_until='domcontentloaded'); wait_app(pg)
     chk('logged-in ?tmpl= still works directly', pg.evaluate('gates.length') == 6); pg.close()
 
     # 5. login page never redirects to attacker-controlled URLs
     pg = new_page(b, BASE, user=None)
     pg.goto(BASE + '/login.html?next=https://evil.example&redirect=//evil.example&url=javascript:alert(1)', wait_until='domcontentloaded'); pg.wait_for_timeout(300)
-    pg.click('button:has-text("Continue as Guest"):visible'); pg.wait_for_url('**/index.html*', timeout=8000)
-    chk('login ignores next/redirect/url parameters (always lands on index.html)', pg.url.startswith(BASE + '/index.html'), pg.url); pg.close()
-    pg = new_page(b, BASE, user='Tester'); pg.goto(BASE + '/login.html', wait_until='domcontentloaded'); pg.wait_for_url('**/index.html*', timeout=8000)
+    pg.click('button:has-text("Continue as Guest"):visible'); pg.wait_for_url('**/simulator.html*', timeout=8000)
+    chk('login ignores next/redirect/url parameters (always lands on simulator.html)', pg.url.startswith(BASE + '/simulator.html'), pg.url); pg.close()
+    pg = new_page(b, BASE, user='Tester'); pg.goto(BASE + '/login.html', wait_until='domcontentloaded'); pg.wait_for_url('**/simulator.html*', timeout=8000)
     chk('already logged-in visitor opening login.html goes to the app', True); pg.close()
 
     # 6. K-Map hand-off loads directly in Guest-first editor
     pg = new_page(b, BASE, user=None); km = {'gates': STATE['gates'], 'connections': STATE['connections'], 'nextId': 4}
     pg.add_init_script("if(!localStorage.getItem('seeded_km')){localStorage.setItem('seeded_km','1');localStorage.setItem('lf_kmap_export', %s);}" % json.dumps(json.dumps(km)))
-    pg.goto(BASE + '/index.html', wait_until='domcontentloaded'); wait_app(pg)
+    pg.goto(BASE + '/simulator.html', wait_until='domcontentloaded'); wait_app(pg)
     chk('K-Map circuit appears directly in Guest-first simulator', pg.evaluate('gates.length') == 3, pg.evaluate('gates.length')); pg.close()
 
     # 7. malformed IMPORT files never damage the current circuit
@@ -81,7 +81,7 @@ with sync_playwright() as p:
       'empty-object.json': '{}',
       'huge-count.json': json.dumps({'gates': [{'id': i + 1, 'type': 'AND'} for i in range(1600)], 'connections': []}),
     }
-    pg = new_page(b, BASE); pg.goto(BASE + '/index.html?tmpl=halfadder', wait_until='domcontentloaded'); wait_app(pg)
+    pg = new_page(b, BASE); pg.goto(BASE + '/simulator.html?tmpl=halfadder', wait_until='domcontentloaded'); wait_app(pg)
     d = os.path.join(os.path.dirname(__file__), '_tmp_import'); os.makedirs(d, exist_ok=True)
     for name, body in bad_files.items():
         fp = os.path.join(d, name); open(fp, 'w').write(body); pg.dialogs.clear()
@@ -102,7 +102,7 @@ with sync_playwright() as p:
     pg = new_page(b, BASE); pg.add_init_script("""if(!localStorage.getItem('lf_seeded')){localStorage.setItem('lf_seeded','1');
         localStorage.setItem('lf_circuits_Tester', JSON.stringify([{name:'Broken',desc:'',savedAt:'x',data:'{not json'},{name:'Wrong',desc:'',savedAt:'x',data:JSON.stringify({gates:[{id:1,type:'NOPE'}]})}]));
         localStorage.setItem('lf_user_templates_Tester', JSON.stringify([{name:'BadTpl',gates:[{id:1,type:'NOPE'}],connections:[]}]));}""")
-    pg.goto(BASE + '/index.html?tmpl=halfadder', wait_until='domcontentloaded'); wait_app(pg)
+    pg.goto(BASE + '/simulator.html?tmpl=halfadder', wait_until='domcontentloaded'); wait_app(pg)
     pg.evaluate("document.getElementById('btn-open-saved').click()"); pg.wait_for_timeout(200)
     for i in range(2):
         pg.dialogs.clear(); pg.evaluate("i=>document.querySelectorAll('#circuits-list .ci-btn.load')[i].click()", i); pg.wait_for_timeout(300)

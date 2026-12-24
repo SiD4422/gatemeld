@@ -91,6 +91,7 @@ test('all indexable pages meet SEO/AEO/GEO/AIO/SXO structural quality gates', ()
     }
     assert(reachable.has(p.file), `${p.file} is unreachable from index.html or nav.js`);
   }
+  assert(idx.includes('href="landing.css"') && !idx.includes('tailwindcss.com'), 'index.html must use static landing.css without third-party Tailwind CDN');
 });
 
 console.log(`routes & seo tests: ${passed} passed`);

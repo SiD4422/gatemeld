@@ -403,14 +403,14 @@
   </div>
 
   <div class="cta">
-    <a href="/">Don't see what you need? Build your own from scratch &rarr;</a>
+    <a href="simulator.html">Don't see what you need? Build your own from scratch &rarr;</a>
   </div>
   </main>
 
   <footer class="nx-subfoot" aria-label="Footer">
     <span>GateMeld by Nodexi &middot; Circuit Gallery</span>
     <nav class="nx-subfoot-links">
-      <a href="index.html">Simulator</a>
+      <a href="simulator.html">Simulator</a>
       <a href="kmap.html">K-Map Solver</a>
       <a href="learn.html">Learn</a>
       <a href="challenges.html">Challenges</a>
@@ -564,7 +564,7 @@
               <span class="card-badge badge-${circuit.catClass}">${circuit.category}</span>
             </div>
             <p class="card-desc">${circuit.desc}</p>
-            <a href="/?tmpl=${circuit.id}" class="card-btn">Open in Simulator &rarr;</a>
+            <a href="simulator.html?tmpl=${circuit.id}" class="card-btn">Open in Simulator &rarr;</a>
           </div>
         `;
         gallery.appendChild(card);

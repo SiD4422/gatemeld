@@ -33,9 +33,9 @@ def ctxs(b): return b.new_context(viewport={'width': 1440, 'height': 900})
 def signup(pg, email, name='Tester One'):
     pg.goto(BASE + '/login.html', wait_until='domcontentloaded'); pg.wait_for_selector('#panel-cloud .tab')
     pg.click('#panel-cloud .tab:has-text("Create account")'); pg.fill('#cl-name', name); pg.fill('#cl-email', email); pg.fill('#cl-pass', PW); pg.fill('#cl-pass2', PW); pg.check('#cl-consent')
-    pg.click('#panel-cloud .btn-primary'); pg.wait_for_url('**/index.html*', timeout=15000); ready(pg)
+    pg.click('#panel-cloud .btn-primary'); pg.wait_for_url('**/simulator.html*', timeout=15000); ready(pg)
 def signin(pg, email, pw=PW):
-    pg.goto(BASE + '/login.html', wait_until='domcontentloaded'); pg.wait_for_selector('#cl-email'); pg.fill('#cl-email', email); pg.fill('#cl-pass', pw); pg.click('#panel-cloud .btn-primary'); pg.wait_for_url('**/index.html*', timeout=15000); ready(pg)
+    pg.goto(BASE + '/login.html', wait_until='domcontentloaded'); pg.wait_for_selector('#cl-email'); pg.fill('#cl-email', email); pg.fill('#cl-pass', pw); pg.click('#panel-cloud .btn-primary'); pg.wait_for_url('**/simulator.html*', timeout=15000); ready(pg)
 def ready(pg): pg.wait_for_function('() => typeof gates!=="undefined" && !!window.NXSyncState && !!document.getElementById("nx-sync")', timeout=15000); pg.wait_for_timeout(300)
 def pill(pg): return pg.evaluate("document.getElementById('nx-sync').dataset.state")
 def wait_state(pg, st, ms=15000): pg.wait_for_function("(s) => document.getElementById('nx-sync') && document.getElementById('nx-sync').dataset.state === s", arg=st, timeout=ms)
@@ -62,7 +62,7 @@ with sync_playwright() as p:
     chk('mismatching passwords are rejected', 'do not match' in pg.inner_text('.form-msg'))
     pg.fill('#cl-pass2', PW); pg.click('#panel-cloud .btn-primary')
     chk('sign-up without accepting the privacy notice / terms is refused', 'Privacy' in pg.inner_text('.form-msg') and sql("select count(*) from auth.users") == '0')
-    pg.fill('#cl-name', 'Ann Student'); pg.check('#cl-consent'); pg.click('#panel-cloud .btn-primary'); pg.wait_for_url('**/index.html*', timeout=15000); ready(pg)
+    pg.fill('#cl-name', 'Ann Student'); pg.check('#cl-consent'); pg.click('#panel-cloud .btn-primary'); pg.wait_for_url('**/simulator.html*', timeout=15000); ready(pg)
     chk('sign-up creates the account and enters the editor', sql("select count(*) from auth.users where email='ann@x.test'") == '1')
     prof = rows("select display_name, role, consent_at is not null from public.profiles")
     chk('profile row was created with the chosen name, role student, and the consent time', prof == [['Ann Student', 'student', 't']], prof)
@@ -141,12 +141,12 @@ with sync_playwright() as p:
     chk('back online: the queued change is uploaded and the draft is cleared', rows("select version from public.circuits where name='Offline test'") == [['2']] and pgB.evaluate("NXSyncState.pending()") is None)
 
     # ============ 9. session survives a new tab; sign-out ends it ============
-    newtab = c2.new_page(); newtab.goto(BASE + '/index.html', wait_until='domcontentloaded'); newtab.wait_for_function('() => !!window.NXSyncState', timeout=15000)
-    chk('a new tab of the same browser is still signed in (no login page)', newtab.url.endswith('/index.html') and 'Ann' in newtab.inner_text('#nx-nav'))
+    newtab = c2.new_page(); newtab.goto(BASE + '/simulator.html', wait_until='domcontentloaded'); newtab.wait_for_function('() => !!window.NXSyncState', timeout=15000)
+    chk('a new tab of the same browser is still signed in (no login page)', newtab.url.endswith('/simulator.html') and 'Ann' in newtab.inner_text('#nx-nav'))
     newtab.close()
     pgB.evaluate("NXCloud.signOut().then(()=>{sessionStorage.clear();location.replace('login.html')})"); pgB.wait_for_url('**/login.html*', timeout=10000)
     chk('after sign-out the stored session is gone', pgB.evaluate("localStorage.getItem('nx-auth')") is None)
-    pgB.goto(BASE + '/index.html', wait_until='domcontentloaded'); pgB.wait_for_url('**/login.html*', timeout=10000)
+    pgB.goto(BASE + '/simulator.html', wait_until='domcontentloaded'); pgB.wait_for_url('**/login.html*', timeout=10000)
     chk('...and opening the editor sends you to the login page', pgB.url.endswith('/login.html'))
     pgB.close(); c2.close()
 
@@ -161,13 +161,13 @@ with sync_playwright() as p:
 
     # ============ 11. deep link through cloud login ============
     pg4.goto(BASE + '/login.html', wait_until='domcontentloaded'); c4.clear_cookies(); pg4.evaluate("sessionStorage.clear()")
-    pg4.goto(BASE + '/index.html?tmpl=fulladder', wait_until='domcontentloaded'); pg4.wait_for_url('**/login.html*', timeout=10000); pg4.wait_for_selector('#cl-email')
-    pg4.fill('#cl-email', 'ann@x.test'); pg4.fill('#cl-pass', PW); pg4.click('#panel-cloud .btn-primary'); pg4.wait_for_url('**/index.html*', timeout=15000); ready(pg4)
+    pg4.goto(BASE + '/simulator.html?tmpl=fulladder', wait_until='domcontentloaded'); pg4.wait_for_url('**/login.html*', timeout=10000); pg4.wait_for_selector('#cl-email')
+    pg4.fill('#cl-email', 'ann@x.test'); pg4.fill('#cl-pass', PW); pg4.click('#panel-cloud .btn-primary'); pg4.wait_for_url('**/simulator.html*', timeout=15000); ready(pg4)
     chk('a template link opened while signed out is restored after cloud sign-in', pg4.evaluate('gates.length') == 10, pg4.evaluate('gates.length'))
     pg4.close(); c4.close()
 
     # ============ 12. guests still work (cloud deployment) ============
-    c5 = ctxs(b); pg5 = page(b, c5); pg5.goto(BASE + '/login.html', wait_until='domcontentloaded'); pg5.wait_for_selector('#panel-cloud .btn-guest'); pg5.click('#panel-cloud .btn-guest'); pg5.wait_for_url('**/index.html*', timeout=10000); pg5.wait_for_timeout(800)
+    c5 = ctxs(b); pg5 = page(b, c5); pg5.goto(BASE + '/login.html', wait_until='domcontentloaded'); pg5.wait_for_selector('#panel-cloud .btn-guest'); pg5.click('#panel-cloud .btn-guest'); pg5.wait_for_url('**/simulator.html*', timeout=10000); pg5.wait_for_timeout(800)
     chk('guest: the editor opens and invites you to sign in', 'Sign in' in pg5.inner_text('#nx-sync') and pg5.evaluate("document.getElementById('nx-sync').tagName") == 'A')
     template(pg5, 'halfadder'); save_as(pg5, 'guest circuit'); pg5.wait_for_timeout(400)
     chk('guest Save still works on the device (old behaviour)', pg5.evaluate("JSON.parse(localStorage.getItem('lf_circuits_Guest')||'[]').length") == 1)

@@ -9,7 +9,7 @@ srv, BASE = start(); R = Results(); chk = R.check
 
 def setup(b, touch=True, w=390, h=844, tmpl='halfadder'):
     pg = new_page(b, BASE, w=w, h=h, touch=touch)
-    pg.goto(BASE + '/index.html?tmpl=' + tmpl, wait_until='domcontentloaded'); pg.wait_for_function('typeof gates!=="undefined" && gates.length>0'); pg.wait_for_timeout(500)
+    pg.goto(BASE + '/simulator.html?tmpl=' + tmpl, wait_until='domcontentloaded'); pg.wait_for_function('typeof gates!=="undefined" && gates.length>0'); pg.wait_for_timeout(500)
     pg.evaluate("document.getElementById('canvas-area').scrollIntoView()"); pg.wait_for_timeout(200)
     return pg
 def scr(pg, expr):   # screen coordinates (page viewport) of a world point returned by expr -> {x,y}

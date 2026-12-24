@@ -11,7 +11,7 @@ out = {}
 with sync_playwright() as p:
     b = p.chromium.launch()
     for theme in ('light', 'dark'):
-        pg = new_page(b, BASE, theme=theme); pg.goto(BASE + '/index.html?tmpl=fulladder', wait_until='domcontentloaded'); pg.wait_for_function('() => gates.length>0'); pg.wait_for_timeout(500)
+        pg = new_page(b, BASE, theme=theme); pg.goto(BASE + '/simulator.html?tmpl=fulladder', wait_until='domcontentloaded'); pg.wait_for_function('() => gates.length>0'); pg.wait_for_timeout(500)
         pg.locator('#nx-sim-inputs .sw').first.click(); pg.wait_for_timeout(200)
         for kind in ('png', 'svg', 'pdf'):
             pg.evaluate("document.getElementById('btn-export-img').click()"); pg.wait_for_timeout(250)

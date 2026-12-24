@@ -15,7 +15,7 @@
   function goApp(user) { sessionStorage.setItem('lf_user', user.name); sessionStorage.setItem('lf_cloud', '1'); var q = ''; try { q = NXDeepLink.consume(); } catch (e) {}
     var after = ''; try { after = sessionStorage.getItem('nx_after') || ''; sessionStorage.removeItem('nx_after'); } catch (e) {}
     if (after === 'challenges.html' || after === 'leaderboard.html') { location.replace(after); return; }   /* exact whitelist: never a URL taken from the query string */
-    location.replace('index.html' + q); }
+    location.replace('simulator.html' + q); }
   function say(text, kind) { if (msgEl) { msgEl.textContent = text || ''; msgEl.className = 'form-msg ' + (kind || ''); } }
   function why(e) {
     var m = String((e && e.message) || ''), c = e && e.code;

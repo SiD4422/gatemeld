@@ -9,6 +9,12 @@
       "priority": "1.0"
     },
     {
+      "file": "simulator.html",
+      "path": "/simulator",
+      "changefreq": "weekly",
+      "priority": "0.9"
+    },
+    {
       "file": "learn.html",
       "path": "/learn",
       "changefreq": "monthly",

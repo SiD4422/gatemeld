@@ -29,7 +29,7 @@ t('sitemap lists exactly the configured pages with absolute URLs', () => {
 });
 t('robots.txt allows crawling and points at the sitemap, hides login', () => { const r = read(ok.out, 'robots.txt'); assert(r.includes('Allow: /') && r.includes(`Sitemap: ${SITE}/sitemap.xml`) && r.includes('Disallow: /login')); });
 t('login page is noindex and has no canonical', () => { const h = read(ok.out, 'login.html'); assert(/name="robots" content="noindex, nofollow"/.test(h)); assert(!h.includes('rel="canonical"')); });
-t('JSON-LD parses and carries the real URL', () => ['index.html', 'learn.html'].forEach(f => {
+t('JSON-LD parses and carries the real URL', () => ['index.html', 'simulator.html', 'learn.html'].forEach(f => {
   const m = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(read(ok.out, f)); const j = JSON.parse(m[1]); assert(j.url.startsWith(SITE), f + ' ' + j.url);
 }));
 t('llms.txt links are absolute and use current paths', () => { const l = read(ok.out, 'llms.txt'); assert(l.includes(`${SITE}/about`) && !/\.html|ABOUT|Devloper/.test(l)); });
@@ -38,7 +38,7 @@ t('no placeholder / stale-domain / tracking leftovers anywhere in dist', () => {
     const s = fs.readFileSync(p, 'utf8').replace(/data:[a-z\/+-]+;base64,[A-Za-z0-9+\/=]+/g, ''); assert(!s.includes('{{'), f); assert(!/(?:gateonix|nodexi)\.vercel\.app/i.test(s), f); }); })(ok.out);
 });
 t('dist contains the app but no tests, scripts, docs or config', () => {
-  const files = fs.readdirSync(ok.out); ['index.html', 'app.js', 'gates.js', 'ui.js', 'codegen.js', 'circuit.js', 'deeplink.js', 'style.css', 'nodexi.css', 'favicon.svg', 'og-image.png', 'manifest.json', 'vendor'].forEach(f => assert(files.includes(f), 'missing ' + f));
+  const files = fs.readdirSync(ok.out); ['index.html', 'simulator.html', 'app.js', 'gates.js', 'ui.js', 'codegen.js', 'circuit.js', 'deeplink.js', 'style.css', 'landing.css', 'nodexi.css', 'favicon.svg', 'og-image.png', 'manifest.json', 'vendor'].forEach(f => assert(files.includes(f), 'missing ' + f));
   ['tests', 'scripts', 'docs', 'package.json', 'site.config.json', 'vercel.json', '.env.example', 'node_modules', 'REDESIGN_NOTES.md'].forEach(f => assert(!files.includes(f), 'must not ship ' + f));
 });
 t('gates.js is shipped byte-for-byte', () => assert.strictEqual(read(ok.out, 'gates.js'), fs.readFileSync(path.join(root, 'gates.js'), 'utf8')));

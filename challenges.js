@@ -487,7 +487,7 @@
     var candidate = byId[first] ? first : byId[last] ? last : null;
     var start = customChallenge ? CUSTOM_ID : ((candidate && isUnlocked(candidate)) ? candidate : (ids.filter(function (i) { return isUnlocked(i) && !solvedLocally(i); })[0] || ids[0]));
     var userP = (online ? NXCloud.user().catch(function () { return null; }) : Promise.resolve(null));
-    return userP.then(function (u) { user = u; return refreshServer(); }).then(function () { banner(); renderProgress(); renderList(); frame.src = 'index.html?embed=challenge'; whenEditor(function () { var initShared = pendingSharedCircuit; pendingSharedCircuit = null; select(start, initShared); retryPending(); }); });
+    return userP.then(function (u) { user = u; return refreshServer(); }).then(function () { banner(); renderProgress(); renderList(); frame.src = 'simulator.html?embed=challenge'; whenEditor(function () { var initShared = pendingSharedCircuit; pendingSharedCircuit = null; select(start, initShared); retryPending(); }); });
   }).catch(function () { $('cp-detail').textContent = 'Could not load the challenges. Please reload the page.'; });
   setInterval(saveDraft, 4000); window.addEventListener('beforeunload', saveDraft); window.addEventListener('online', retryPending);
   window.addEventListener('hashchange', function () {

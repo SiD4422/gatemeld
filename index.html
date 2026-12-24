@@ -3,26 +3,29 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>GateMeld by Nodexi — Free Online Logic Gate Simulator</title>
+<script>
+(function(){try{var s=location.search||'',h=location.hash||'',p=new URLSearchParams(s);if(p.has('tmpl')||p.has('circuit')||p.has('embed')||h.indexOf('#circuit=')===0){location.replace('simulator.html'+s+h);}}catch(_){}})();
+</script>
+<title>GateMeld by Nodexi — Digital Logic Simulator &amp; Lab</title>
 <meta name="description" content="Free online &amp; offline logic gate simulator by Nodexi. Build custom ICs, multi-bit buses &amp; flip-flops, solve 30 challenges, and export Verilog/VHDL/C."/>
 <link rel="canonical" href="{{SITE_URL}}/"/>
 <link rel="alternate" type="text/plain" title="LLM Context" href="/llms.txt"/>
 <meta property="og:site_name" content="GateMeld"/>
 <meta property="og:type" content="website"/>
-<meta property="og:title" content="GateMeld by Nodexi — Free Online Logic Gate Simulator"/>
-<meta property="og:description" content="Build and simulate digital logic circuits online or offline as a PWA. Custom IC packaging, 4/8/16-bit buses, K-Map solver, 30 automated challenges, and 9-language code/HDL export."/>
+<meta property="og:title" content="GateMeld by Nodexi — Digital Logic Simulator &amp; Lab"/>
+<meta property="og:description" content="Design, simulate, and export digital logic circuits online or offline as a PWA. Custom ICs, multi-bit buses, K-Map solver, 30 challenges, and 9-language HDL export."/>
 <meta property="og:url" content="{{SITE_URL}}/"/>
 <meta property="og:image" content="{{SITE_URL}}/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta property="og:image:alt" content="GateMeld by Nodexi logic gate simulator: a half adder built from XOR and AND gates with live signal states"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="GateMeld by Nodexi — Free Online Logic Gate Simulator"/>
+<meta name="twitter:title" content="GateMeld by Nodexi — Digital Logic Simulator &amp; Lab"/>
 <meta name="twitter:description" content="Free digital logic gate simulator by Nodexi. Custom ICs, multi-bit buses, K-Map solver, 30 challenges, and Verilog, SystemVerilog, VHDL, C++, Python &amp; JS export."/>
 <meta name="twitter:image" content="{{SITE_URL}}/og-image.png"/>
 <meta name="twitter:image:alt" content="GateMeld by Nodexi logic gate simulator: a half adder built from XOR and AND gates with live signal states"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
-<meta name="keywords" content="GateMeld, Nodexi, logic gate simulator, digital logic simulator, circuit simulator, offline logic gate simulator, PWA circuit simulator, circuitverse alternative, logisim online, custom IC packaging, multi-bit bus, truth table generator, flip-flops, verilog generator, systemverilog generator, vhdl generator, arduino logic export, karnaugh map"/>
+<meta name="keywords" content="GateMeld, Nodexi, logic gate simulator, digital logic simulator, circuit simulator, offline logic gate simulator, PWA circuit simulator, circuitverse alternative, logisim online, custom IC packaging, multi-bit bus, truth table generator, flip-flops, verilog generator, systemverilog generator, vhdl generator, karnaugh map"/>
 <meta name="google-site-verification" content="fIbEL_lOH2t2faDiWAj5AVuFK8NfmEyvpkEMD3-dCgk"/>
 <meta name="google-site-verification" content="UReKEhcman0L6oA89R0R5yn1yoqEAT_fpZn_9qyzRuY"/>
 <script type="application/ld+json">
@@ -38,32 +41,18 @@
   "isAccessibleForFree": true,
   "isPartOf": { "@id": "{{SITE_URL}}/#website" },
   "publisher": { "@id": "{{SITE_URL}}/#organization" },
-  "creator": {
-    "@id": "{{SITE_URL}}/#organization"
-  },
+  "creator": { "@id": "{{SITE_URL}}/#organization" },
   "applicationCategory": "EducationalApplication",
   "operatingSystem": "All (Web, Windows, macOS, Linux, ChromeOS, Android, iOS)",
   "browserRequirements": "Requires HTML5 Canvas and modern JavaScript. Installable as an offline desktop or mobile PWA.",
-  "audience": {
-    "@type": "EducationalAudience",
-    "educationalRole": "student"
-  },
-  "keywords": "GateMeld, Nodexi, logic gate simulator, digital logic simulator, offline PWA circuit simulator, custom IC packaging, multi-bit bus wiring, K-Map solver, Verilog generator, SystemVerilog generator, VHDL export, Arduino sketch generator",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "featureList": [
-    "Real-time digital logic gate simulation",
-    "Offline-capable desktop and mobile PWA (installable via Chromium/Edge for zero-internet college labs)",
-    "Custom Subcircuit / IC packaging engine",
-    "Multi-bit bus lines (4-bit, 8-bit, 16-bit BUS and SPLIT components)",
-    "IEEE standard logic gate symbols",
-    "4 types of flip-flops (SR, D, JK, T)",
-    "11 MSI components including multiplexers, decoders, and adders",
+    "Real-time digital logic gate and sequential flip-flop simulation",
+    "Offline-capable desktop and mobile PWA (installable via Chrome/Edge)",
+    "Custom Subcircuit / IC packaging and 4/8/16-bit multi-bit bus lines",
     "2-to-5 variable Karnaugh Map (K-Map) solver & Boolean-to-circuit generator",
-    "30 interactive LeetCode-style circuit challenges with automated test vectors",
-    "Verifiable PDF certificates with QR verification",
-    "Truth tables with one-click CSV and LaTeX export, timing diagrams, and live Boolean expressions",
-    "Multi-channel waveform logic analyzer",
-    "Code & HDL export to Python, C, C++, JavaScript, Arduino, Verilog, SystemVerilog and VHDL"
+    "30 automated digital logic challenges with verifiable PDF certificates",
+    "9-language code & HDL export with auto-generated Verilog/SV/VHDL testbenches"
   ]
 }
 </script>
@@ -77,23 +66,15 @@
       "name": "What makes GateMeld by Nodexi different from Logisim, CircuitVerse, and Logic.ly?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "GateMeld by Nodexi is 100% free with zero paywalls or forced sign-up, runs directly in modern browsers with no Java installation required, installs offline as a desktop/mobile PWA, supports Custom IC packaging and 4/8/16-bit buses, exports clean Verilog, SystemVerilog, VHDL, Arduino, C, C++, Python, and JavaScript code, and includes 30 interactive circuit design challenges with automated test-vector grading."
+        "text": "GateMeld by Nodexi is 100% free with zero paywalls or forced sign-up, runs directly in modern browsers with no Java installation required, installs offline as a desktop/mobile PWA, includes Custom IC packaging and 4/8/16-bit buses, includes 30 automated challenges + a 2–5 variable K-Map solver, and exports to 9 languages including Verilog/VHDL testbenches."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I download and use GateMeld offline on PC without internet?",
+      "name": "Can I use GateMeld offline without internet?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. GateMeld includes an offline-first Service Worker and PWA manifest. Open GateMeld in Chrome or Edge and click the Install App button in the top navigation bar (or browser address bar) to install it as a standalone desktop or mobile app. All logic simulation, custom ICs, multi-bit buses, K-Map solver, HDL exports, and all 30 challenges work completely offline."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does GateMeld support Custom ICs and Multi-bit Buses?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Shift-click any set of gates on the canvas and click Package IC to turn them into a reusable Custom Subcircuit chip with named pins, or use built-in 4-bit, 8-bit, and 16-bit BUS join and SPLIT components to wire clean multi-bit datapaths."
+        "text": "Yes. Install GateMeld as a Progressive Web App (PWA) from Chrome or Edge on Windows, macOS, Linux, ChromeOS, Android, or iOS. The circuit canvas, K-Map solver, challenges, waveforms, and HDL/PDF exporters work completely offline."
       }
     },
     {
@@ -101,7 +82,7 @@
       "name": "Can I export GateMeld circuits to Verilog, SystemVerilog, VHDL, Arduino, or Python?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. GateMeld compiles your schematic directly into standalone Verilog (+ _tb.v testbench), SystemVerilog (+ _tb.sv), VHDL (+ _tb.vhd), Arduino sketch (.ino), JavaScript, C, C++, and Python code, plus CSV/LaTeX truth tables and PNG/SVG/PDF schematics."
+        "text": "Yes. GateMeld compiles schematics directly into Verilog (+ _tb.v testbench), SystemVerilog (+ _tb.sv), VHDL (+ _tb.vhd), Arduino (.ino), JavaScript, C, C++, and Python code, plus CSV/LaTeX truth tables and PNG/SVG/PDF schematics."
       }
     }
   ]
@@ -130,7 +111,7 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "GateMeld Simulator", "item": "{{SITE_URL}}/" }
+        { "@type": "ListItem", "position": 1, "name": "GateMeld Home", "item": "{{SITE_URL}}/" }
       ]
     }
   ]
@@ -140,306 +121,991 @@
 <link rel="manifest" href="/manifest.json"/>
 <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png"/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="nodexi.css"/>
-<link rel="stylesheet" href="style.css"/>
+<link rel="stylesheet" href="landing.css"/>
 <link rel="stylesheet" href="feedback-tab.css"/>
 <script src="theme.js"></script>
 </head>
-<body class="nx-sim">
+<body class="nx-home">
 <script src="nx-config.js"></script>
 <script src="nav.js"></script>
 
-<div id="app">
-  <section id="page-head" aria-labelledby="page-title">
-    <div class="ph-text">
-      <h1 id="page-title">GateMeld Logic Gate Simulator</h1>
-      <p>Free browser &amp; offline PC simulator by Nodexi — custom ICs, buses, K-Map, 30 challenges &amp; HDL/code export.</p>
+<main id="main-content" tabindex="-1">
+  <!-- 1. HERO SECTION -->
+  <section class="hl-hero" aria-labelledby="hero-heading">
+    <div class="hero-dot-grid" aria-hidden="true"></div>
+    <div class="hl-hero-glow" aria-hidden="true"></div>
+
+    <div class="hl-hero-inner">
+      <div class="hl-hero-grid">
+        <div>
+          <div class="hl-eyebrow-row">
+            <div class="hl-eyebrow">
+              <span>Digital Logic &amp; Circuit Computing Lab</span>
+              <span class="hl-eyebrow-bar" aria-hidden="true"></span>
+            </div>
+            <button type="button" id="btn-hero-search" class="hl-search-pill" aria-label="Quick Search (Ctrl+K)">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span>Search</span>
+              <kbd>Ctrl+K</kbd>
+            </button>
+          </div>
+
+          <h1 id="hero-heading" class="hl-h1">
+            Design Logic.<br/>
+            Simulate Ideas.<br/>
+            Build <span>Intelligence.</span>
+          </h1>
+
+          <p class="hl-sub">
+            A complete digital logic design and simulation environment &mdash; wire basic gates, Custom ICs, and multi-bit buses, minimize K-Maps, and export 9 HDL &amp; code languages right in your browser.
+          </p>
+
+          <div class="hl-cta-row">
+            <a href="simulator.html" class="hl-btn-primary">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span>Open Simulator</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+
+            <button type="button" id="btn-hero-install" class="hl-btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Install GateMeld</span>
+            </button>
+          </div>
+
+          <div class="hl-mini-feats">
+            <div class="hl-mini-feat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span>Real-time<br/>Simulation</span>
+            </div>
+            <div class="hl-mini-feat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <span>HDL / Code<br/>Export</span>
+            </div>
+            <div class="hl-mini-feat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              <span>Custom ICs<br/>&amp; Buses</span>
+            </div>
+            <div class="hl-mini-feat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+              <span>Works<br/>Offline (PWA)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: 3D FROSTED-GLASS CIRCUIT SCULPTURE + LIVE TOGGLE BAR -->
+        <div class="hl-hero-visual">
+          <svg id="hero-sculpture-svg" viewBox="0 0 660 440" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive 3D Frosted-Glass Half Adder Digital Logic Circuit">
+            <defs>
+              <filter id="tube-glow" x="-35%" y="-35%" width="170%" height="170%">
+                <feGaussianBlur stdDeviation="6" result="blur"/>
+              </filter>
+              <filter id="tile-shadow" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="7.5"/>
+              </filter>
+              <filter id="neon-symbol" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="3" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <radialGradient id="studio-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.16"/>
+                <stop offset="55%" stop-color="#6366F1" stop-opacity="0.06"/>
+                <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="glass-top" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+                <stop offset="65%" stop-color="#F1F6FF" stop-opacity="0.88"/>
+                <stop offset="100%" stop-color="#E2ECFF" stop-opacity="0.82"/>
+              </linearGradient>
+              <linearGradient id="glass-wall" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#DBEAFE" stop-opacity="0.94"/>
+                <stop offset="55%" stop-color="#CBD5E1" stop-opacity="0.86"/>
+                <stop offset="100%" stop-color="#BFDBFE" stop-opacity="0.92"/>
+              </linearGradient>
+              <linearGradient id="glass-sheen" x1="0%" y1="0%" x2="100%" y2="85%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+                <stop offset="40%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="glass-top-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1E293B" stop-opacity="0.96"/>
+                <stop offset="65%" stop-color="#162033" stop-opacity="0.92"/>
+                <stop offset="100%" stop-color="#0F172A" stop-opacity="0.90"/>
+              </linearGradient>
+              <linearGradient id="glass-wall-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#334155" stop-opacity="0.92"/>
+                <stop offset="55%" stop-color="#1E293B" stop-opacity="0.90"/>
+                <stop offset="100%" stop-color="#0F172A" stop-opacity="0.95"/>
+              </linearGradient>
+              <linearGradient id="core-top" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#3B66B8"/>
+                <stop offset="50%" stop-color="#283C86"/>
+                <stop offset="100%" stop-color="#4B3E9E"/>
+              </linearGradient>
+              <linearGradient id="core-wall" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#3B5BDB"/>
+                <stop offset="55%" stop-color="#5B3EC8"/>
+                <stop offset="100%" stop-color="#7C5DFA"/>
+              </linearGradient>
+              <radialGradient id="flare-blue" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+                <stop offset="35%" stop-color="#38BDF8" stop-opacity="0.92"/>
+                <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="flare-red" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+                <stop offset="35%" stop-color="#FF5A5F" stop-opacity="0.92"/>
+                <stop offset="100%" stop-color="#FF2E4D" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <ellipse cx="330" cy="220" rx="260" ry="175" fill="url(#studio-glow)"/>
+
+            <g id="fiber-group-a">
+              <path d="M 242 82 L 286 82 Q 298 82 298 94 L 298 145" stroke="#FF2E4D" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity="0.32" filter="url(#tube-glow)" class="f-bloom-inv"/>
+              <path d="M 242 82 L 286 82 Q 298 82 298 94 L 298 145" stroke="#FF5A5F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="f-tube-inv"/>
+              <path d="M 242 82 L 286 82 Q 298 82 298 94 L 298 145" stroke="#FFE4E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="f-core-inv"/>
+              <path d="M 182 124 L 182 170 Q 182 182 194 182 L 230 182" stroke="#2563EB" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity="0.34" filter="url(#tube-glow)" class="f-bloom"/>
+              <path d="M 182 124 L 182 170 Q 182 182 194 182 L 230 182" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="f-tube"/>
+              <path d="M 182 124 L 182 170 Q 182 182 194 182 L 230 182" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="f-core"/>
+              <path d="M 182 124 L 182 170 Q 182 182 194 182 L 230 182" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" class="fiber-pulse f-pulse"/>
+              <path d="M 144 178 L 172 178 Q 182 178 188 191 Q 194 204 206 204 L 230 204" stroke="#2563EB" stroke-width="12" stroke-linecap="round" opacity="0.30" filter="url(#tube-glow)" class="f-bloom"/>
+              <path d="M 144 178 L 172 178 Q 182 178 188 191 Q 194 204 206 204 L 230 204" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round" class="f-tube"/>
+              <path d="M 144 178 L 172 178 Q 182 178 188 191 Q 194 204 206 204 L 230 204" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" class="f-core"/>
+            </g>
+
+            <g id="fiber-group-b">
+              <path d="M 176 282 L 198 282 Q 210 282 210 270 L 210 254 Q 210 242 220 242 L 230 242" stroke="#FF2E4D" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity="0.34" filter="url(#tube-glow)" class="f-bloom"/>
+              <path d="M 176 282 L 198 282 Q 210 282 210 270 L 210 254 Q 210 242 220 242 L 230 242" stroke="#FF5A5F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="f-tube"/>
+              <path d="M 176 282 L 198 282 Q 210 282 210 270 L 210 254 Q 210 242 220 242 L 230 242" stroke="#FFE4E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="f-core"/>
+              <path d="M 272 288 L 272 346 Q 272 358 260 358 L 208 358" stroke="#2563EB" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity="0.32" filter="url(#tube-glow)"/>
+              <path d="M 272 288 L 272 346 Q 272 358 260 358 L 208 358" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 272 288 L 272 346 Q 272 358 260 358 L 208 358" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="202" cy="358" r="14" fill="url(#flare-blue)" opacity="0.72"/>
+              <circle cx="202" cy="358" r="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+            </g>
+
+            <g id="fiber-group-sum">
+              <path d="M 342 145 L 342 94 Q 342 82 354 82 L 432 82" stroke="#2563EB" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity="0.34" filter="url(#tube-glow)" class="f-bloom"/>
+              <path d="M 342 145 L 342 94 Q 342 82 354 82 L 432 82" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="f-tube"/>
+              <path d="M 342 145 L 342 94 Q 342 82 354 82 L 432 82" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="f-core"/>
+              <path d="M 342 145 L 342 94 Q 342 82 354 82 L 432 82" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" class="fiber-pulse f-pulse"/>
+              <path d="M 488 128 L 488 170 Q 488 182 476 182 L 406 182" stroke="#2563EB" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity="0.32" filter="url(#tube-glow)" class="f-bloom"/>
+              <path d="M 488 128 L 488 170 Q 488 182 476 182 L 406 182" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="f-tube"/>
+              <path d="M 488 128 L 488 170 Q 488 182 476 182 L 406 182" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="f-core"/>
+              <path d="M 488 160 L 556 160 Q 568 160 572 142 Q 576 124 588 124 L 610 124" stroke="#2563EB" stroke-width="12" stroke-linecap="round" opacity="0.30" filter="url(#tube-glow)" class="f-bloom"/>
+              <path d="M 488 160 L 556 160 Q 568 160 572 142 Q 576 124 588 124 L 610 124" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round" class="f-tube"/>
+              <path d="M 488 160 L 556 160 Q 568 160 572 142 Q 576 124 588 124 L 610 124" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" class="f-core"/>
+              <circle cx="614" cy="124" r="14" fill="url(#flare-blue)" opacity="0.75" class="f-flare"/>
+              <circle cx="614" cy="124" r="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" class="f-term"/>
+            </g>
+
+            <g id="fiber-group-carry">
+              <path d="M 406 212 L 438 212 Q 450 212 450 224 L 450 238 Q 450 250 462 250 L 480 250" stroke="#FF2E4D" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity="0.34" filter="url(#tube-glow)" class="f-bloom"/>
+              <path d="M 406 212 L 438 212 Q 450 212 450 224 L 450 238 Q 450 250 462 250 L 480 250" stroke="#FF5A5F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="f-tube"/>
+              <path d="M 406 212 L 438 212 Q 450 212 450 224 L 450 238 Q 450 250 462 250 L 480 250" stroke="#FFE4E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="f-core"/>
+              <path d="M 406 212 L 438 212 Q 450 212 450 224 L 450 238 Q 450 250 462 250 L 480 250" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" class="fiber-pulse-slow f-pulse"/>
+              <path d="M 406 246 L 414 246 Q 426 246 426 258 L 426 320" stroke="#FF2E4D" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity="0.32" filter="url(#tube-glow)" class="f-bloom"/>
+              <path d="M 406 246 L 414 246 Q 426 246 426 258 L 426 320" stroke="#FF5A5F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="f-tube"/>
+              <path d="M 406 246 L 414 246 Q 426 246 426 258 L 426 320" stroke="#FFE4E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="f-core"/>
+              <path d="M 318 288 L 318 350 Q 318 362 330 362 L 364 362" stroke="#FF2E4D" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity="0.32" filter="url(#tube-glow)" class="f-bloom"/>
+              <path d="M 318 288 L 318 350 Q 318 362 330 362 L 364 362" stroke="#FF5A5F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="f-tube"/>
+              <path d="M 318 288 L 318 350 Q 318 362 330 362 L 364 362" stroke="#FFE4E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="f-core"/>
+            </g>
+
+            <path d="M 540 298 L 540 344 M 458 368 L 480 368 L 492 378 L 508 378" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+
+            <g transform="translate(132, 38) skewX(-16)">
+              <rect x="6" y="14" width="112" height="82" rx="18" fill="#1E3A8A" opacity="0.14" filter="url(#tile-shadow)"/>
+              <rect x="3" y="12" width="112" height="82" rx="18" class="svg-glass-wall" stroke-width="1"/>
+              <rect x="0" y="0" width="112" height="82" rx="18" class="svg-glass-top" stroke-width="1.6"/>
+              <rect x="1.5" y="1.5" width="109" height="79" rx="16.5" class="svg-glass-sheen"/>
+              <g transform="translate(20, 19)" stroke="#1E293B" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" class="svg-glass-symbol">
+                <path d="M0 14h15M0 30h15M59 22h13"/><path d="M15 7h19a15 15 0 0 1 0 30H15V7z" fill="none"/><circle cx="54" cy="22" r="4.5" fill="none"/>
+                <circle cx="0" cy="14" r="3" fill="#3B82F6" stroke="none"/><circle cx="0" cy="30" r="3" fill="#3B82F6" stroke="none"/>
+              </g>
+            </g>
+
+            <g transform="translate(56, 144) skewX(-16)">
+              <rect x="5" y="12" width="88" height="64" rx="14" fill="#1E3A8A" opacity="0.13" filter="url(#tile-shadow)"/>
+              <rect x="2" y="10" width="88" height="64" rx="14" class="svg-glass-wall" stroke-width="1"/>
+              <rect x="0" y="0" width="88" height="64" rx="14" class="svg-glass-top" stroke-width="1.5"/>
+              <rect x="1.5" y="1.5" width="85" height="61" rx="12.5" class="svg-glass-sheen"/>
+              <line x1="12" y1="36" x2="76" y2="36" stroke="#FF5A5F" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+              <path id="svg-mini-wave" d="M 12 36 Q 20 12 28 36 T 44 36 T 60 36 T 76 36" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <g transform="translate(70, 242) skewX(-16)">
+              <rect x="6" y="14" width="108" height="80" rx="18" fill="#1E3A8A" opacity="0.14" filter="url(#tile-shadow)"/>
+              <rect x="3" y="12" width="108" height="80" rx="18" class="svg-glass-wall" stroke-width="1"/>
+              <rect x="0" y="0" width="108" height="80" rx="18" class="svg-glass-top" stroke-width="1.6"/>
+              <rect x="1.5" y="1.5" width="105" height="77" rx="16.5" class="svg-glass-sheen"/>
+              <g transform="translate(22, 20)" stroke="#1E293B" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" class="svg-glass-symbol">
+                <path d="M0 20h14M52 20h14"/><polygon points="14,6 42,20 14,34" fill="none"/><circle cx="47" cy="20" r="4.5" fill="none"/>
+              </g>
+            </g>
+
+            <g transform="translate(432, 40) skewX(-16)">
+              <rect x="6" y="14" width="112" height="82" rx="18" fill="#1E3A8A" opacity="0.14" filter="url(#tile-shadow)"/>
+              <rect x="3" y="12" width="112" height="82" rx="18" class="svg-glass-wall" stroke-width="1"/>
+              <rect x="0" y="0" width="112" height="82" rx="18" class="svg-glass-top" stroke-width="1.6"/>
+              <rect x="1.5" y="1.5" width="109" height="79" rx="16.5" class="svg-glass-sheen"/>
+              <g transform="translate(18, 19)" stroke="#1E293B" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" class="svg-glass-symbol">
+                <path d="M0 14h14M0 30h14M62 22h12"/><path d="M10 8c5 8 5 20 0 28" fill="none"/>
+                <path d="M16 8c5 8 5 20 0 28h14c10 0 18-6 24-14-6-8-14-14-24-14H16z" fill="none"/><circle cx="58" cy="22" r="4.2" fill="none"/>
+              </g>
+            </g>
+
+            <g transform="translate(480, 208) skewX(-16)">
+              <rect x="6" y="14" width="112" height="84" rx="18" fill="#1E3A8A" opacity="0.14" filter="url(#tile-shadow)"/>
+              <rect x="3" y="12" width="112" height="84" rx="18" class="svg-glass-wall" stroke-width="1"/>
+              <rect x="0" y="0" width="112" height="84" rx="18" class="svg-glass-top" stroke-width="1.6"/>
+              <rect x="1.5" y="1.5" width="109" height="81" rx="16.5" class="svg-glass-sheen"/>
+              <g transform="translate(24, 18)">
+                <rect x="0" y="0" width="64" height="48" rx="6" stroke="#1E293B" stroke-width="2.5" fill="none" class="svg-glass-symbol"/>
+                <text x="10" y="29" font-family="JetBrains Mono, monospace" font-weight="700" font-size="16" fill="#1E293B" class="svg-glass-text">D</text>
+                <text x="42" y="29" font-family="JetBrains Mono, monospace" font-weight="700" font-size="16" fill="#1E293B" class="svg-glass-text">Q</text>
+                <polyline points="0,34 8,39 0,44" stroke="#2563EB" stroke-width="2" fill="none"/>
+              </g>
+            </g>
+
+            <g transform="translate(364, 320) skewX(-16)">
+              <rect x="6" y="14" width="96" height="80" rx="18" fill="#1E3A8A" opacity="0.14" filter="url(#tile-shadow)"/>
+              <rect x="3" y="12" width="96" height="80" rx="18" class="svg-glass-wall" stroke-width="1"/>
+              <rect x="0" y="0" width="96" height="80" rx="18" class="svg-glass-top" stroke-width="1.6"/>
+              <rect x="1.5" y="1.5" width="93" height="77" rx="16.5" class="svg-glass-sheen"/>
+              <text x="48" y="54" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="40" fill="#1E293B" class="svg-glass-text">&Sigma;</text>
+            </g>
+
+            <g transform="translate(508, 344) skewX(-16)">
+              <rect x="5" y="12" width="84" height="66" rx="14" fill="#1E3A8A" opacity="0.13" filter="url(#tile-shadow)"/>
+              <rect x="2" y="10" width="84" height="66" rx="14" class="svg-glass-wall" stroke-width="1"/>
+              <rect x="0" y="0" width="84" height="66" rx="14" class="svg-glass-top" stroke-width="1.5"/>
+              <rect x="1.5" y="1.5" width="81" height="63" rx="12.5" class="svg-glass-sheen"/>
+              <rect x="22" y="14" width="40" height="38" rx="6" stroke="#334155" stroke-width="1.8" fill="none" class="svg-glass-symbol"/>
+              <text x="42" y="37" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="9.5" fill="#1E293B" class="svg-glass-text">Adder</text>
+              <circle cx="13" cy="24" r="3.5" fill="#2563EB"/><circle cx="13" cy="42" r="3.5" fill="#2563EB"/>
+              <circle cx="71" cy="24" r="3.5" fill="#38BDF8"/><circle cx="71" cy="42" r="3.5" fill="#FF5A5F"/>
+            </g>
+
+            <g transform="translate(230, 145) skewX(-16)">
+              <rect x="8" y="20" width="176" height="135" rx="22" fill="#1E3A8A" opacity="0.34" filter="url(#tile-shadow)"/>
+              <rect x="4" y="14" width="176" height="135" rx="22" fill="url(#core-wall)" stroke="#A5B4FC" stroke-width="1" stroke-opacity="0.65"/>
+              <rect x="0" y="0" width="176" height="135" rx="22" fill="url(#core-top)" stroke="#BAE6FD" stroke-width="1.6" stroke-opacity="0.85"/>
+              <rect x="1.5" y="1.5" width="173" height="132" rx="20.5" fill="url(#glass-sheen)" opacity="0.52"/>
+              <g transform="translate(50, 35)" filter="url(#neon-symbol)">
+                <path d="M 0 18 H 16 M 0 48 H 16 M 68 33 H 80" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+                <path d="M 14 10 C 22 22 22 44 14 56 L 34 56 C 48 56 60 46 68 33 C 60 20 48 10 34 10 Z" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round" fill="rgba(56,189,248,0.14)"/>
+                <circle cx="80" cy="33" r="6" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2.4"/>
+              </g>
+              <g id="svg-pin-a" class="svg-pin-hit" role="button" tabindex="0" aria-label="Toggle input A">
+                <rect x="10" y="32" width="44" height="24" rx="7" fill="rgba(255,255,255,0.14)" stroke="rgba(186,230,253,0.45)" stroke-width="1"/>
+                <circle id="svg-dot-a" cx="20" cy="44" r="3.2" fill="#38BDF8"/>
+                <text id="svg-txt-a" x="27" y="48" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11" fill="#FFFFFF">A=1</text>
+              </g>
+              <g id="svg-pin-b" class="svg-pin-hit" role="button" tabindex="0" aria-label="Toggle input B">
+                <rect x="10" y="80" width="44" height="24" rx="7" fill="rgba(255,90,95,0.24)" stroke="rgba(253,164,175,0.45)" stroke-width="1"/>
+                <circle id="svg-dot-b" cx="20" cy="92" r="3.2" fill="#FF5A5F"/>
+                <text id="svg-txt-b" x="27" y="96" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11" fill="#FFFFFF">B=0</text>
+              </g>
+              <text id="svg-txt-sum" x="164" y="42" text-anchor="end" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11.5" fill="#E0F2FE">SUM=1</text>
+              <text id="svg-txt-carry" x="164" y="106" text-anchor="end" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11" fill="#FECDD3">CARRY=0</text>
+            </g>
+
+            <circle id="flare-a-in" cx="218" cy="182" r="13" fill="url(#flare-blue)" opacity="0.85"/>
+            <circle id="flare-b-in" cx="204" cy="242" r="13" fill="url(#flare-red)" opacity="0.85"/>
+            <circle id="flare-sum-out" cx="398" cy="182" r="13" fill="url(#flare-blue)" opacity="0.85"/>
+            <circle id="flare-carry-out" cx="390" cy="212" r="13" fill="url(#flare-red)" opacity="0.85"/>
+            <circle id="flare-top-in" cx="298" cy="145" r="11" fill="url(#flare-red)" opacity="0.78"/>
+            <circle id="flare-top-out" cx="342" cy="145" r="11" fill="url(#flare-blue)" opacity="0.78"/>
+          </svg>
+
+          <div class="hl-pill-bar" role="group" aria-label="Interactive Half Adder controls">
+            <button type="button" id="ctrl-btn-a" class="hl-pin-btn hi">Input A: 1</button>
+            <button type="button" id="ctrl-btn-b" class="hl-pin-btn lo">Input B: 0</button>
+            <span class="hl-pill-sep" aria-hidden="true"></span>
+            <span id="ctrl-readout" class="hl-readout">SUM: 1 &middot; CARRY: 0</span>
+            <span class="hl-pill-sep" aria-hidden="true"></span>
+            <button type="button" id="ctrl-btn-auto" class="hl-pill-sub">
+              <span id="auto-dot" class="hl-auto-dot" aria-hidden="true"></span>
+              <span>Auto</span>
+            </button>
+            <button type="button" id="ctrl-btn-preview" class="hl-pill-sub">HDL Preview</button>
+          </div>
+        </div>
+      </div>
     </div>
-    <ul class="ph-feats" aria-label="Capabilities">
-      <li><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>Real-time &amp;<br>offline PWA</span></li>
-      <li><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 4h6a3 3 0 013 3v13a2 2 0 00-2-2H4zM20 4h-6a3 3 0 00-3 3v13a2 2 0 012-2h7z"/></svg><span>Custom ICs &amp;<br>multi-bit buses</span></li>
-      <li><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><span>Truth tables<br>&amp; K-Map solver</span></li>
-      <li><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M7 18a4 4 0 01-.5-7.97A6 6 0 0118 9.5 4.5 4.5 0 0117.5 18z"/></svg><span>30 challenges<br>&amp; HDL export</span></li>
-    </ul>
   </section>
 
-  <main id="main-content" class="nx-shell" tabindex="-1">
-
-    <!-- ========== COMPONENT LIBRARY ========== -->
-    <aside id="left-panel" aria-label="Component library">
-      <div class="lp-head">
-        <h2><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span>Components</span></h2>
-        <div style="display:flex;align-items:center;gap:2px">
-          <button type="button" id="btn-left-collapse" class="nx-icon-btn sm lp-collapse" aria-label="Hide components panel" aria-expanded="true" title="Hide components panel"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 10l-2 2 2 2"/></svg></button>
-          <button type="button" id="lp-close" class="nx-icon-btn lp-close" aria-label="Close components"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        </div>
+  <!-- 2. FLOATING STATS BAR -->
+  <section id="stats" class="hl-stats-wrap" aria-label="Platform highlights">
+    <div class="hl-stats-card">
+      <div class="hl-stat">
+        <div class="hl-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div><div class="hl-stat-val">30+</div><div class="hl-stat-lbl">Digital Challenges</div></div>
       </div>
-      <div class="lp-search">
-        <svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-        <input type="search" id="lp-search" placeholder="Search components…" aria-label="Search components" autocomplete="off"/>
+      <div class="hl-stat">
+        <div class="hl-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></div>
+        <div><div class="hl-stat-val">100+</div><div class="hl-stat-lbl">Components &amp; ICs</div></div>
       </div>
-      <div class="lp-scroll" id="lp-scroll">
-        <p class="lp-hint">Drag onto the canvas, or select and press <kbd>Enter</kbd>. Wire an output pin to an input pin.</p>
-        <details class="nx-cat" open><summary><span>Input / Output</span><svg class="nx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="palette-grid"><div class="chip io" draggable="true" data-type="INPUT" role="button" tabindex="0" aria-label="Add Input to canvas" data-name="Input" data-search="input input input switch toggle source"><svg viewBox="0 0 32 32" class="chip-sym"><rect x="4" y="8" width="24" height="16" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><text x="16" y="21" text-anchor="middle" font-size="9" fill="currentColor" font-family="monospace" font-weight="bold">IN</text></svg><span>Input</span></div><div class="chip io" draggable="true" data-type="CLOCK" role="button" tabindex="0" aria-label="Add Clock to canvas" data-name="Clock" data-search="clock clock clock pulse oscillator"><svg viewBox="0 0 32 32" class="chip-sym"><rect x="4" y="8" width="24" height="16" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M10 18 L14 18 L14 14 L18 14 L18 18 L22 18" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span>Clock</span></div><div class="chip io out" draggable="true" data-type="OUTPUT" role="button" tabindex="0" aria-label="Add Output to canvas" data-name="Output" data-search="output output output probe display"><svg viewBox="0 0 32 32" class="chip-sym"><circle cx="16" cy="16" r="10" stroke="currentColor" stroke-width="2" fill="none"/><text x="16" y="20" text-anchor="middle" font-size="9" fill="currentColor" font-family="monospace" font-weight="bold">OUT</text></svg><span>Output</span></div><div class="chip io out" draggable="true" data-type="LED" role="button" tabindex="0" aria-label="Add LED to canvas" data-name="LED" data-search="led led led lamp indicator light"><svg viewBox="0 0 32 32" class="chip-sym"><circle cx="16" cy="16" r="9" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="16" cy="16" r="4" fill="currentColor"/></svg><span>LED</span></div></div></details>
-        <details class="nx-cat" open><summary><span>Basic Gates</span><svg class="nx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="palette-grid"><div class="chip " draggable="true" data-type="AND" role="button" tabindex="0" aria-label="Add AND to canvas" data-name="AND" data-search="and and and conjunction"><svg viewBox="0 0 44 32" class="chip-sym gate-svg"><use href="#sym-AND"/></svg><span>AND</span></div><div class="chip " draggable="true" data-type="OR" role="button" tabindex="0" aria-label="Add OR to canvas" data-name="OR" data-search="or or or disjunction"><svg viewBox="0 0 44 32" class="chip-sym gate-svg"><use href="#sym-OR"/></svg><span>OR</span></div><div class="chip " draggable="true" data-type="NOT" role="button" tabindex="0" aria-label="Add NOT to canvas" data-name="NOT" data-search="not not not inverter invert"><svg viewBox="0 0 44 32" class="chip-sym gate-svg"><use href="#sym-NOT"/></svg><span>NOT</span></div><div class="chip " draggable="true" data-type="BUFFER" role="button" tabindex="0" aria-label="Add Buffer to canvas" data-name="Buffer" data-search="buffer buffer buffer"><svg viewBox="0 0 44 32" class="chip-sym gate-svg"><use href="#sym-BUFFER"/></svg><span>Buffer</span></div></div></details>
-        <details class="nx-cat" open><summary><span>Universal Gates</span><svg class="nx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="palette-grid"><div class="chip " draggable="true" data-type="NAND" role="button" tabindex="0" aria-label="Add NAND to canvas" data-name="NAND" data-search="nand nand nand universal"><svg viewBox="0 0 44 32" class="chip-sym gate-svg"><use href="#sym-NAND"/></svg><span>NAND</span></div><div class="chip " draggable="true" data-type="NOR" role="button" tabindex="0" aria-label="Add NOR to canvas" data-name="NOR" data-search="nor nor nor universal"><svg viewBox="0 0 44 32" class="chip-sym gate-svg"><use href="#sym-NOR"/></svg><span>NOR</span></div></div></details>
-        <details class="nx-cat" open><summary><span>Exclusive Gates</span><svg class="nx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="palette-grid"><div class="chip " draggable="true" data-type="XOR" role="button" tabindex="0" aria-label="Add XOR to canvas" data-name="XOR" data-search="xor xor xor exclusive or"><svg viewBox="0 0 44 32" class="chip-sym gate-svg"><use href="#sym-XOR"/></svg><span>XOR</span></div><div class="chip " draggable="true" data-type="XNOR" role="button" tabindex="0" aria-label="Add XNOR to canvas" data-name="XNOR" data-search="xnor xnor xnor exclusive nor equality"><svg viewBox="0 0 44 32" class="chip-sym gate-svg"><use href="#sym-XNOR"/></svg><span>XNOR</span></div></div></details>
-        <details class="nx-cat"><summary><span>Multi-input Gates</span><svg class="nx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="palette-grid"><div class="chip multi" draggable="true" data-type="AND3" role="button" tabindex="0" aria-label="Add AND-3 to canvas" data-name="AND-3" data-search="and3 and-3 and 3 input"><svg viewBox="0 0 44 36" class="chip-sym gate-svg"><use href="#sym-AND3"/></svg><span>AND-3</span></div><div class="chip multi" draggable="true" data-type="OR3" role="button" tabindex="0" aria-label="Add OR-3 to canvas" data-name="OR-3" data-search="or3 or-3 or 3 input"><svg viewBox="0 0 44 36" class="chip-sym gate-svg"><use href="#sym-OR3"/></svg><span>OR-3</span></div><div class="chip multi" draggable="true" data-type="AND4" role="button" tabindex="0" aria-label="Add AND-4 to canvas" data-name="AND-4" data-search="and4 and-4 and 4 input"><svg viewBox="0 0 44 40" class="chip-sym gate-svg"><use href="#sym-AND4"/></svg><span>AND-4</span></div><div class="chip multi" draggable="true" data-type="OR4" role="button" tabindex="0" aria-label="Add OR-4 to canvas" data-name="OR-4" data-search="or4 or-4 or 4 input"><svg viewBox="0 0 44 40" class="chip-sym gate-svg"><use href="#sym-OR4"/></svg><span>OR-4</span></div></div></details>
-        <details class="nx-cat"><summary><span>Memory &amp; Sequential</span><svg class="nx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="palette-grid"><div class="chip ff" draggable="true" data-type="SR_FF" role="button" tabindex="0" aria-label="Add SR to canvas" data-name="SR" data-search="sr_ff sr sr latch flip flop memory"><svg viewBox="0 0 44 36" class="chip-sym"><rect x="6" y="4" width="28" height="28" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="20" y="14" text-anchor="middle" font-size="6" fill="currentColor" font-family="monospace">SR</text><text x="20" y="25" text-anchor="middle" font-size="5" fill="currentColor" font-family="monospace">LATCH</text></svg><span>SR</span></div><div class="chip ff" draggable="true" data-type="D_FF" role="button" tabindex="0" aria-label="Add D-FF to canvas" data-name="D-FF" data-search="d_ff d-ff d flip flop memory register"><svg viewBox="0 0 44 36" class="chip-sym"><rect x="6" y="4" width="28" height="28" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="20" y="14" text-anchor="middle" font-size="6" fill="currentColor" font-family="monospace">D</text><text x="20" y="25" text-anchor="middle" font-size="5" fill="currentColor" font-family="monospace">FLIP-FLOP</text></svg><span>D-FF</span></div><div class="chip ff" draggable="true" data-type="JK_FF" role="button" tabindex="0" aria-label="Add JK-FF to canvas" data-name="JK-FF" data-search="jk_ff jk-ff jk flip flop memory"><svg viewBox="0 0 44 36" class="chip-sym"><rect x="6" y="4" width="28" height="28" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="20" y="14" text-anchor="middle" font-size="6" fill="currentColor" font-family="monospace">JK</text><text x="20" y="25" text-anchor="middle" font-size="5" fill="currentColor" font-family="monospace">FLIP-FLOP</text></svg><span>JK-FF</span></div><div class="chip ff" draggable="true" data-type="T_FF" role="button" tabindex="0" aria-label="Add T-FF to canvas" data-name="T-FF" data-search="t_ff t-ff t toggle flip flop memory counter"><svg viewBox="0 0 44 36" class="chip-sym"><rect x="6" y="4" width="28" height="28" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="20" y="14" text-anchor="middle" font-size="6" fill="currentColor" font-family="monospace">T</text><text x="20" y="25" text-anchor="middle" font-size="5" fill="currentColor" font-family="monospace">FLIP-FLOP</text></svg><span>T-FF</span></div></div></details>
-        <details class="nx-cat"><summary><span>Multiplexers &amp; Decoders</span><svg class="nx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="palette-grid"><div class="chip msi" draggable="true" data-type="MUX2" role="button" tabindex="0" aria-label="Add MUX 2:1 to canvas" data-name="MUX 2:1" data-search="mux2 mux 2:1 multiplexer mux selector 2:1"><svg viewBox="0 0 44 36" class="chip-sym"><polygon points="8,4 36,10 36,26 8,32" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="22" y="19" text-anchor="middle" font-size="6" fill="currentColor" font-family="monospace">MUX 2:1</text></svg><span>MUX 2:1</span></div><div class="chip msi" draggable="true" data-type="MUX4" role="button" tabindex="0" aria-label="Add MUX 4:1 to canvas" data-name="MUX 4:1" data-search="mux4 mux 4:1 multiplexer mux selector 4:1"><svg viewBox="0 0 44 36" class="chip-sym"><polygon points="8,2 36,10 36,26 8,34" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="22" y="19" text-anchor="middle" font-size="6" fill="currentColor" font-family="monospace">MUX 4:1</text></svg><span>MUX 4:1</span></div><div class="chip msi" draggable="true" data-type="DEMUX2" role="button" tabindex="0" aria-label="Add DEMUX to canvas" data-name="DEMUX" data-search="demux2 demux demultiplexer demux"><svg viewBox="0 0 44 36" class="chip-sym"><polygon points="8,10 36,4 36,32 8,26" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="22" y="19" text-anchor="middle" font-size="6" fill="currentColor" font-family="monospace">DMUX</text></svg><span>DEMUX</span></div><div class="chip msi" draggable="true" data-type="DEC2" role="button" tabindex="0" aria-label="Add DEC 2:4 to canvas" data-name="DEC 2:4" data-search="dec2 dec 2:4 decoder 2 to 4"><svg viewBox="0 0 44 36" class="chip-sym"><rect x="6" y="4" width="28" height="28" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="20" y="14" text-anchor="middle" font-size="6" fill="currentColor" font-family="monospace">DEC</text><text x="20" y="24" text-anchor="middle" font-size="5" fill="currentColor" font-family="monospace">2→4</text></svg><span>DEC 2:4</span></div><div class="chip msi" draggable="true" data-type="DEC3" role="button" tabindex="0" aria-label="Add DEC 3:8 to canvas" data-name="DEC 3:8" data-search="dec3 dec 3:8 decoder 3 to 8"><svg viewBox="0 0 44 36" class="chip-sym"><rect x="6" y="4" width="28" height="28" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="20" y="14" text-anchor="middle" font-size="6" fill="currentColor" font-family="monospace">DEC</text><text x="20" y="24" text-anchor="middle" font-size="5" fill="currentColor" font-family="monospace">3→8</text></svg><span>DEC 3:8</span></div><div class="chip msi" draggable="true" data-type="ENC4" role="button" tabindex="0" aria-label="Add ENC 4:2 to canvas" data-name="ENC 4:2" data-search="enc4 enc 4:2 encoder 4 to 2"><svg viewBox="0 0 44 36" class="chip-sym"><rect x="6" y="4" width="28" height="28" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="20" y="14" text-anchor="middle" font-size="6" fill="currentColor" font-family="monospace">ENC</text><text x="20" y="24" text-anchor="middle" font-size="5" fill="currentColor" font-family="monospace">4→2</text></svg><span>ENC 4:2</span></div><div class="chip msi" draggable="true" data-type="PRIO4" role="button" tabindex="0" aria-label="Add Priority to canvas" data-name="Priority" data-search="prio4 priority priority encoder"><svg viewBox="0 0 44 36" class="chip-sym"><rect x="6" y="4" width="28" height="28" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="20" y="14" text-anchor="middle" font-size="6" fill="currentColor" font-family="monospace">PRIO</text><text x="20" y="24" text-anchor="middle" font-size="5" fill="currentColor" font-family="monospace">4:2</text></svg><span>Priority</span></div></div></details>
-        <details class="nx-cat"><summary><span>Arithmetic &amp; Display</span><svg class="nx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="palette-grid"><div class="chip msi" draggable="true" data-type="HADD" role="button" tabindex="0" aria-label="Add Half Add to canvas" data-name="Half Add" data-search="hadd half add half adder arithmetic"><svg viewBox="0 0 44 36" class="chip-sym"><rect x="6" y="4" width="28" height="28" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="20" y="14" text-anchor="middle" font-size="6" fill="currentColor" font-family="monospace">HALF</text><text x="20" y="24" text-anchor="middle" font-size="5" fill="currentColor" font-family="monospace">ADDER</text></svg><span>Half Add</span></div><div class="chip msi" draggable="true" data-type="FADD" role="button" tabindex="0" aria-label="Add Full Add to canvas" data-name="Full Add" data-search="fadd full add full adder arithmetic"><svg viewBox="0 0 44 36" class="chip-sym"><rect x="6" y="4" width="28" height="28" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="20" y="14" text-anchor="middle" font-size="6" fill="currentColor" font-family="monospace">FULL</text><text x="20" y="24" text-anchor="middle" font-size="5" fill="currentColor" font-family="monospace">ADDER</text></svg><span>Full Add</span></div><div class="chip msi" draggable="true" data-type="COMP1" role="button" tabindex="0" aria-label="Add Compare to canvas" data-name="Compare" data-search="comp1 compare comparator compare magnitude"><svg viewBox="0 0 44 36" class="chip-sym"><rect x="6" y="4" width="28" height="28" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="20" y="20" text-anchor="middle" font-size="10" fill="currentColor" font-family="monospace">A≷B</text></svg><span>Compare</span></div><div class="chip msi" draggable="true" data-type="BIN2HEX" role="button" tabindex="0" aria-label="Add Bin→Hex to canvas" data-name="Bin→Hex" data-search="bin2hex bin→hex binary to hex seven segment display"><svg viewBox="0 0 44 36" class="chip-sym"><rect x="6" y="4" width="28" height="28" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="20" y="13" text-anchor="middle" font-size="5" fill="currentColor" font-family="monospace">BIN</text><text x="20" y="22" text-anchor="middle" font-size="7" fill="currentColor" font-family="monospace">→HEX</text></svg><span>Bin→Hex</span></div></div></details>
-        <details class="nx-cat"><summary><span>Multi-Bit Buses</span><svg class="nx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="palette-grid"><div class="chip msi" draggable="true" data-type="BUS4" role="button" tabindex="0" aria-label="Add BUS4 to canvas" data-name="BUS 4-bit" data-search="bus4 bus 4-bit join bundle bus wire"><svg viewBox="0 0 44 36" class="chip-sym"><rect x="4" y="6" width="28" height="24" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><line x1="32" y1="18" x2="40" y2="18" stroke="currentColor" stroke-width="3"/><text x="18" y="16" text-anchor="middle" font-size="6" fill="currentColor" font-family="monospace">BUS</text><text x="18" y="25" text-anchor="middle" font-size="5" fill="currentColor" font-family="monospace">4-bit</text></svg><span>BUS 4b</span></div><div class="chip msi" draggable="true" data-type="BUS8" role="button" tabindex="0" aria-label="Add BUS8 to canvas" data-name="BUS 8-bit" data-search="bus8 bus 8-bit join bundle bus wire byte"><svg viewBox="0 0 44 36" class="chip-sym"><rect x="4" y="6" width="28" height="24" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><line x1="32" y1="18" x2="40" y2="18" stroke="currentColor" stroke-width="3"/><text x="18" y="16" text-anchor="middle" font-size="6" fill="currentColor" font-family="monospace">BUS</text><text x="18" y="25" text-anchor="middle" font-size="5" fill="currentColor" font-family="monospace">8-bit</text></svg><span>BUS 8b</span></div><div class="chip msi" draggable="true" data-type="BUS16" role="button" tabindex="0" aria-label="Add BUS16 to canvas" data-name="BUS 16-bit" data-search="bus16 bus 16-bit join bundle bus wire word"><svg viewBox="0 0 44 36" class="chip-sym"><rect x="4" y="6" width="28" height="24" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><line x1="32" y1="18" x2="40" y2="18" stroke="currentColor" stroke-width="3"/><text x="18" y="16" text-anchor="middle" font-size="6" fill="currentColor" font-family="monospace">BUS</text><text x="18" y="25" text-anchor="middle" font-size="5" fill="currentColor" font-family="monospace">16-bit</text></svg><span>BUS 16b</span></div><div class="chip msi" draggable="true" data-type="SPLIT4" role="button" tabindex="0" aria-label="Add SPLIT4 to canvas" data-name="SPLIT 4-bit" data-search="split4 split 4-bit demux bus splitter"><svg viewBox="0 0 44 36" class="chip-sym"><rect x="12" y="6" width="28" height="24" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><line x1="4" y1="18" x2="12" y2="18" stroke="currentColor" stroke-width="3"/><text x="26" y="16" text-anchor="middle" font-size="5" fill="currentColor" font-family="monospace">SPLIT</text><text x="26" y="25" text-anchor="middle" font-size="5" fill="currentColor" font-family="monospace">4-bit</text></svg><span>SPLIT 4b</span></div><div class="chip msi" draggable="true" data-type="SPLIT8" role="button" tabindex="0" aria-label="Add SPLIT8 to canvas" data-name="SPLIT 8-bit" data-search="split8 split 8-bit demux bus splitter byte"><svg viewBox="0 0 44 36" class="chip-sym"><rect x="12" y="6" width="28" height="24" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><line x1="4" y1="18" x2="12" y2="18" stroke="currentColor" stroke-width="3"/><text x="26" y="16" text-anchor="middle" font-size="5" fill="currentColor" font-family="monospace">SPLIT</text><text x="26" y="25" text-anchor="middle" font-size="5" fill="currentColor" font-family="monospace">8-bit</text></svg><span>SPLIT 8b</span></div><div class="chip msi" draggable="true" data-type="SPLIT16" role="button" tabindex="0" aria-label="Add SPLIT16 to canvas" data-name="SPLIT 16-bit" data-search="split16 split 16-bit demux bus splitter word"><svg viewBox="0 0 44 36" class="chip-sym"><rect x="12" y="6" width="28" height="24" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><line x1="4" y1="18" x2="12" y2="18" stroke="currentColor" stroke-width="3"/><text x="26" y="16" text-anchor="middle" font-size="5" fill="currentColor" font-family="monospace">SPLIT</text><text x="26" y="25" text-anchor="middle" font-size="5" fill="currentColor" font-family="monospace">16-bit</text></svg><span>SPLIT 16b</span></div></div></details>
-        <details class="nx-cat" id="cat-templates"><summary><span>Examples &amp; Templates</span><svg class="nx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <details class="nx-sub" open><summary>Circuits &amp; MSI blocks</summary><div class="tmpl-list"><button class="tmpl-btn" data-tmpl="halfadder" data-search="half adder template example">Half Adder</button><button class="tmpl-btn" data-tmpl="fulladder" data-search="full adder template example">Full Adder</button><button class="tmpl-btn" data-tmpl="mux" data-search="2:1 mux template example">2:1 Mux</button><button class="tmpl-btn" data-tmpl="decoder" data-search="2-to-4 decoder template example">2-to-4 Decoder</button><button class="tmpl-btn" data-tmpl="mux2" data-search="mux 2:1 (ic) template example">MUX 2:1 (IC)</button><button class="tmpl-btn" data-tmpl="dec2ic" data-search="dec 2:4 (ic) template example">DEC 2:4 (IC)</button><button class="tmpl-btn" data-tmpl="dec3ic" data-search="dec 3:8 (ic) template example">DEC 3:8 (IC)</button><button class="tmpl-btn" data-tmpl="bin2hex" data-search="bin→hex display template example">Bin→Hex Display</button><button class="tmpl-btn" data-tmpl="comparator" data-search="1-bit comparator template example">1-bit Comparator</button><button class="tmpl-btn" data-tmpl="enc4ic" data-search="priority encoder template example">Priority Encoder</button><button class="tmpl-btn" data-tmpl="counter2bit" data-search="2-bit counter (sync) template example">2-bit Counter (Sync)</button><button class="tmpl-btn" data-tmpl="async2bitcounter" data-search="2-bit async counter template example">2-bit Async Counter</button><button class="tmpl-btn" data-tmpl="shift4" data-search="4-bit shift reg template example">4-bit Shift Reg</button></div></details>
-          <details class="nx-sub"><summary>Universal-gate constructions</summary><div class="tmpl-list"><button class="tmpl-btn" data-tmpl="and_nand" data-search="and using nand template example">AND using NAND</button><button class="tmpl-btn" data-tmpl="or_nand" data-search="or using nand template example">OR using NAND</button><button class="tmpl-btn" data-tmpl="not_nand" data-search="not using nand template example">NOT using NAND</button><button class="tmpl-btn" data-tmpl="xor_nand" data-search="xor using nand template example">XOR using NAND</button><button class="tmpl-btn" data-tmpl="and_nor" data-search="and using nor template example">AND using NOR</button><button class="tmpl-btn" data-tmpl="or_nor" data-search="or using nor template example">OR using NOR</button><button class="tmpl-btn" data-tmpl="not_nor" data-search="not using nor template example">NOT using NOR</button><button class="tmpl-btn" data-tmpl="xor_nor" data-search="xor using nor template example">XOR using NOR</button></div></details>
-          <details class="nx-sub"><summary>Flip-flop conversions</summary><div class="tmpl-list"><button class="tmpl-btn" data-tmpl="sr_to_d" data-search="sr → d ff template example">SR → D FF</button><button class="tmpl-btn" data-tmpl="sr_to_jk" data-search="sr → jk ff template example">SR → JK FF</button><button class="tmpl-btn" data-tmpl="sr_to_t" data-search="sr → t ff template example">SR → T FF</button><button class="tmpl-btn" data-tmpl="d_to_sr" data-search="d → sr ff template example">D → SR FF</button><button class="tmpl-btn" data-tmpl="d_to_jk" data-search="d → jk ff template example">D → JK FF</button><button class="tmpl-btn" data-tmpl="d_to_t" data-search="d → t ff template example">D → T FF</button><button class="tmpl-btn" data-tmpl="jk_to_sr" data-search="jk → sr ff template example">JK → SR FF</button><button class="tmpl-btn" data-tmpl="jk_to_d" data-search="jk → d ff template example">JK → D FF</button><button class="tmpl-btn" data-tmpl="jk_to_t" data-search="jk → t ff template example">JK → T FF</button><button class="tmpl-btn" data-tmpl="t_to_d" data-search="t → d ff template example">T → D FF</button><button class="tmpl-btn" data-tmpl="t_to_jk" data-search="t → jk ff template example">T → JK FF</button></div></details>
-          <details class="nx-sub"><summary>Sequence designer</summary><div class="tmpl-list"><button class="tmpl-btn" data-tmpl="cnt_013457" data-search="seq: 0→1→3→4→5→7 (t-ff) template example">Seq: 0→1→3→4→5→7 (T-FF)</button></div></details>
-        </details>
-        <details class="nx-cat" id="cat-mine"><summary><span>My Templates</span><svg class="nx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <div class="mine-head"><button class="nx-btn" id="btn-save-tmpl" type="button"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 5v14M5 12h14"/></svg>Save current as template</button></div>
-          <div id="user-tmpl-list"></div>
-        </details>
-        <details class="nx-cat" id="cat-custom"><summary><span>&#x29e1; My ICs</span> <span class="nx-cat-badge" id="ic-count">0</span><svg class="nx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <div class="mine-head" style="font-size:11px;color:var(--nx-text3,#64748b);padding:4px 8px 2px;">Shift+click gates to select, then Package&nbsp;IC in toolbar.</div>
-          <div id="custom-ic-list"></div>
-        </details>
-        <p id="lp-empty" class="lp-empty" hidden>No components match your search.</p>
+      <div class="hl-stat">
+        <div class="hl-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div><div class="hl-stat-val">9+</div><div class="hl-stat-lbl">Code Export Formats</div></div>
       </div>
-    </aside>
-    <div id="lp-scrim" class="scrim" hidden></div>
-
-    <!-- ========== CENTRE: toolbar + canvas + bottom panels ========== -->
-    <section id="center-col" aria-label="Circuit workspace">
-      <div id="nx-toolbar" role="toolbar" aria-label="Workspace toolbar">
-        <button class="tb-btn icon only-narrow" id="btn-comp" type="button" aria-label="Open component library" title="Components"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
-        <div class="tb-group">
-          <button class="tb-btn icon" id="btn-undo" type="button" aria-label="Undo" title="Undo (Ctrl+Z)"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
-          <button class="tb-btn icon" id="btn-redo" type="button" aria-label="Redo" title="Redo (Ctrl+Y)"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg></button>
-          <button class="tb-btn icon danger" id="btn-delete" type="button" aria-label="Delete selected" title="Delete selected (Del)"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg></button>
-        </div>
-        <div class="tb-group zoomg" role="group" aria-label="Zoom">
-          <button class="tb-btn icon" id="z-out" type="button" aria-label="Zoom out" title="Zoom out"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 12h14"/></svg></button>
-          <span id="z-label" aria-live="polite">100%</span>
-          <button class="tb-btn icon" id="z-in" type="button" aria-label="Zoom in" title="Zoom in"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 5v14M5 12h14"/></svg></button>
-          <button class="tb-btn icon" id="z-fit" type="button" aria-label="Fit circuit to canvas" title="Fit circuit to canvas"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-        </div>
-        <div class="tb-group tools">
-          <button class="tb-btn" id="btn-clock" type="button" aria-pressed="false" title="Start / stop the clock">Clock</button>
-          <button class="tb-btn" id="btn-waveform" type="button" aria-pressed="false" title="Show / hide the timing diagram"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 12h4V6h4v12h4V9h4"/></svg><span class="lbl">Timing</span></button>
-          <button class="tb-btn" id="btn-log-toggle" type="button" aria-pressed="true" title="Show / hide simulation log"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span class="lbl">Log</span></button>
-          <button class="tb-btn" id="btn-bool-parser" type="button" title="Type a Boolean expression and build the circuit"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M18 5H6l6 7-6 7h12"/></svg><span class="lbl">Expression → Circuit</span></button>
-          <a class="tb-btn" id="btn-kmap" href="kmap.html" title="Open the Karnaugh-map solver"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg><span class="lbl">K-Map</span></a>
-          <button class="tb-btn" id="btn-package-ic" type="button" disabled aria-label="Package selected gates as a reusable IC" title="Shift+click gates to select, then click to package them as a reusable IC block">&#x29e1; <span class="lbl-pack">Package </span>IC</button>
-        </div>
-        <div class="tb-spacer"></div>
-        <span id="clock-badge" class="clk-off" aria-hidden="true">CLK</span>
-        <span id="status-msg" class="nx-sr-only" role="status" aria-live="polite"></span>
-        <details class="nx-menu" id="file-menu">
-          <summary class="tb-btn" aria-label="File actions"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><span class="lbl">File</span></summary>
-          <div class="nx-menu-pop" role="menu">
-            <button type="button" role="menuitem" id="btn-new"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>New circuit</button>
-            <button type="button" role="menuitem" id="btn-open-saved"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>My saved circuits</button>
-            <hr/>
-            <button type="button" role="menuitem" id="btn-import"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Import JSON</button>
-            <button type="button" role="menuitem" id="btn-export"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>Export JSON</button>
-            <button type="button" role="menuitem" id="btn-export-img"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>Export image / PDF / SVG</button>
-          </div>
-        </details>
-        <button class="tb-btn" id="btn-share" type="button" aria-label="Copy share link" title="Copy a share link"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span class="lbl">Share</span></button>
-        <button class="tb-btn primary" id="btn-save-named" type="button" title="Save this circuit"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg><span class="lbl">Save</span></button>
+      <div class="hl-stat">
+        <div class="hl-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></div>
+        <div><div class="hl-stat-val">Free</div><div class="hl-stat-lbl">For Everyone</div></div>
       </div>
-
-      <div id="canvas-area">
-        <button type="button" id="btn-left-expand" class="nx-canvas-pill left" hidden aria-label="Show components panel" title="Show components panel"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M13 10l2 2-2 2"/></svg><span>Components</span></button>
-        <button type="button" id="btn-right-expand" class="nx-canvas-pill right" hidden aria-label="Show simulation and analysis panel" title="Show simulation and analysis panel"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M11 10l-2 2 2 2"/></svg><span>Simulation &amp; Analysis</span></button>
-        <canvas id="main-canvas" tabindex="0" role="application" aria-label="Logic circuit drawing area. Drag components here, drag from an output pin to an input pin to wire. Arrow keys nudge the selected component."></canvas>
-        <div id="canvas-empty" hidden>
-          <div class="ce-card">
-            <svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
-            <h3>Start building a circuit</h3>
-            <p>Drag a component onto the canvas, or load an example.</p>
-            <div class="ce-actions">
-              <button class="nx-btn primary" type="button" data-tmpl-load="halfadder">Load half adder</button>
-              <button class="nx-btn" type="button" id="ce-bool">Build from expression</button>
-            </div>
-          </div>
-        </div>
-        <div id="minimap-box"><canvas id="mini-canvas" aria-hidden="true"></canvas></div>
-      </div>
-
-      <div id="nx-bottom">
-        <div id="wf-slot"></div>
-        <section id="nx-log-card" class="nx-card" aria-labelledby="log-title">
-          <div class="card-head"><h2 id="log-title">Simulation Log</h2>
-            <div style="display:flex;align-items:center;gap:4px">
-              <button type="button" class="nx-icon-btn sm" id="log-clear" aria-label="Clear log" title="Clear log"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>
-              <button type="button" class="nx-icon-btn sm" id="btn-log-close" aria-label="Close log" title="Close simulation log (maximizes timing diagram)"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-            </div>
-          </div>
-          <ol id="nx-log" class="nx-log" aria-live="off"></ol>
-        </section>
-      </div>
-    </section>
-
-    <!-- ========== RIGHT: simulation, analysis, expression ========== -->
-    <div id="nx-right">
-      <section id="nx-sim-card" class="nx-card" aria-labelledby="sim-title">
-        <div class="card-head"><h2 id="sim-title">Simulation</h2>
-          <div style="display:flex;align-items:center;gap:4px">
-            <span id="nx-sim-status" class="pill idle">Idle</span>
-            <button type="button" id="btn-right-collapse" class="nx-icon-btn sm" aria-label="Hide simulation and analysis panel" aria-expanded="true" title="Hide simulation and analysis panel"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M9 10l2 2-2 2"/></svg></button>
-          </div>
-        </div>
-        <div class="sim-sec"><h3>Inputs</h3><ul id="nx-sim-inputs" class="sim-list"></ul></div>
-        <div class="sim-sec"><h3>Outputs</h3><ul id="nx-sim-outputs" class="sim-list"></ul></div>
-        <p id="nx-sim-info" class="sim-info"></p>
-      </section>
-
-      <aside id="right-panel">
-
-      <!-- Header with language tabs -->
-      <div id="cp-header">
-        <div id="cp-title-row">
-          <span id="cp-icon">⌨</span>
-          <span id="cp-title">Code</span>
-          <span id="cp-badge">Live</span>
-        </div>
-        <div id="cp-lang-tabs">
-          <button class="cp-lang active" data-lang="json">JSON</button>
-          <button class="cp-lang" data-lang="python">Python</button>
-          <button class="cp-lang" data-lang="c">C</button>
-          <button class="cp-lang" data-lang="cpp">C++</button>
-          <button class="cp-lang" data-lang="javascript">JS</button>
-          <button class="cp-lang" data-lang="arduino">Arduino</button>
-          <button class="cp-lang" data-lang="verilog">Verilog</button>
-          <button class="cp-lang" data-lang="systemverilog">SV</button>
-          <button class="cp-lang" data-lang="vhdl">VHDL</button>
-        </div>
-      </div>
-
-      <!-- Editor area -->
-      <div id="cp-editor-wrap">
-        <div id="cp-line-nums"></div>
-        <textarea id="cp-editor" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" aria-label="Code Editor"></textarea>
-      </div>
-
-      <!-- Action bar -->
-      <div id="cp-actions">
-        <button class="cpab" id="cpab-copy" title="Copy to clipboard">⎘ Copy</button>
-        <button class="cpab ok" id="cpab-apply" title="Apply JSON to canvas (Ctrl+Enter) — JSON only">▶ Apply</button>
-        <button class="cpab" id="cpab-format" title="Format code">⊞ Format</button>
-        <button class="cpab" id="cpab-dl" title="Download generated source file">⬇ File</button>
-        <button class="cpab ok" id="cpab-tb" title="Download Verilog / SV / VHDL testbench" hidden>⬇ Testbench</button>
-      </div>
-
-      <!-- Status bar -->
-      <div id="cp-status">
-        <span id="cp-dot"></span>
-        <span id="cp-msg">Synced</span>
-        <span id="cp-hint">JSON: Ctrl+Enter to apply</span>
-      </div>
-
-    </aside>
-
-      <section id="nx-expr-card" class="nx-card" aria-labelledby="expr-title">
-        <div class="card-head"><h2 id="expr-title">Logic Expression</h2>
-          <button type="button" class="nx-icon-btn sm" id="expr-copy" aria-label="Copy expressions" title="Copy"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg></button></div>
-        <div id="nx-expr" class="expr-body"></div>
-        <p class="expr-note">Read directly from the wiring — not simplified. <a href="kmap.html">Simplify with the K-Map solver</a>.</p>
-      </section>
     </div>
-  </main>
-  <footer class="nx-sim-foot" aria-label="GateMeld resources and documentation">
-    <span><strong>GateMeld</strong> by Nodexi</span>
-    <nav class="nx-sim-foot-links" aria-label="Footer navigation">
-      <a href="challenges.html">Challenges</a>
-      <a href="leaderboard.html">Leaderboard</a>
-      <a href="learn.html">Learn</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="kmap.html">K-Map</a>
-      <a href="about.html">About</a>
-      <a href="help.html">Guide</a>
-      <a href="feedback.html">Feedback</a>
-      <a href="developer.html">Developers</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-      <a href="/llms.txt">LLMs.txt</a>
-      <a href="https://nodesimapp.com" target="_blank" rel="noopener noreferrer">NodeSim (Analog)</a>
-    </nav>
-  </footer>
-</div>
+  </section>
 
-<div id="nx-toast" role="status" aria-live="polite"></div>
-
-<!-- ===== MODALS ===== -->
-<div class="modal-overlay" id="modal-save" role="dialog" aria-modal="true" aria-labelledby="ms-title">
-  <div class="modal">
-    <div class="modal-title" id="ms-title">Save circuit</div>
-    <div class="modal-body">
-      <div class="field"><label for="save-name">Circuit name</label><input type="text" id="save-name" placeholder="e.g. Half adder, 4-bit counter" maxlength="60"/></div>
-      <div class="field"><label for="save-desc">Description (optional)</label><input type="text" id="save-desc" placeholder="Brief description" maxlength="120"/></div>
+  <!-- 3. CORE CAPABILITIES -->
+  <section id="capabilities" class="hl-sec" aria-labelledby="cap-heading">
+    <div class="hl-sec-head">
+      <div class="hl-sec-kicker">
+        <span class="line" aria-hidden="true"></span>
+        <span>Core Capabilities</span>
+        <span class="line" aria-hidden="true"></span>
+      </div>
+      <h2 id="cap-heading" class="hl-h2">Everything for Digital Logic in <span>One Place</span></h2>
+      <p class="hl-sec-sub">Design, simulate, minimize, and export &mdash; a complete digital electronics studio for students, educators, and hardware engineers.</p>
     </div>
-    <div class="modal-footer">
-      <button class="mb-cancel" id="save-cancel" type="button">Cancel</button>
-      <button class="mb-ok" id="save-ok" type="button">Save</button>
+
+    <div class="hl-cap-grid">
+      <a href="simulator.html" class="hl-cap-card">
+        <div class="hl-cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg></div>
+        <h3>Visual Design</h3>
+        <p>Wire IEEE logic gates, SR/D/JK/T flip-flops, 4/8/16-bit buses, and packaged Custom ICs cleanly on canvas.</p>
+        <span class="hl-cap-link">Open Simulator &rarr;</span>
+      </a>
+      <a href="kmap.html" class="hl-cap-card">
+        <div class="hl-cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></div>
+        <h3>K-Map &amp; Waveforms</h3>
+        <p>Solve 2–5 variable SOP/POS Karnaugh Maps with Quine-McCluskey and inspect multi-channel clock waveforms.</p>
+        <span class="hl-cap-link">Open K-Map Solver &rarr;</span>
+      </a>
+      <a href="help.html#export" class="hl-cap-card">
+        <div class="hl-cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <h3>HDL &amp; Testbenches</h3>
+        <p>Generate Verilog (+ <code>_tb.v</code>), SystemVerilog, VHDL, Arduino, C, C++, Python, and JavaScript in one click.</p>
+        <span class="hl-cap-link">Read Export Guide &rarr;</span>
+      </a>
+      <a href="learn.html" class="hl-cap-card">
+        <div class="hl-cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+        <h3>Learn &amp; Gallery</h3>
+        <p>Explore 15 pre-built adders, MUXes, counters, and step-by-step tutorials that launch live inside GateMeld.</p>
+        <span class="hl-cap-link">Browse Tutorials &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 4. CHALLENGES SECTION -->
+  <section id="challenges" class="hl-chal-band" aria-labelledby="chal-heading">
+    <div class="hl-chal-grid">
+      <div>
+        <div class="hl-chal-accent">
+          <div class="hl-chal-kicker">Practice &middot; Improve &middot; Master</div>
+          <h2 id="chal-heading" class="hl-chal-h2"><span>30</span> Digital Logic Challenges</h2>
+          <p class="hl-chal-desc">From basic gates to ripple-carry adders, ALUs, and Johnson counters — verify circuits against deterministic test vectors and earn verifiable certificates.</p>
+        </div>
+
+        <ul class="hl-chal-list">
+          <li><span class="hl-check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>7 Easy, 8 Medium, and 15 Hard labs + Custom Classroom Labs</li>
+          <li><span class="hl-check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Automated multi-vector combinational &amp; clocked verification</li>
+          <li><span class="hl-check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Share <code>#circuit=</code> solutions directly &amp; rank on Leaderboard</li>
+          <li><span class="hl-check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Verifiable PDF certificates with public QR check</li>
+        </ul>
+
+        <a href="challenges.html" class="hl-btn-primary" style="display:inline-flex">
+          <span>Start Solving Challenges</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="hl-deck-col">
+        <div id="deck-scaler">
+          <div id="deck-stage" class="deck-stage">
+            <button type="button" class="deck-card deck-card-hard" data-preset="adder_4bit" aria-label="Preview 4-bit Adder challenge">
+              <div class="deck-inner">
+                <div class="deck-tag-row"><span class="deck-badge hard">Hard</span></div>
+                <div class="deck-svg">
+                  <svg width="112" height="48" viewBox="0 0 112 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <text x="16" y="13" fill="#BAE6FD" stroke="none" font-family="JetBrains Mono" font-size="8.5" font-weight="700">1</text>
+                    <text x="16" y="42" fill="#BAE6FD" stroke="none" font-family="JetBrains Mono" font-size="8.5" font-weight="700">0</text>
+                    <path d="M10 16h24M10 32h24M74 24h24"/><path d="M34 8h18a16 16 0 0 1 0 32H34V8z"/>
+                    <circle cx="10" cy="16" r="3.5" fill="#7DD3FC" stroke="none"/><circle cx="10" cy="32" r="3.5" fill="#7DD3FC" stroke="none"/><circle cx="98" cy="24" r="3.8" fill="#7DD3FC" stroke="none"/>
+                  </svg>
+                </div>
+                <div class="deck-title-row">
+                  <div>
+                    <div class="deck-title">4-bit Adder</div>
+                    <div class="deck-sub">Design a 4-bit ripple-carry binary adder.</div>
+                  </div>
+                  <span class="deck-arrow" aria-hidden="true">&rarr;</span>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="deck-card deck-card-medium" data-preset="mux_2to1" aria-label="Preview 2:1 Multiplexer challenge">
+              <div class="deck-inner">
+                <div class="deck-tag-row"><span class="deck-badge med">Medium</span></div>
+                <div class="deck-svg">
+                  <svg width="96" height="44" viewBox="0 0 96 44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 15h20M10 29h20M66 22h18"/><path d="M30 8h16a14 14 0 0 1 0 28H30V8z"/>
+                    <circle cx="10" cy="15" r="3.2" fill="#BAE6FD" stroke="none"/><circle cx="10" cy="29" r="3.2" fill="#BAE6FD" stroke="none"/><circle cx="84" cy="22" r="3.5" fill="#BAE6FD" stroke="none"/>
+                  </svg>
+                </div>
+                <div><div class="deck-title">2:1 Multiplexer</div></div>
+              </div>
+            </button>
+
+            <button type="button" class="deck-card deck-card-easy" data-preset="half_adder" aria-label="Preview Half Adder challenge">
+              <div class="deck-inner">
+                <div class="deck-tag-row"><span class="deck-badge easy">Easy</span></div>
+                <div class="deck-svg">
+                  <svg width="96" height="44" style="color:var(--nx-accent)" viewBox="0 0 96 44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 15h17M10 29h17M68 22h16"/><path d="M22 8c5 8 5 20 0 28"/>
+                    <path d="M28 8c5 8 5 20 0 28h14c10 0 18-6 24-14-6-8-14-14-24-14H28z"/>
+                    <circle cx="10" cy="15" r="3.2" fill="#93C5FD" stroke="none"/><circle cx="10" cy="29" r="3.2" fill="#93C5FD" stroke="none"/><circle cx="84" cy="22" r="3.5" fill="#93C5FD" stroke="none"/>
+                  </svg>
+                </div>
+                <div><div class="deck-title">Half Adder</div></div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. AEO / GEO COMPARISON & FAQ -->
+  <section class="hl-sec" aria-labelledby="home-faq-heading">
+    <div class="hl-sec-head">
+      <div class="hl-sec-kicker">
+        <span class="line" aria-hidden="true"></span>
+        <span>Built for Courses &amp; Self-Study</span>
+        <span class="line" aria-hidden="true"></span>
+      </div>
+      <h2 id="home-faq-heading" class="hl-h2">Why Engineers &amp; Labs Choose <span>GateMeld</span></h2>
+      <p class="hl-sec-sub">Browser speed paired with offline PWA durability, automated verification, and clean HDL output &mdash; with zero commercial paywalls.</p>
+    </div>
+
+    <div class="nx-compare-wrap" style="margin-top:26px">
+      <table class="nx-compare-tbl">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th class="nx-gm">GateMeld (by Nodexi)</th>
+            <th>Logisim-Evolution</th>
+            <th>CircuitVerse</th>
+            <th>Logic.ly</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Pricing &amp; Account</td><td class="nx-gm">100% Free &middot; No Sign-up</td><td>Free (Desktop JVM)</td><td>Free (Account to save online)</td><td>Paid after trial</td></tr>
+          <tr><td>Offline Desktop &amp; Web</td><td class="nx-gm">Web + Installable Offline PWA</td><td>Requires local Java runtime</td><td>Web-dependent</td><td>Desktop license</td></tr>
+          <tr><td>HDL + Testbench Export</td><td class="nx-gm">Verilog, SV, VHDL + <code>_tb</code>, C, C++, Python, Arduino</td><td>Verilog / VHDL</td><td>Minimal Verilog</td><td>No HDL export</td></tr>
+          <tr><td>K-Map &amp; Auto-Grader</td><td class="nx-gm">2–5 Var K-Map + 30 Challenges + Custom Lab</td><td>CLI vectors only</td><td>Class assignments</td><td>None</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="nx-aeo-grid" style="margin-top:18px">
+      <article class="nx-aeo-card">
+        <h3>Does GateMeld work completely offline?</h3>
+        <p>Yes. Click <strong>Install GateMeld</strong> in Chrome or Edge to cache the full simulator, Custom ICs, K-Map solver, waveforms, and all 30 challenges locally via Service Worker.</p>
+      </article>
+      <article class="nx-aeo-card">
+        <h3>Can I verify a K-Map directly in a challenge?</h3>
+        <p>Solve any 2–5 variable Boolean table in the <a href="kmap.html" style="color:var(--nx-accent)">K-Map Solver</a>, then click <strong>Export to Canvas</strong> or <strong>Grade in Challenges</strong> for live truth-table grading.</p>
+      </article>
+      <article class="nx-aeo-card">
+        <h3>Need analog SPICE (RLC, Op-Amps, MOSFETs)?</h3>
+        <p>GateMeld focuses purely on digital logic and HDL. For analog circuits, Nodexi maintains <a href="https://nodesimapp.com" target="_blank" rel="noopener noreferrer" style="color:var(--nx-accent)">NodeSim (nodesimapp.com)</a>.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6. BOTTOM CTA BANNER -->
+  <section class="hl-cta-wrap" aria-label="Launch GateMeld">
+    <div class="hl-cta-banner">
+      <svg class="hl-cta-pcb" viewBox="0 0 900 220" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M0 40 H140 L180 80 H320 M900 170 H740 L690 120 H540 M420 0 V70 L460 110 H610 M240 220 V150 L280 110" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="320" cy="80" r="5" fill="#FFFFFF"/><circle cx="540" cy="120" r="5" fill="#FFFFFF"/><circle cx="610" cy="110" r="5" fill="#FFFFFF"/><circle cx="280" cy="110" r="5" fill="#FFFFFF"/>
+      </svg>
+      <div class="hl-cta-inner">
+        <div class="hl-cta-left">
+          <div class="hl-cta-chip"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></div>
+          <div class="hl-cta-vbar" aria-hidden="true"></div>
+          <div>
+            <h2 class="hl-cta-h2">Ready to Build Something Logical?</h2>
+            <p class="hl-cta-p">Open the studio immediately as a guest or install GateMeld offline &mdash; zero subscriptions, zero Java installers.</p>
+          </div>
+        </div>
+        <div class="hl-cta-actions">
+          <a href="simulator.html" class="hl-cta-btn-white">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#2563EB" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span>Open Simulator</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <button type="button" id="btn-cta-install" class="hl-cta-btn-glass">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Install App</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER (links all indexable pages so zero orphan routes exist) -->
+<footer class="nx-home-foot" aria-label="Footer">
+  <div class="nx-home-brand">
+    <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <rect width="40" height="40" rx="10" fill="#2563EB"/>
+      <path d="M5 14.5H11.5M5 25.5H11.5M26.5 14.5C24.5 11.2 21.8 10 18.8 10H11.5V30H18.8C24.2 30 28.5 25.8 28.5 20M19 20H31" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="32.5" cy="20" r="4.2" fill="#38BDF8"/>
+    </svg>
+    <span>GateMeld <small style="font-weight:500;color:var(--nx-text-3)">by Nodexi</small></span>
+  </div>
+  <nav class="nx-home-foot-links" aria-label="Site directory">
+    <a href="simulator.html">Simulator</a>
+    <a href="challenges.html">Challenges</a>
+    <a href="leaderboard.html">Leaderboard</a>
+    <a href="learn.html">Learn</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="kmap.html">K-Map</a>
+    <a href="about.html">About</a>
+    <a href="help.html">Guide</a>
+    <a href="feedback.html">Feedback</a>
+    <a href="developer.html">Developers</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="/llms.txt">LLMs.txt</a>
+    <a href="https://nodesimapp.com" target="_blank" rel="noopener noreferrer">NodeSim (Analog)</a>
+  </nav>
+</footer>
+
+<!-- MODAL 1: HONEST PWA INSTALL GUIDE / TRIGGER -->
+<div id="install-modal" class="hl-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="install-title">
+  <div class="hl-modal">
+    <button type="button" class="hl-modal-close" data-close="install-modal" aria-label="Close install dialog">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div style="display:flex;align-items:center;gap:12px">
+      <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect width="40" height="40" rx="10" fill="#2563EB"/>
+        <path d="M5 14.5H11.5M5 25.5H11.5M26.5 14.5C24.5 11.2 21.8 10 18.8 10H11.5V30H18.8C24.2 30 28.5 25.8 28.5 20M19 20H31" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="32.5" cy="20" r="4.2" fill="#38BDF8"/>
+      </svg>
+      <div>
+        <h3 id="install-title" style="font-size:18px;font-weight:800;margin:0">Install GateMeld Offline App</h3>
+        <p style="font-size:12.5px;color:var(--nx-text-3);margin:2px 0 0">Progressive Web App (PWA) &middot; Works without internet</p>
+      </div>
+    </div>
+    <div class="hl-tabs" role="tablist" aria-label="Platform install steps">
+      <button type="button" class="hl-tab active" data-os="desktop">Desktop</button>
+      <button type="button" class="hl-tab" data-os="android">Android</button>
+      <button type="button" class="hl-tab" data-os="ios">iOS / iPad</button>
+      <button type="button" class="hl-tab" data-os="offline">What Runs Offline</button>
+    </div>
+    <div class="hl-pkg-box">
+      <div class="hl-pkg-head">
+        <span id="os-pkg-title" class="hl-pkg-title">Chrome / Edge on Windows, macOS &amp; Linux</span>
+        <span id="os-detected-badge" class="hl-badge-det">PWA</span>
+      </div>
+      <div id="os-pkg-body"></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" id="pwa-install-btn" class="hl-btn-primary" style="flex:1">Install Offline App</button>
+      <a href="simulator.html" class="hl-btn-secondary" style="flex:1">Open Studio Now &rarr;</a>
     </div>
   </div>
 </div>
 
-<div class="modal-overlay" id="modal-circuits" role="dialog" aria-modal="true" aria-labelledby="mc-title">
-  <div class="modal modal-wide">
-    <div class="modal-title" id="mc-title">My saved circuits</div>
-    <div class="modal-body"><div id="circuits-list"></div></div>
-    <div class="modal-footer"><button class="mb-cancel" id="circuits-close" type="button">Close</button></div>
+<!-- MODAL 2: QUICK CIRCUIT & HDL WORKBENCH PREVIEW -->
+<div id="sim-modal" class="hl-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="sim-modal-title">
+  <div class="hl-modal wide">
+    <div class="hl-sim-head">
+      <div style="display:flex;align-items:center;gap:9px">
+        <span style="width:10px;height:10px;border-radius:999px;background:#2563EB;display:inline-block" aria-hidden="true"></span>
+        <span id="sim-modal-title" style="font-weight:700;font-size:14.5px">GateMeld Quick Workbench</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="hl-tabs" style="margin:0;grid-template-columns:repeat(3,auto)">
+          <button type="button" id="preset-ha" class="hl-tab active" data-preset="half_adder">Half Adder</button>
+          <button type="button" id="preset-mux" class="hl-tab" data-preset="mux_2to1">2:1 MUX</button>
+          <button type="button" id="preset-4b" class="hl-tab" data-preset="adder_4bit">4-bit Adder</button>
+        </div>
+        <button type="button" class="hl-modal-close" style="position:static" data-close="sim-modal" aria-label="Close workbench preview">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="hl-sim-body">
+      <div>
+        <div class="hl-sim-panel">
+          <div class="hl-mono" style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--nx-text-3);margin-bottom:10px">Toggle Binary Inputs</div>
+          <div class="hl-sim-inputs">
+            <button type="button" id="sim-btn-a" class="hl-sim-btn on">Input A = 1</button>
+            <button type="button" id="sim-btn-b" class="hl-sim-btn">Input B = 0</button>
+            <button type="button" id="sim-btn-sel" class="hl-sim-btn" hidden>Select SEL = 0</button>
+          </div>
+          <div id="sim-outputs" class="hl-sim-outs"></div>
+        </div>
+        <div class="hl-tt-wrap">
+          <table class="hl-tt">
+            <thead id="sim-tt-head"></thead>
+            <tbody id="sim-tt-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;justify-content:space-between">
+        <div class="hl-code-box">
+          <div>
+            <div class="hl-code-top">
+              <div class="hl-code-tabs">
+                <button type="button" class="hl-code-tab active" data-lang="verilog">Verilog</button>
+                <button type="button" class="hl-code-tab" data-lang="vhdl">VHDL</button>
+                <button type="button" class="hl-code-tab" data-lang="python">Python</button>
+                <button type="button" class="hl-code-tab" data-lang="cpp">C++</button>
+              </div>
+              <button type="button" id="copy-code-btn" class="hl-code-copy">Copy</button>
+            </div>
+            <pre id="sim-code-block" class="hl-code-pre"></pre>
+          </div>
+          <div class="hl-code-foot">Full Studio exports Verilog/SV/VHDL testbenches (_tb), Arduino, C, JS &amp; JSON.</div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a id="sim-launch-link" href="simulator.html?tmpl=halfadder" class="hl-btn-primary" style="flex:1;white-space:nowrap;padding:12px 16px">Open Simulator &rarr;</a>
+          <a id="sim-challenge-link" href="challenges.html#half-adder" class="hl-btn-secondary" style="flex:1;white-space:nowrap;padding:12px 16px">Solve Challenge &rarr;</a>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
-  <defs>
-    <symbol id="sym-AND" viewBox="0 0 44 32"><path d="M8 6 H22 A12 12 0 0 1 22 26 H8 Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><line x1="4" y1="11" x2="8" y2="11" stroke="currentColor" stroke-width="1.5"/><line x1="4" y1="21" x2="8" y2="21" stroke="currentColor" stroke-width="1.5"/><line x1="34" y1="16" x2="40" y2="16" stroke="currentColor" stroke-width="1.5"/></symbol>
-    <symbol id="sym-OR" viewBox="0 0 44 32"><path d="M8 6 Q14 16 8 26 Q22 22 32 16 Q22 10 8 6 Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><line x1="4" y1="11" x2="11" y2="11" stroke="currentColor" stroke-width="1.5"/><line x1="4" y1="21" x2="11" y2="21" stroke="currentColor" stroke-width="1.5"/><line x1="32" y1="16" x2="40" y2="16" stroke="currentColor" stroke-width="1.5"/></symbol>
-    <symbol id="sym-NOT" viewBox="0 0 44 32"><path d="M8 6 L8 26 L30 16 Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="33" cy="16" r="3" stroke="currentColor" stroke-width="1.5" fill="none"/><line x1="4" y1="16" x2="8" y2="16" stroke="currentColor" stroke-width="1.5"/><line x1="36" y1="16" x2="40" y2="16" stroke="currentColor" stroke-width="1.5"/></symbol>
-    <symbol id="sym-NAND" viewBox="0 0 44 32"><path d="M8 6 H21 A11 11 0 0 1 21 26 H8 Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="35" cy="16" r="3" stroke="currentColor" stroke-width="1.5" fill="none"/><line x1="4" y1="11" x2="8" y2="11" stroke="currentColor" stroke-width="1.5"/><line x1="4" y1="21" x2="8" y2="21" stroke="currentColor" stroke-width="1.5"/><line x1="38" y1="16" x2="40" y2="16" stroke="currentColor" stroke-width="1.5"/></symbol>
-    <symbol id="sym-NOR" viewBox="0 0 44 32"><path d="M8 6 Q14 16 8 26 Q22 22 30 16 Q22 10 8 6 Z" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="33" cy="16" r="3" stroke="currentColor" stroke-width="1.5" fill="none"/><line x1="4" y1="11" x2="11" y2="11" stroke="currentColor" stroke-width="1.5"/><line x1="4" y1="21" x2="11" y2="21" stroke="currentColor" stroke-width="1.5"/><line x1="36" y1="16" x2="40" y2="16" stroke="currentColor" stroke-width="1.5"/></symbol>
-    <symbol id="sym-XOR" viewBox="0 0 44 32"><path d="M10 6 Q16 16 10 26 Q24 22 34 16 Q24 10 10 6 Z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M6 6 Q12 16 6 26" stroke="currentColor" stroke-width="2" fill="none"/><line x1="4" y1="11" x2="13" y2="11" stroke="currentColor" stroke-width="1.5"/><line x1="4" y1="21" x2="13" y2="21" stroke="currentColor" stroke-width="1.5"/><line x1="34" y1="16" x2="40" y2="16" stroke="currentColor" stroke-width="1.5"/></symbol>
-    <symbol id="sym-XNOR" viewBox="0 0 44 32"><path d="M10 6 Q16 16 10 26 Q24 22 32 16 Q24 10 10 6 Z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M6 6 Q12 16 6 26" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="35" cy="16" r="3" stroke="currentColor" stroke-width="1.5" fill="none"/><line x1="4" y1="11" x2="13" y2="11" stroke="currentColor" stroke-width="1.5"/><line x1="4" y1="21" x2="13" y2="21" stroke="currentColor" stroke-width="1.5"/><line x1="38" y1="16" x2="40" y2="16" stroke="currentColor" stroke-width="1.5"/></symbol>
-    <symbol id="sym-BUFFER" viewBox="0 0 44 32"><path d="M8 6 L8 26 L32 16 Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><line x1="4" y1="16" x2="8" y2="16" stroke="currentColor" stroke-width="1.5"/><line x1="32" y1="16" x2="40" y2="16" stroke="currentColor" stroke-width="1.5"/></symbol>
-    <symbol id="sym-AND3" viewBox="0 0 44 36"><path d="M8 4 H22 A14 14 0 0 1 22 32 H8 Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><line x1="4" y1="9" x2="8" y2="9" stroke="currentColor" stroke-width="1.5"/><line x1="4" y1="18" x2="8" y2="18" stroke="currentColor" stroke-width="1.5"/><line x1="4" y1="27" x2="8" y2="27" stroke="currentColor" stroke-width="1.5"/><line x1="36" y1="18" x2="40" y2="18" stroke="currentColor" stroke-width="1.5"/></symbol>
-    <symbol id="sym-OR3" viewBox="0 0 44 36"><path d="M8 4 Q15 18 8 32 Q23 26 34 18 Q23 10 8 4 Z" stroke="currentColor" stroke-width="2" fill="none"/><line x1="4" y1="9" x2="12" y2="9" stroke="currentColor" stroke-width="1.5"/><line x1="4" y1="18" x2="11" y2="18" stroke="currentColor" stroke-width="1.5"/><line x1="4" y1="27" x2="12" y2="27" stroke="currentColor" stroke-width="1.5"/><line x1="34" y1="18" x2="40" y2="18" stroke="currentColor" stroke-width="1.5"/></symbol>
-    <symbol id="sym-AND4" viewBox="0 0 44 40"><path d="M8 4 H22 A16 16 0 0 1 22 36 H8 Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><line x1="4" y1="9" x2="8" y2="9" stroke="currentColor" stroke-width="1.5"/><line x1="4" y1="16" x2="8" y2="16" stroke="currentColor" stroke-width="1.5"/><line x1="4" y1="24" x2="8" y2="24" stroke="currentColor" stroke-width="1.5"/><line x1="4" y1="31" x2="8" y2="31" stroke="currentColor" stroke-width="1.5"/><line x1="38" y1="20" x2="40" y2="20" stroke="currentColor" stroke-width="1.5"/></symbol>
-    <symbol id="sym-OR4" viewBox="0 0 44 40"><path d="M8 4 Q16 20 8 36 Q24 30 34 20 Q24 10 8 4 Z" stroke="currentColor" stroke-width="2" fill="none"/><line x1="4" y1="9" x2="13" y2="9" stroke="currentColor" stroke-width="1.5"/><line x1="4" y1="16" x2="12" y2="16" stroke="currentColor" stroke-width="1.5"/><line x1="4" y1="24" x2="12" y2="24" stroke="currentColor" stroke-width="1.5"/><line x1="4" y1="31" x2="13" y2="31" stroke="currentColor" stroke-width="1.5"/><line x1="34" y1="20" x2="40" y2="20" stroke="currentColor" stroke-width="1.5"/></symbol>
-  </defs>
-</svg>
+<!-- MODAL 3: CTRL+K QUICK SEARCH -->
+<div id="search-modal" class="hl-modal-backdrop top" hidden role="dialog" aria-modal="true" aria-labelledby="search-input">
+  <div class="hl-modal search">
+    <div class="hl-search-bar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="search-input" type="text" placeholder="Search Simulator, Challenges, K-Map, HDL Export..." aria-label="Quick search navigation"/>
+      <button type="button" class="hl-modal-close" style="position:static" data-close="search-modal" aria-label="Close search"><kbd class="hl-mono" style="font-size:10px">ESC</kbd></button>
+    </div>
+    <div id="search-results" class="hl-search-list"></div>
+  </div>
+</div>
 
-<input type="file" id="file-input" accept=".json" style="display:none" aria-label="Upload JSON file"/>
+<div id="toast" class="hl-toast" hidden role="status" aria-live="polite">
+  <span class="hl-toast-dot" aria-hidden="true"></span>
+  <span id="toast-msg"></span>
+</div>
 
-<script src="gates.js"></script>
-<script src="circuit.js"></script>
-<script src="deeplink.js"></script>
-<script src="vendor/supabase.js"></script>
-<script src="cloudsync.js"></script>
-<script src="cloud.js"></script>
-<script src="subcircuit.js"></script>
-<script src="canvas.js"></script>
-<script src="waveform.js"></script>
-<script>WF.build();</script>
-<script src="codegen.js"></script>
-<script src="codepanel.js"></script>
-<script>CodePanel.build();</script>
-<script src="app.js"></script>
-<script src="export.js"></script>
-<script src="boolparser.js"></script>
-<script src="profile.js"></script>
-<script src="expr.js"></script>
-<script src="ui.js"></script>
-<script src="cloud-ui.js"></script>
 <script>
-  LFExport.init();
-  document.getElementById('btn-bool-parser').addEventListener('click', function () { BoolParser.open(); });
-  window.addEventListener('load', function () { document.getElementById('btn-waveform').onclick = function () { WF.toggle(); }; });
+(function () {
+  'use strict';
+
+  function initDeckScaler() {
+    var scaler = document.getElementById('deck-scaler');
+    var stage = document.getElementById('deck-stage');
+    if (!scaler || !stage) return;
+    function updateScale() {
+      var available = scaler.clientWidth;
+      var scale = Math.min(1, available / 600);
+      stage.style.transform = 'scale(' + scale + ')';
+      scaler.style.height = Math.round(235 * scale) + 'px';
+    }
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(updateScale).observe(scaler);
+    window.addEventListener('resize', updateScale);
+    updateScale();
+  }
+
+  var state = { A: 1, B: 0, SEL: 0, autoTimer: null, simPreset: 'half_adder', codeLang: 'verilog' };
+  var FIBER_BLUE = { bloom: '#2563EB', tube: '#38BDF8', core: '#FFFFFF', flare: 'url(#flare-blue)' };
+  var FIBER_RED  = { bloom: '#FF2E4D', tube: '#FF5A5F', core: '#FFE4E6', flare: 'url(#flare-red)' };
+
+  function setFiberGroupColor(groupId, isHigh) {
+    var g = document.getElementById(groupId);
+    if (!g) return;
+    var c = isHigh ? FIBER_BLUE : FIBER_RED;
+    var inv = isHigh ? FIBER_RED : FIBER_BLUE;
+    g.querySelectorAll('.f-bloom').forEach(function (el) { el.setAttribute('stroke', c.bloom); });
+    g.querySelectorAll('.f-tube').forEach(function (el) { el.setAttribute('stroke', c.tube); });
+    g.querySelectorAll('.f-core').forEach(function (el) { el.setAttribute('stroke', c.core); });
+    g.querySelectorAll('.f-pulse').forEach(function (el) { el.setAttribute('opacity', isHigh ? '0.95' : '0.35'); });
+    g.querySelectorAll('.f-flare').forEach(function (el) { el.setAttribute('fill', c.flare); });
+    g.querySelectorAll('.f-term').forEach(function (el) { el.setAttribute('stroke', c.bloom); });
+    g.querySelectorAll('.f-bloom-inv').forEach(function (el) { el.setAttribute('stroke', inv.bloom); });
+    g.querySelectorAll('.f-tube-inv').forEach(function (el) { el.setAttribute('stroke', inv.tube); });
+    g.querySelectorAll('.f-core-inv').forEach(function (el) { el.setAttribute('stroke', inv.core); });
+  }
+
+  var simCodeTemplates = {
+    half_adder: {
+      verilog: "module half_adder (\n  input  a, b,\n  output sum, carry\n);\n  assign sum   = a ^ b;\n  assign carry = a & b;\nendmodule",
+      vhdl: "entity half_adder is\n  port (a, b : in bit; sum, carry : out bit);\nend entity;\narchitecture rtl of half_adder is\nbegin\n  sum   <= a xor b;\n  carry <= a and b;\nend architecture;",
+      python: "def half_adder(a: int, b: int):\n    return (a ^ b), (a & b)",
+      cpp: "struct HalfAdderOut { bool sum, carry; };\nHalfAdderOut half_adder(bool a, bool b) {\n  return { a ^ b, a && b };\n}"
+    },
+    mux_2to1: {
+      verilog: "module mux_2to1 (\n  input  a, b, sel,\n  output y\n);\n  assign y = sel ? b : a;\nendmodule",
+      vhdl: "entity mux_2to1 is\n  port (a, b, sel : in bit; y : out bit);\nend entity;\narchitecture rtl of mux_2to1 is\nbegin\n  y <= b when sel = '1' else a;\nend architecture;",
+      python: "def mux_2to1(a: int, b: int, sel: int) -> int:\n    return b if sel else a",
+      cpp: "bool mux_2to1(bool a, bool b, bool sel) {\n  return sel ? b : a;\n}"
+    },
+    adder_4bit: {
+      verilog: "module adder_4bit (\n  input  [3:0] a, b,\n  output [3:0] sum,\n  output cout\n);\n  assign {cout, sum} = a + b;\nendmodule",
+      vhdl: "entity adder_4bit is\n  port (a, b : in unsigned(3 downto 0);\n        sum  : out unsigned(3 downto 0));\nend entity;\narchitecture rtl of adder_4bit is\nbegin\n  sum <= a + b;\nend architecture;",
+      python: "def adder_4bit(a: int, b: int):\n    total = (a & 0xF) + (b & 0xF)\n    return total & 0xF, (total >> 4) & 1",
+      cpp: "struct Adder4Out { uint8_t sum; bool cout; };\nAdder4Out adder_4bit(uint8_t a, uint8_t b) {\n  uint8_t t = (a & 0xF) + (b & 0xF);\n  return { uint8_t(t & 0xF), bool(t >> 4) };\n}"
+    }
+  };
+
+  var presetMeta = {
+    half_adder: { sim: 'simulator.html?tmpl=halfadder', chal: 'challenges.html#half-adder' },
+    mux_2to1:   { sim: 'simulator.html?tmpl=mux', chal: 'challenges.html#mux2-nand' },
+    adder_4bit: { sim: 'simulator.html?tmpl=fulladder', chal: 'challenges.html#rca4' }
+  };
+
+  function renderLogic() {
+    var A = state.A, B = state.B, SUM = A ^ B, CARRY = A & B;
+    setFiberGroupColor('fiber-group-a', A === 1);
+    setFiberGroupColor('fiber-group-b', B === 1);
+    setFiberGroupColor('fiber-group-sum', SUM === 1);
+    setFiberGroupColor('fiber-group-carry', CARRY === 1);
+    document.getElementById('svg-txt-a').textContent = 'A=' + A;
+    document.getElementById('svg-dot-a').setAttribute('fill', A ? '#38BDF8' : '#FF5A5F');
+    document.getElementById('svg-txt-b').textContent = 'B=' + B;
+    document.getElementById('svg-dot-b').setAttribute('fill', B ? '#38BDF8' : '#FF5A5F');
+    var ts = document.getElementById('svg-txt-sum'), tc = document.getElementById('svg-txt-carry');
+    ts.textContent = 'SUM=' + SUM; ts.setAttribute('fill', SUM ? '#E0F2FE' : '#FECDD3');
+    tc.textContent = 'CARRY=' + CARRY; tc.setAttribute('fill', CARRY ? '#E0F2FE' : '#FECDD3');
+    document.getElementById('flare-a-in').setAttribute('fill', A ? 'url(#flare-blue)' : 'url(#flare-red)');
+    document.getElementById('flare-b-in').setAttribute('fill', B ? 'url(#flare-blue)' : 'url(#flare-red)');
+    document.getElementById('flare-sum-out').setAttribute('fill', SUM ? 'url(#flare-blue)' : 'url(#flare-red)');
+    document.getElementById('flare-carry-out').setAttribute('fill', CARRY ? 'url(#flare-blue)' : 'url(#flare-red)');
+    document.getElementById('flare-top-in').setAttribute('fill', A ? 'url(#flare-red)' : 'url(#flare-blue)');
+    document.getElementById('flare-top-out').setAttribute('fill', SUM ? 'url(#flare-blue)' : 'url(#flare-red)');
+    var wave = document.getElementById('svg-mini-wave');
+    if (wave) { var amp = (A || B) ? 12 : 24; wave.setAttribute('d', 'M 12 36 Q 20 ' + amp + ' 28 36 T 44 36 T 60 36 T 76 36'); }
+    var ctrlA = document.getElementById('ctrl-btn-a'), ctrlB = document.getElementById('ctrl-btn-b');
+    ctrlA.textContent = 'Input A: ' + A; ctrlA.className = 'hl-pin-btn ' + (A ? 'hi' : 'lo');
+    ctrlB.textContent = 'Input B: ' + B; ctrlB.className = 'hl-pin-btn ' + (B ? 'hi' : 'lo');
+    document.getElementById('ctrl-readout').textContent = 'SUM: ' + SUM + ' \u00B7 CARRY: ' + CARRY;
+    renderSimModal();
+  }
+
+  function toggleHeroPin(pin) { state[pin] = state[pin] ? 0 : 1; renderLogic(); }
+
+  function toggleAutoCycle() {
+    var dot = document.getElementById('auto-dot');
+    if (state.autoTimer) {
+      clearInterval(state.autoTimer); state.autoTimer = null; dot.classList.remove('on');
+    } else {
+      dot.classList.add('on');
+      var idx = (state.A << 1) | state.B;
+      state.autoTimer = setInterval(function () {
+        idx = (idx + 1) % 4; state.A = (idx >> 1) & 1; state.B = idx & 1; renderLogic();
+      }, 1250);
+    }
+  }
+
+  function renderSimModal() {
+    var A = state.A, B = state.B, SEL = state.SEL, p = state.simPreset, lang = state.codeLang;
+    document.querySelectorAll('#sim-modal [data-preset]').forEach(function (el) { el.classList.toggle('active', el.dataset.preset === p); });
+    document.querySelectorAll('#sim-modal [data-lang]').forEach(function (el) { el.classList.toggle('active', el.dataset.lang === lang); });
+    var bA = document.getElementById('sim-btn-a'), bB = document.getElementById('sim-btn-b'), bS = document.getElementById('sim-btn-sel');
+    bA.textContent = p === 'adder_4bit' ? 'Bus A = ' + (A ? '0101' : '0000') : 'Input A = ' + A;
+    bA.classList.toggle('on', !!A);
+    bB.textContent = p === 'adder_4bit' ? 'Bus B = ' + (B ? '0011' : '0001') : 'Input B = ' + B;
+    bB.classList.toggle('on', !!B);
+    bS.hidden = p !== 'mux_2to1';
+    bS.textContent = 'Select SEL = ' + SEL;
+    bS.classList.toggle('on', !!SEL);
+
+    var outBox = document.getElementById('sim-outputs'), ttHead = document.getElementById('sim-tt-head'), ttBody = document.getElementById('sim-tt-body');
+    var rows4 = [[0, 0], [0, 1], [1, 0], [1, 1]];
+    if (p === 'half_adder') {
+      var s = A ^ B, c = A & B;
+      outBox.innerHTML = '<div class="hl-sim-out"><div class="hl-sim-out-lbl">SUM (A \u2295 B)</div><div class="hl-sim-out-val ' + (s ? 'hi' : 'lo') + '">' + s + '</div></div>' +
+        '<div class="hl-sim-out"><div class="hl-sim-out-lbl">CARRY (A \u00B7 B)</div><div class="hl-sim-out-val ' + (c ? 'hi' : 'lo') + '">' + c + '</div></div>';
+      ttHead.innerHTML = '<tr><th>A</th><th>B</th><th>SUM</th><th>CARRY</th></tr>';
+      ttBody.innerHTML = rows4.map(function (r) { return '<tr class="' + (r[0] === A && r[1] === B ? 'active' : '') + '"><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + (r[0] ^ r[1]) + '</td><td>' + (r[0] & r[1]) + '</td></tr>'; }).join('');
+    } else if (p === 'mux_2to1') {
+      var y = SEL ? B : A;
+      outBox.innerHTML = '<div class="hl-sim-out span2"><div class="hl-sim-out-lbl">2:1 MUX OUTPUT (SEL = ' + SEL + ' \u2192 ' + (SEL ? 'B' : 'A') + ')</div><div class="hl-sim-out-val ' + (y ? 'hi' : 'lo') + '">' + y + '</div></div>';
+      ttHead.innerHTML = '<tr><th>SEL</th><th>A</th><th>B</th><th>Y</th></tr>';
+      var rows8 = [[0,0,0],[0,0,1],[0,1,0],[0,1,1],[1,0,0],[1,0,1],[1,1,0],[1,1,1]];
+      ttBody.innerHTML = rows8.map(function (r) { return '<tr class="' + (r[0] === SEL && r[1] === A && r[2] === B ? 'active' : '') + '"><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + (r[0] ? r[2] : r[1]) + '</td></tr>'; }).join('');
+    } else {
+      var vA = A ? 5 : 0, vB = B ? 3 : 1, tot = vA + vB;
+      outBox.innerHTML = '<div class="hl-sim-out"><div class="hl-sim-out-lbl">4-BIT SUM</div><div class="hl-sim-out-val hi">' + tot.toString(2).padStart(4, '0') + '</div></div>' +
+        '<div class="hl-sim-out"><div class="hl-sim-out-lbl">DECIMAL</div><div class="hl-sim-out-val">' + tot + '</div></div>';
+      ttHead.innerHTML = '<tr><th>Bus A</th><th>Bus B</th><th>SUM[3:0]</th></tr>';
+      ttBody.innerHTML = rows4.map(function (r) { var sm = ((r[0] ? 5 : 0) + (r[1] ? 3 : 1)).toString(2).padStart(4, '0'); return '<tr class="' + (r[0] === A && r[1] === B ? 'active' : '') + '"><td>' + (r[0] ? '0101' : '0000') + '</td><td>' + (r[1] ? '0011' : '0001') + '</td><td>' + sm + '</td></tr>'; }).join('');
+    }
+    document.getElementById('sim-code-block').textContent = simCodeTemplates[p][lang];
+    document.getElementById('sim-launch-link').href = presetMeta[p].sim;
+    document.getElementById('sim-challenge-link').href = presetMeta[p].chal;
+  }
+
+  var osInfo = {
+    desktop: { title: 'Chrome / Edge on Windows, macOS & Linux', badge: 'PWA', steps: ['Open GateMeld in Chrome or Edge.', 'Click Install Offline App below (or click the install icon in your address bar).', 'Runs as a standalone window completely offline via Service Worker.'] },
+    android: { title: 'Android (Chrome / Edge / Samsung Internet)', badge: 'MOBILE', steps: ['Tap Install Offline App below or open browser Menu (\u22EE).', 'Select Add to Home screen or Install app.', 'All 30 challenges and schematic exports work offline.'] },
+    ios:     { title: 'iPhone & iPad (Safari)', badge: 'iOS', steps: ['Open GateMeld in Safari.', 'Tap the Share button at the bottom/top bar.', 'Choose Add to Home Screen for full-screen offline use.'] },
+    offline: { title: 'Zero-Internet Capabilities (/sw.js)', badge: 'OFFLINE', steps: ['Full logic simulation canvas, Custom ICs & multi-bit buses.', '2–5 variable K-Map solver & Boolean expression generator.', '30 interactive challenges, waveforms & 9-language HDL/PDF exports.'] }
+  };
+
+  function selectOS(key) {
+    document.querySelectorAll('#install-modal .hl-tab').forEach(function (b) { b.classList.toggle('active', b.dataset.os === key); });
+    var info = osInfo[key] || osInfo.desktop;
+    document.getElementById('os-pkg-title').textContent = info.title;
+    document.getElementById('os-detected-badge').textContent = info.badge;
+    var box = document.getElementById('os-pkg-body');
+    box.innerHTML = '';
+    var ol = document.createElement('ol');
+    ol.className = 'hl-pkg-steps';
+    info.steps.forEach(function (s) { var li = document.createElement('li'); li.textContent = s; ol.appendChild(li); });
+    box.appendChild(ol);
+    syncInstallBtn();
+  }
+
+  function syncInstallBtn() {
+    var btn = document.getElementById('pwa-install-btn');
+    if (!btn) return;
+    var nx = window.NXInstall;
+    if (nx && nx.standalone()) {
+      btn.textContent = 'Already Installed on Device';
+      btn.disabled = true;
+    } else if (nx && nx.available()) {
+      btn.textContent = 'Install Offline App Now';
+      btn.disabled = false;
+    } else {
+      btn.textContent = 'Use Browser Install Menu';
+      btn.disabled = false;
+    }
+  }
+
+  var searchItems = [
+    { title: 'Open GateMeld Logic Simulator Studio', tag: 'Simulator', href: 'simulator.html' },
+    { title: '30 Digital Logic Circuit Challenges', tag: 'Challenges', href: 'challenges.html' },
+    { title: 'Karnaugh Map (K-Map) Solver (2–5 Vars)', tag: 'K-Map', href: 'kmap.html' },
+    { title: 'Digital Logic Tutorial (Gates, Flip-Flops)', tag: 'Learn', href: 'learn.html' },
+    { title: '15 Pre-Built Circuit Examples', tag: 'Gallery', href: 'gallery.html' },
+    { title: 'Global Challenge Leaderboard', tag: 'Rankings', href: 'leaderboard.html' },
+    { title: 'User Guide, Shortcuts & HDL Exports', tag: 'Guide', href: 'help.html' },
+    { title: 'Send Feedback or Report Bug', tag: 'Support', href: 'feedback.html' }
+  ];
+
+  function filterSearch(query) {
+    var q = query.trim().toLowerCase();
+    var hits = searchItems.filter(function (it) { return !q || it.title.toLowerCase().indexOf(q) !== -1 || it.tag.toLowerCase().indexOf(q) !== -1; });
+    var res = document.getElementById('search-results');
+    res.innerHTML = '';
+    if (!hits.length) {
+      var empty = document.createElement('div');
+      empty.style.cssText = 'padding:18px;text-align:center;font-size:13px;color:var(--nx-text-3)';
+      empty.textContent = 'No results found for "' + query + '"';
+      res.appendChild(empty);
+      return;
+    }
+    hits.forEach(function (it) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'hl-search-item';
+      var sp1 = document.createElement('span'); sp1.textContent = it.title;
+      var sp2 = document.createElement('span'); sp2.className = 'hl-search-tag'; sp2.textContent = it.tag;
+      btn.appendChild(sp1); btn.appendChild(sp2);
+      btn.addEventListener('click', function () { closeModal('search-modal'); window.location.href = it.href; });
+      res.appendChild(btn);
+    });
+  }
+
+  function openModal(id) { var el = document.getElementById(id); if (el) el.hidden = false; }
+  function closeModal(id) { var el = document.getElementById(id); if (el) el.hidden = true; }
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    t.hidden = false;
+    clearTimeout(window._hlToastTimer);
+    window._hlToastTimer = setTimeout(function () { t.hidden = true; }, 2800);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    initDeckScaler();
+    renderLogic();
+    var ua = navigator.userAgent.toLowerCase();
+    selectOS(/iphone|ipad|ipod/.test(ua) ? 'ios' : /android/.test(ua) ? 'android' : 'desktop');
+
+    document.getElementById('ctrl-btn-a').addEventListener('click', function () { toggleHeroPin('A'); });
+    document.getElementById('ctrl-btn-b').addEventListener('click', function () { toggleHeroPin('B'); });
+    document.getElementById('svg-pin-a').addEventListener('click', function () { toggleHeroPin('A'); });
+    document.getElementById('svg-pin-b').addEventListener('click', function () { toggleHeroPin('B'); });
+    document.getElementById('ctrl-btn-auto').addEventListener('click', toggleAutoCycle);
+    document.getElementById('ctrl-btn-preview').addEventListener('click', function () { renderSimModal(); openModal('sim-modal'); });
+
+    document.getElementById('sim-btn-a').addEventListener('click', function () { toggleHeroPin('A'); });
+    document.getElementById('sim-btn-b').addEventListener('click', function () { toggleHeroPin('B'); });
+    document.getElementById('sim-btn-sel').addEventListener('click', function () { toggleHeroPin('SEL'); });
+
+    document.querySelectorAll('#sim-modal [data-preset], .deck-card[data-preset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.simPreset = btn.dataset.preset;
+        renderSimModal();
+        openModal('sim-modal');
+      });
+    });
+    document.querySelectorAll('#sim-modal [data-lang]').forEach(function (btn) {
+      btn.addEventListener('click', function () { state.codeLang = btn.dataset.lang; renderSimModal(); });
+    });
+    document.getElementById('copy-code-btn').addEventListener('click', function () {
+      var code = simCodeTemplates[state.simPreset][state.codeLang];
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(function () {});
+      }
+      showToast(state.codeLang.toUpperCase() + ' snippet copied');
+    });
+
+    function openInstall() { syncInstallBtn(); openModal('install-modal'); }
+    document.getElementById('btn-hero-install').addEventListener('click', openInstall);
+    document.getElementById('btn-cta-install').addEventListener('click', openInstall);
+    document.querySelectorAll('#install-modal .hl-tab').forEach(function (b) { b.addEventListener('click', function () { selectOS(b.dataset.os); }); });
+    document.getElementById('pwa-install-btn').addEventListener('click', function () {
+      if (window.NXInstall && window.NXInstall.prompt()) { closeModal('install-modal'); showToast('Opened browser app install prompt'); }
+      else showToast('Open your browser menu (\u22EE / Share) and choose Install App / Add to Home Screen');
+    });
+    window.addEventListener('nx-install-ready', syncInstallBtn);
+
+    document.getElementById('btn-hero-search').addEventListener('click', function () {
+      openModal('search-modal');
+      var inp = document.getElementById('search-input'); inp.value = ''; filterSearch('');
+      setTimeout(function () { inp.focus(); }, 40);
+    });
+    document.getElementById('search-input').addEventListener('input', function () { filterSearch(this.value); });
+
+    document.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { closeModal(b.dataset.close); }); });
+    ['install-modal', 'sim-modal', 'search-modal'].forEach(function (id) {
+      document.getElementById(id).addEventListener('click', function (e) { if (e.target.id === id) closeModal(id); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openModal('search-modal');
+        var inp = document.getElementById('search-input'); inp.value = ''; filterSearch('');
+        setTimeout(function () { inp.focus(); }, 40);
+      } else if (e.key === 'Escape') {
+        ['install-modal', 'sim-modal', 'search-modal'].forEach(closeModal);
+      }
+    });
+  });
+})();
 </script>
+<script src="profile.js"></script>
 <script type="module" src="feedback-tab.js"></script>
 </body>
 </html>

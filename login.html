@@ -312,12 +312,12 @@ async function sha256(str) {
 
 // ── Rate limiting: max 5 attempts per 15 min ──
 const RATE_KEY = 'lf_login_attempts', RATE_MAX = 5, RATE_WIN = 15 * 60 * 1000;
-/* After login: always go to index.html (never a URL from the query string); restore a validated ?tmpl= / ?circuit= link if one was stashed. */
+/* After login: always go to simulator.html (never a URL from the query string); restore a validated ?tmpl= / ?circuit= link if one was stashed. */
 function goApp() {
   var q = ''; try { q = (window.NXDeepLink ? NXDeepLink.consume() : ''); } catch (e) {}
   var after = ''; try { after = sessionStorage.getItem('nx_after') || ''; sessionStorage.removeItem('nx_after'); } catch (e) {}
   if (after === 'challenges.html' || after === 'leaderboard.html') { window.location.replace(after); return; }   /* exact whitelist: never a URL taken from the query string */
-  window.location.replace('index.html' + q);
+  window.location.replace('simulator.html' + q);
 }
 function getRateData()   { return JSON.parse(localStorage.getItem(RATE_KEY) || '{"count":0,"since":0}'); }
 function isRateLimited() { const d = getRateData(); return Date.now() - d.since <= RATE_WIN && d.count >= RATE_MAX; }

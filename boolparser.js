@@ -683,7 +683,7 @@
       } else {
         // Fallback: cross-page via localStorage
         localStorage.setItem('lf_kmap_export', JSON.stringify(result));
-        window.location.href = 'index.html';
+        window.location.href = 'simulator.html';
       }
     }
 

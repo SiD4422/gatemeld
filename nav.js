@@ -3,7 +3,7 @@
 (function () {
   if (document.getElementById('nx-nav')) return;
   var LINKS = [
-    ['Simulator', '/index.html', ['/', '/index.html', '/index']],
+    ['Simulator', '/simulator.html', ['/simulator.html', '/simulator']],
     ['Challenges', '/challenges.html', ['/challenges.html', '/challenges']],
     ['Leaderboard', '/leaderboard.html', ['/leaderboard.html', '/leaderboard']],
     ['Learn', '/learn.html', ['/learn.html', '/learn']],
@@ -82,24 +82,33 @@
     e.preventDefault();
     installPrompt = e;
     syncInstall();
+    try { window.dispatchEvent(new CustomEvent('nx-install-ready')); } catch (_) {}
   });
   window.addEventListener('appinstalled', function () {
     installPrompt = null;
     syncInstall();
+    try { window.dispatchEvent(new CustomEvent('nx-install-ready')); } catch (_) {}
   });
+  function triggerInstall() {
+    if (!installPrompt) return false;
+    var promptEvt = installPrompt;
+    installPrompt = null;
+    syncInstall();
+    try {
+      promptEvt.prompt();
+      if (promptEvt.userChoice && typeof promptEvt.userChoice.then === 'function') {
+        promptEvt.userChoice.catch(function () {});
+      }
+      return true;
+    } catch (_) { return false; }
+  }
+  window.NXInstall = {
+    available: function () { return !!installPrompt; },
+    standalone: function () { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; },
+    prompt: triggerInstall
+  };
   if (ibtn) {
-    ibtn.addEventListener('click', function () {
-      if (!installPrompt) return;
-      var promptEvt = installPrompt;
-      installPrompt = null;
-      syncInstall();
-      try {
-        promptEvt.prompt();
-        if (promptEvt.userChoice && typeof promptEvt.userChoice.then === 'function') {
-          promptEvt.userChoice.catch(function () {});
-        }
-      } catch (_) {}
-    });
+    ibtn.addEventListener('click', triggerInstall);
   }
   if ('serviceWorker' in navigator && !/(?:^|[?&])embed=/.test(location.search)) {
     window.addEventListener('load', function () {

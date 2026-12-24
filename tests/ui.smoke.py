@@ -22,7 +22,7 @@ def new_page(b, w=1440, h=900, user='Tester', theme=None):
     if theme: init += f"localStorage.setItem('lf_theme','{theme}');"
     pg.add_init_script(init); return pg
 def open_sim(b, **kw):
-    pg = new_page(b, **kw); pg.goto(BASE + '/index.html', wait_until='domcontentloaded'); pg.wait_for_function('typeof WF!=="undefined" && document.querySelector(".cp-mode-btn")'); pg.wait_for_timeout(500); return pg
+    pg = new_page(b, **kw); pg.goto(BASE + '/simulator.html', wait_until='domcontentloaded'); pg.wait_for_function('typeof WF!=="undefined" && document.querySelector(".cp-mode-btn")'); pg.wait_for_timeout(500); return pg
 def load_tmpl(pg, t):
     pg.evaluate("t=>document.querySelector('.tmpl-btn[data-tmpl=\"'+t+'\"]').click()", t); pg.wait_for_timeout(400)
 def js(pg, expr): return pg.evaluate(expr)
@@ -90,7 +90,7 @@ with sync_playwright() as p:
     enc = base64.b64encode(urllib.parse.quote(json.dumps(data)).encode()).decode()
     # same encoding as app.js: btoa(unescape(encodeURIComponent(json)))
     enc = base64.b64encode(json.dumps(data).encode('utf-8')).decode()
-    pg2 = new_page(b); pg2.goto(BASE + '/index.html?circuit=' + urllib.parse.quote(enc), wait_until='domcontentloaded'); pg2.wait_for_timeout(900)
+    pg2 = new_page(b); pg2.goto(BASE + '/simulator.html?circuit=' + urllib.parse.quote(enc), wait_until='domcontentloaded'); pg2.wait_for_timeout(900)
     check('?circuit= share link loads the circuit', js(pg2, 'gates.length') == n_before, js(pg2, 'gates.length'))
     pg2.close()
 
@@ -184,6 +184,27 @@ with sync_playwright() as p:
         pg.close()
     pg = new_page(b, user=''); pg.goto(BASE + '/login.html', wait_until='domcontentloaded'); pg.wait_for_timeout(400)
     check('login.html loads without errors', not pg.errs and js(pg, "!!document.querySelector('input')"), pg.errs); pg.close()
+
+    # ---------- 15. landing page (/): CSP-clean, interactive hero/modals, honest PWA install, XSS-safe search, responsive ----------
+    for w, h in [(1440, 900), (1280, 800), (1280, 720), (390, 844)]:
+        pg = new_page(b, w=w, h=h); pg.goto(BASE + '/index.html', wait_until='domcontentloaded'); pg.wait_for_timeout(450)
+        ov = js(pg, "document.documentElement.scrollWidth - window.innerWidth")
+        check(f'landing {w}px: loads clean without CSP/page errors or horiz overflow', not pg.errs and ov <= 1, (pg.errs, ov))
+        if w == 1440:
+            pg.click('#ctrl-btn-a'); pg.wait_for_timeout(120)
+            rd = pg.inner_text('#ctrl-readout')
+            check('landing hero A/B toggles Half Adder SUM/CARRY readout', 'SUM: 0' in rd and 'CARRY: 0' in rd, rd)
+            pg.click('#ctrl-btn-preview'); pg.wait_for_selector('#sim-modal:not([hidden])'); pg.click('#preset-mux'); pg.wait_for_timeout(120)
+            check('landing 2:1 MUX modal reveals Select SEL toggle and toggles it', not pg.is_hidden('#sim-btn-sel') and 'SEL = 0' in pg.inner_text('#sim-btn-sel'))
+            pg.click('#sim-btn-sel'); pg.wait_for_timeout(100)
+            check('landing 2:1 MUX SEL toggle updates state to 1', 'SEL = 1' in pg.inner_text('#sim-btn-sel'))
+            pg.keyboard.press('Escape'); pg.click('#btn-hero-install'); pg.wait_for_selector('#install-modal:not([hidden])')
+            check('landing Install modal uses honest PWA guide linking to simulator.html', 'simulator.html' in (pg.get_attribute('#install-modal a.hl-btn-secondary', 'href') or ''))
+            pg.keyboard.press('Escape'); pg.click('#btn-hero-search'); pg.fill('#search-input', '<img src=x onerror=window.__xss=1>'); pg.wait_for_timeout(120)
+            check('landing quick search escapes XSS via textContent', js(pg, 'window.__xss') is None and js(pg, 'document.querySelectorAll("#search-results img").length') == 0)
+            pg.keyboard.press('Escape'); pg.click('#nx-theme'); pg.wait_for_timeout(150)
+            check('landing theme toggle sets data-theme=dark cleanly', js(pg, "document.documentElement.getAttribute('data-theme')") == 'dark')
+        pg.close()
     b.close()
 
 failed = [r for r in results if not r[1]]

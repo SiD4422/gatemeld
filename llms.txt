@@ -3,7 +3,8 @@
 > **Direct Summary:** GateMeld (`{{SITE_URL}}/`) by **Nodexi** is a 100% free, zero-signup, browser-native and offline-installable PWA digital logic circuit simulator featuring real-time gate & sequential propagation, Custom IC packaging, 4/8/16-bit multi-bit buses, an interactive 2-to-5 variable Karnaugh Map (K-Map) solver, a Boolean expression-to-circuit generator, live CSV/LaTeX truth tables, a multi-channel waveform analyzer, 9-language HDL/firmware code export with auto-generated Verilog/SystemVerilog/VHDL testbenches (`_tb.v`, `_tb.sv`, `_tb.vhd`), and 30 LeetCode-style circuit design challenges plus shareable custom truth-table classroom labs.
 
 ## Primary URLs & Tools
-- Simulator (also installable offline desktop/mobile PWA): {{SITE_URL}}/
+- Home & Platform Overview: {{SITE_URL}}/
+- Interactive Logic Simulator Studio (offline desktop/mobile PWA): {{SITE_URL}}/simulator
 - 30 Auto-Graded Circuit Challenges + Custom Truth-Table Labs (`#circuit=` & `?custom=`): {{SITE_URL}}/challenges
 - Karnaugh Map (K-Map) Solver (SOP/POS Quine-McCluskey + Canvas & Challenge Export): {{SITE_URL}}/kmap
 - Interactive Digital Logic Tutorial (Gates, Flip-Flops, Boolean Algebra, K-Maps): {{SITE_URL}}/learn

@@ -1,6 +1,6 @@
 'use strict';
 
-var CACHE_NAME = 'gatemeld-v1';
+var CACHE_NAME = 'gatemeld-v2';
 
 var PRECACHE_ASSETS = [
   '/manifest.json',
@@ -10,6 +10,7 @@ var PRECACHE_ASSETS = [
   '/og-image.png',
   '/nodexi.css',
   '/style.css',
+  '/landing.css',
   '/challenges.css',
   '/feedback-tab.css',
   '/nx-config.js',
@@ -52,6 +53,7 @@ var PRECACHE_ASSETS = [
 
 var PRECACHE_PAGES = [
   ['/', '/index.html'],
+  ['/simulator', '/simulator.html'],
   ['/challenges', '/challenges.html'],
   ['/kmap', '/kmap.html'],
   ['/learn', '/learn.html'],

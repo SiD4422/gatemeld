@@ -17,7 +17,7 @@ def heap(cdp):
 
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = new_page(b, BASE); cdp = pg.context.new_cdp_session(pg); cdp.send('Performance.enable')
-    pg.goto(BASE + '/index.html?tmpl=halfadder', wait_until='domcontentloaded'); pg.wait_for_function('() => gates.length>0'); pg.wait_for_timeout(800)
+    pg.goto(BASE + '/simulator.html?tmpl=halfadder', wait_until='domcontentloaded'); pg.wait_for_function('() => gates.length>0'); pg.wait_for_timeout(800)
     cdp.send('Runtime.enable')
     # warm-up (lazy initialisation), then baseline
     for t in ('fulladder', 'mux', 'counter2bit'): pg.evaluate("t=>document.querySelector('.tmpl-btn[data-tmpl=\"'+t+'\"]').click()", t); pg.wait_for_timeout(150)
