@@ -139,7 +139,7 @@ function drawGate(ctx, g, sigVals, selectedId) {
   }
 
   // ---- MSI COMPONENTS ----
-  if (['MUX2','MUX4','DEMUX2','DEC2','DEC3','ENC4','PRIO4','BIN2HEX','COMP1','HADD','FADD'].includes(g.type)) {
+  if (['MUX2','MUX4','DEMUX2','DEMUX4','DEC2','DEC3','ENC4','PRIO4','BIN2HEX','SEG7','COMP1','COMP2','HADD','FADD','ADD2','SUB2','ALU1','PAR4'].includes(g.type)) {
     drawMSI(ctx, g, sigVals, isSel);
     ctx.restore(); return;
   }

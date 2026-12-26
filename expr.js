@@ -3,7 +3,7 @@
  * Nothing is simplified or invented: every node corresponds to a real gate in the circuit. */
 (function (root) {
   var SUPPORTED = { AND:'and', AND3:'and', AND4:'and', OR:'or', OR3:'or', OR4:'or', XOR:'xor', NOT:'not', BUFFER:'buf',
-                    NAND:'nand', NOR:'nor', XNOR:'xnor' };
+                    NAND:'nand', NAND3:'nand', NOR:'nor', NOR3:'nor', XNOR:'xnor' };
   var MAX_NODES = 400;
   var PREC = { or:1, xor:2, and:3, not:4, atom:5 };
 
