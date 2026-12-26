@@ -18,7 +18,7 @@ body.nx-home a { text-decoration: none; }
 body.nx-home h1, body.nx-home h2, body.nx-home h3, body.nx-home p { margin: 0; }
 ::selection { background: #2563EB; color: #FFFFFF; }
 
-.hl-container { max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+.hl-container { max-width: 1440px; margin: 0 auto; padding-left: 24px; padding-right: clamp(24px, 3.6vw, 52px); }
 .hl-mono { font-family: var(--nx-mono); }
 
 /* ---------- Hero section ---------- */
@@ -59,14 +59,14 @@ body.nx-home h1, body.nx-home h2, body.nx-home h3, body.nx-home p { margin: 0; }
 .hl-hero-inner {
   position: relative;
   z-index: 2;
-  max-width: 1152px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 40px 24px 32px;
+  padding: 40px clamp(24px, 3.6vw, 52px) 32px 24px;
 }
 .hl-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 36px;
+  grid-template-columns: minmax(0, 5.2fr) minmax(0, 6.8fr);
+  gap: 32px;
   align-items: center;
 }
 .hl-eyebrow-row {
@@ -116,17 +116,17 @@ body.nx-home h1, body.nx-home h2, body.nx-home h3, body.nx-home p { margin: 0; }
 }
 
 .hl-h1 {
-  font-size: clamp(32px, 4.3vw, 48px);
+  font-size: clamp(34px, 4.3vw, 52px);
   font-weight: 800;
   letter-spacing: -0.03em;
-  line-height: 1.08;
+  line-height: 1.07;
   color: var(--nx-text);
 }
 .hl-h1 span { color: var(--nx-accent); }
 .hl-sub {
   margin-top: 18px;
-  max-width: 460px;
-  font-size: 16px;
+  max-width: 520px;
+  font-size: 16.5px;
   line-height: 1.6;
   color: var(--nx-text-2);
 }
@@ -187,7 +187,7 @@ body.nx-home h1, body.nx-home h2, body.nx-home h3, body.nx-home p { margin: 0; }
 
 /* ---------- 3D Frosted SVG & Toggle Pill Bar ---------- */
 .hl-hero-visual { display: flex; flex-direction: column; align-items: center; min-width: 0; }
-#hero-sculpture-svg { width: 100%; max-width: 650px; height: auto; display: block; user-select: none; }
+#hero-sculpture-svg { width: 100%; max-width: 680px; height: auto; display: block; user-select: none; }
 @keyframes fiberFlow { from { stroke-dashoffset: 38; } to { stroke-dashoffset: 0; } }
 .fiber-pulse { stroke-dasharray: 8 30; animation: fiberFlow 1.6s linear infinite; }
 .fiber-pulse-slow { stroke-dasharray: 6 32; animation: fiberFlow 2.2s linear infinite; }
@@ -247,7 +247,7 @@ body.nx-home h1, body.nx-home h2, body.nx-home h3, body.nx-home p { margin: 0; }
 .hl-auto-dot.on { background: var(--nx-accent); box-shadow: 0 0 8px var(--nx-accent); }
 
 /* ---------- Floating Stats Bar ---------- */
-.hl-stats-wrap { max-width: 920px; margin: 16px auto 52px; padding: 0 24px; }
+.hl-stats-wrap { max-width: 1200px; margin: 16px auto 52px; padding: 0 clamp(24px, 3.6vw, 52px) 0 24px; }
 .hl-stats-card {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -273,7 +273,7 @@ body.nx-home h1, body.nx-home h2, body.nx-home h3, body.nx-home p { margin: 0; }
 .hl-stat-lbl { font-size: 12px; color: var(--nx-text-3); margin-top: 3px; }
 
 /* ---------- Capabilities Grid ---------- */
-.hl-sec { max-width: 1152px; margin: 0 auto; padding: 40px 24px; }
+.hl-sec { max-width: 1440px; margin: 0 auto; padding: 40px clamp(24px, 3.6vw, 52px) 40px 24px; }
 .hl-sec-head { text-align: center; max-width: 720px; margin: 0 auto; }
 .hl-sec-kicker {
   display: inline-flex; align-items: center; gap: 10px;
@@ -328,7 +328,7 @@ body.nx-home h1, body.nx-home h2, body.nx-home h3, body.nx-home p { margin: 0; }
   background: linear-gradient(180deg, #0F172A 0%, #0B1120 100%);
 }
 .hl-chal-grid {
-  max-width: 1152px; margin: 0 auto; padding: 0 24px;
+  max-width: 1440px; margin: 0 auto; padding: 0 clamp(24px, 3.6vw, 52px) 0 24px;
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 44px; align-items: center;
 }
@@ -406,7 +406,7 @@ body.nx-home h1, body.nx-home h2, body.nx-home h3, body.nx-home p { margin: 0; }
 }
 
 /* ---------- CTA Banner ---------- */
-.hl-cta-wrap { max-width: 1152px; margin: 0 auto; padding: 36px 24px 44px; }
+.hl-cta-wrap { max-width: 1440px; margin: 0 auto; padding: 36px clamp(24px, 3.6vw, 52px) 44px 24px; }
 .hl-cta-banner {
   position: relative; overflow: hidden; border-radius: 18px;
   background: linear-gradient(90deg, #1E3A8A 0%, #2563EB 52%, #3B82F6 100%);
@@ -447,7 +447,7 @@ body.nx-home h1, body.nx-home h2, body.nx-home h3, body.nx-home p { margin: 0; }
 
 /* ---------- Landing Footer ---------- */
 .nx-home-foot {
-  max-width: 1152px; margin: 0 auto; padding: 26px 24px 68px;
+  max-width: 1440px; margin: 0 auto; padding: 26px clamp(24px, 3.6vw, 52px) 68px 24px;
   border-top: 1px solid var(--nx-border);
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px;
   font-size: 13px; color: var(--nx-text-3);
