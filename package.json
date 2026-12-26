@@ -2,7 +2,7 @@
   "name": "gatemeld-logic-simulator",
   "private": true,
   "version": "2.0.0",
-  "description": "GateMeld by Nodexi — Digital logic gate simulator, K-Map solver, 30 automated challenges & 9-language code export",
+  "description": "GateMeld by Nodexi — Digital logic gate simulator, K-Map solver, 40 automated challenges & 9-language code export",
   "scripts": {
     "start": "python serve.py",
     "check": "node scripts/check.mjs",

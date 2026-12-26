@@ -22,6 +22,8 @@ const GATE_DEFS = {
   OR3:     { label:'OR',      inputs:3, outputs:1, w:72,  h:58, cat:'multi' },
   AND4:    { label:'AND',     inputs:4, outputs:1, w:72,  h:66, cat:'multi' },
   OR4:     { label:'OR',      inputs:4, outputs:1, w:72,  h:66, cat:'multi' },
+  NAND3:   { label:'NAND',    inputs:3, outputs:1, w:78,  h:58, cat:'multi' },
+  NOR3:    { label:'NOR',     inputs:3, outputs:1, w:78,  h:58, cat:'multi' },
   // Flip-flops
   SR_FF:   { label:'SR',      inputs:3, outputs:2, w:84,  h:66, cat:'ff' },
   D_FF:    { label:'D-FF',    inputs:2, outputs:2, w:84,  h:58, cat:'ff' },
@@ -31,14 +33,21 @@ const GATE_DEFS = {
   MUX2:    { label:'MUX 2:1', inputs:3, outputs:1, w:96,  h:66, cat:'msi' },  // A,B,Sel → Out
   MUX4:    { label:'MUX 4:1', inputs:6, outputs:1, w:96,  h:100,cat:'msi' },  // D0-D3,S0,S1 → Out
   DEMUX2:  { label:'DMUX 1:2',inputs:2, outputs:2, w:96,  h:66, cat:'msi' },  // In,Sel → Y0,Y1
+  DEMUX4:  { label:'DMUX 1:4',inputs:3, outputs:4, w:98,  h:96, cat:'msi' },  // In,S0,S1 → Y0..Y3
   DEC2:    { label:'DEC 2:4', inputs:2, outputs:4, w:96,  h:90, cat:'msi' },  // A,B → Y0-Y3
   DEC3:    { label:'DEC 3:8', inputs:3, outputs:8, w:96,  h:140,cat:'msi' },  // A,B,C → Y0-Y7
   ENC4:    { label:'ENC 4:2', inputs:4, outputs:2, w:96,  h:90, cat:'msi' },  // D0-D3 → A0,A1
   PRIO4:   { label:'PRIO 4:2',inputs:4, outputs:3, w:96,  h:90, cat:'msi' },  // D0-D3 → A0,A1,GS
   BIN2HEX: { label:'BIN→HEX', inputs:4, outputs:4, w:96,  h:90, cat:'msi' },  // B0-B3 → hex nibble passthrough with display
-  COMP1:   { label:'1-bit CMP',inputs:2, outputs:3, w:96,  h:74, cat:'msi' },  // A,B → A>B, A=B, A<B
+  SEG7:    { label:'7-SEG',   inputs:4, outputs:7, w:108, h:148,cat:'msi' },  // B0-B3 → a..g seven-segment LED
+  COMP1:   { label:'1-bit CMP',inputs:2,outputs:3, w:96,  h:74, cat:'msi' },  // A,B → A>B, A=B, A<B
+  COMP2:   { label:'2-bit CMP',inputs:4,outputs:3, w:104, h:96, cat:'msi' },  // A0,A1,B0,B1 → A>B, A=B, A<B
   HADD:    { label:'HALF ADD', inputs:2, outputs:2, w:96,  h:58, cat:'msi' },  // A,B → Sum,Carry
   FADD:    { label:'FULL ADD', inputs:3, outputs:2, w:96,  h:66, cat:'msi' },  // A,B,Cin → Sum,Cout
+  ADD2:    { label:'2-bit ADD',inputs:5, outputs:3, w:104, h:108,cat:'msi' },  // A0,A1,B0,B1,Ci → S0,S1,Co
+  SUB2:    { label:'2-bit SUB',inputs:5, outputs:3, w:104, h:108,cat:'msi' },  // A0,A1,B0,B1,Bi → D0,D1,Bo
+  ALU1:    { label:'1-bit ALU',inputs:5, outputs:2, w:104, h:108,cat:'msi' },  // A,B,Ci,S0,S1 → F,Co
+  PAR4:    { label:'PARITY 4b',inputs:4, outputs:2, w:98,  h:88, cat:'msi' },  // D0-D3 → Pe,Po
 };
 
 const CAT_COLORS = {
@@ -251,7 +260,58 @@ const GATE_SHAPES = {
     });
     ctx.beginPath(); ctx.moveTo(x + w * 0.88, y + h/2); ctx.lineTo(x + w, y + h/2); ctx.stroke();
   },
+
+  NAND3(ctx, x, y, w, h, sc, sw) {
+    const r = h / 2, cx = x + w * 0.44;
+    ctx.beginPath();
+    ctx.moveTo(x + w * 0.16, y); ctx.lineTo(cx, y);
+    ctx.arc(cx, y + r, r, -Math.PI/2, Math.PI/2);
+    ctx.lineTo(x + w * 0.16, y + h); ctx.closePath();
+    ctx.strokeStyle = sc; ctx.lineWidth = sw; ctx.stroke();
+    const bx = cx + r + 5;
+    ctx.beginPath(); ctx.arc(bx, y + r, 4.5, 0, Math.PI*2); ctx.stroke();
+    inputYPositions(3, h).forEach(py => {
+      ctx.beginPath(); ctx.moveTo(x, y + py); ctx.lineTo(x + w * 0.16, y + py); ctx.stroke();
+    });
+    ctx.beginPath(); ctx.moveTo(bx + 4.5, y + r); ctx.lineTo(x + w, y + r); ctx.stroke();
+  },
+
+  NOR3(ctx, x, y, w, h, sc, sw) {
+    const ax = x + w * 0.12, bodyRight = x + w * 0.74;
+    ctx.beginPath();
+    ctx.moveTo(ax, y);
+    ctx.quadraticCurveTo(ax + w * 0.28, y + h/2, ax, y + h);
+    ctx.quadraticCurveTo(ax + w * 0.48, y + h * 0.72, bodyRight, y + h/2);
+    ctx.quadraticCurveTo(ax + w * 0.48, y + h * 0.28, ax, y);
+    ctx.strokeStyle = sc; ctx.lineWidth = sw; ctx.stroke();
+    const bx = bodyRight + 5;
+    ctx.beginPath(); ctx.arc(bx, y + h/2, 4.5, 0, Math.PI*2); ctx.stroke();
+    inputYPositions(3, h).forEach(py => {
+      const sx = ax + curveOffsetOR(py / h) * 0.9;
+      ctx.beginPath(); ctx.moveTo(x, y + py); ctx.lineTo(sx, y + py); ctx.stroke();
+    });
+    ctx.beginPath(); ctx.moveTo(bx + 4.5, y + h/2); ctx.lineTo(x + w, y + h/2); ctx.stroke();
+  },
 };
+
+const SEG7_PATTERNS = [
+  [1,1,1,1,1,1,0], // 0
+  [0,1,1,0,0,0,0], // 1
+  [1,1,0,1,1,0,1], // 2
+  [1,1,1,1,0,0,1], // 3
+  [0,1,1,0,0,1,1], // 4
+  [1,0,1,1,0,1,1], // 5
+  [1,0,1,1,1,1,1], // 6
+  [1,1,1,0,0,0,0], // 7
+  [1,1,1,1,1,1,1], // 8
+  [1,1,1,1,0,1,1], // 9
+  [1,1,1,0,1,1,1], // A
+  [0,0,1,1,1,1,1], // b
+  [1,0,0,1,1,1,0], // C
+  [0,1,1,1,1,0,1], // d
+  [1,0,0,1,1,1,1], // E
+  [1,0,0,0,1,1,1], // F
+];
 
 // Helper: evenly space pin Y positions within gate height
 function inputYPositions(n, h) {
@@ -320,6 +380,8 @@ function evaluateGate(type, inputs, state) {
     case 'OR3':     return [a | b | c];
     case 'AND4':    return [a & b & c & (inputs[3]??0)];
     case 'OR4':     return [a | b | c | (inputs[3]??0)];
+    case 'NAND3':   return [(a & b & c)^1];
+    case 'NOR3':    return [(a | b | c)^1];
     // ── MSI Components ──────────────────────────────────────────
     case 'MUX2': {
       // inputs: A(0), B(1), Sel(2)
@@ -335,6 +397,11 @@ function evaluateGate(type, inputs, state) {
       // inputs: In(0), Sel(1) → Y0,Y1
       const inp=inputs[0]??0, sel2=inputs[1]??0;
       return sel2 ? [0,inp] : [inp,0];
+    }
+    case 'DEMUX4': {
+      // inputs: In(0), S0(1), S1(2) → Y0,Y1,Y2,Y3
+      const inp4 = inputs[0]??0, sel4 = ((inputs[2]??0)<<1)|(inputs[1]??0);
+      return [0,1,2,3].map(i => i===sel4 ? inp4 : 0);
     }
     case 'DEC2': {
       // inputs: A(0),B(1) → Y0,Y1,Y2,Y3
@@ -364,9 +431,19 @@ function evaluateGate(type, inputs, state) {
       // inputs: B0,B1,B2,B3 → same bits out (display handled in canvas)
       return [inputs[0]??0, inputs[1]??0, inputs[2]??0, inputs[3]??0];
     }
+    case 'SEG7': {
+      // inputs: B0..B3 → [a,b,c,d,e,f,g] common-cathode active-high hex display
+      const d3 = inputs[3]??0, n = (d3<<3)|(c<<2)|(b<<1)|a;
+      return SEG7_PATTERNS[n].slice();
+    }
     case 'COMP1': {
       // inputs: A,B → A>B, A=B, A<B
       return [a>b?1:0, a===b?1:0, a<b?1:0];
+    }
+    case 'COMP2': {
+      // inputs: A0,A1,B0,B1 → A>B, A=B, A<B
+      const d3 = inputs[3]??0, A2 = (b<<1)|a, B2 = (d3<<1)|c;
+      return [A2>B2?1:0, A2===B2?1:0, A2<B2?1:0];
     }
     case 'HADD': {
       // inputs: A,B → Sum,Carry
@@ -378,6 +455,32 @@ function evaluateGate(type, inputs, state) {
       const s=(a^b^cin);
       const co=((a&b)|(b&cin)|(a&cin));
       return [s,co];
+    }
+    case 'ADD2': {
+      // inputs: A0,A1,B0,B1,Ci → S0,S1,Co
+      const d3 = inputs[3]??0, ci2 = inputs[4]??0;
+      const sum = ((b<<1)|a) + ((d3<<1)|c) + ci2;
+      return [sum&1, (sum>>1)&1, (sum>>2)&1];
+    }
+    case 'SUB2': {
+      // inputs: A0,A1,B0,B1,Bi → D0,D1,Bo (unsigned subtraction A - B - Bi)
+      const d3 = inputs[3]??0, bi2 = inputs[4]??0;
+      const A2 = (b<<1)|a, B2 = (d3<<1)|c, diff = A2 - B2 - bi2;
+      const bo = diff < 0 ? 1 : 0, mag = (diff + 4) & 3;
+      return [mag&1, (mag>>1)&1, bo];
+    }
+    case 'ALU1': {
+      // inputs: A,B,Ci,S0,S1 → F,Co (00=AND, 01=OR, 10=XOR, 11=ADD)
+      const s0 = inputs[3]??0, s1 = inputs[4]??0, op = (s1<<1)|s0;
+      if (op === 0) return [a & b, 0];
+      if (op === 1) return [a | b, 0];
+      if (op === 2) return [a ^ b, 0];
+      return [a ^ b ^ c, (a&b)|(b&c)|(a&c)];
+    }
+    case 'PAR4': {
+      // inputs: D0,D1,D2,D3 → Pe (even parity bit), Po (odd parity bit)
+      const d3 = inputs[3]??0, p = a ^ b ^ c ^ d3;
+      return [p, p^1];
     }
     case 'SR_FF': {
       const S = a, R = b, CLK = c;
@@ -534,7 +637,7 @@ function buildTruthTable(type) {
   ];
 
   const def = GATE_DEFS[type];
-  if (!def || def.inputs < 1 || def.inputs > 4) return null;
+  if (!def || def.inputs < 1 || def.inputs > 5) return null;
   const n = def.inputs;
   return Array.from({ length: 1 << n }, (_, mask) => {
     const ins = Array.from({ length: n }, (_, b) => (mask >> (n - 1 - b)) & 1);
@@ -549,15 +652,21 @@ function renderTruthTable(type) {
   const inLabels = {
     'NOT':['A'], 'BUFFER':['A'],
     'AND':['A','B'],'OR':['A','B'],'NAND':['A','B'],'NOR':['A','B'],'XOR':['A','B'],'XNOR':['A','B'],
-    'AND3':['A','B','C'],'OR3':['A','B','C'],
+    'AND3':['A','B','C'],'OR3':['A','B','C'],'NAND3':['A','B','C'],'NOR3':['A','B','C'],
     'AND4':['A','B','C','D'],'OR4':['A','B','C','D'],
+    'DEMUX2':['In','S'],'DEMUX4':['In','S0','S1'],
+    'BIN2HEX':['B0','B1','B2','B3'],'SEG7':['B0','B1','B2','B3'],
     'HADD':['A','B'],'FADD':['A','B','Ci'],
-    'COMP1':['A','B'],
+    'ADD2':['A0','A1','B0','B1','Ci'],'SUB2':['A0','A1','B0','B1','Bi'],
+    'ALU1':['A','B','Ci','S0','S1'],'PAR4':['D0','D1','D2','D3'],
+    'COMP1':['A','B'],'COMP2':['A0','A1','B0','B1'],
     'SR_FF':['S','R','CLK'],'D_FF':['D','CLK'],'JK_FF':['J','K','CLK'],'T_FF':['T','CLK'],
   };
   const outLabels = {
     'HADD':['S','C'],'FADD':['S','Co'],
-    'COMP1':['>','=','<'],
+    'ADD2':['S0','S1','Co'],'SUB2':['D0','D1','Bo'],'ALU1':['F','Co'],'PAR4':['Pe','Po'],
+    'COMP1':['>','=','<'],'COMP2':['>','=','<'],
+    'SEG7':['a','b','c','d','e','f','g'],
     'SR_FF':['Q','Q̄'],'D_FF':['Q','Q̄'],'JK_FF':['Q','Q̄'],'T_FF':['Q','Q̄'],
   };
   const n = rows[0].ins.length;
@@ -1280,6 +1389,91 @@ const TEMPLATES = {
       {fromId:5, fromPin:0,toId:8, toPin:0},
       {fromId:4, fromPin:0,toId:9, toPin:0},
       {fromId:3, fromPin:0,toId:10,toPin:0},
+    ]
+  },
+
+  seg7_hex: {
+    name:'7-Segment Hex Display',
+    gates:[
+      {id:1,type:'INPUT',x:40,y:70, value:1,label:'B0'},
+      {id:2,type:'INPUT',x:40,y:150,value:0,label:'B1'},
+      {id:3,type:'INPUT',x:40,y:230,value:1,label:'B2'},
+      {id:4,type:'INPUT',x:40,y:310,value:0,label:'B3'},
+      {id:5,type:'SEG7', x:210,y:115},
+      {id:6,type:'OUTPUT',x:410,y:65, label:'a'},
+      {id:7,type:'OUTPUT',x:410,y:105,label:'b'},
+      {id:8,type:'OUTPUT',x:410,y:145,label:'c'},
+      {id:9,type:'OUTPUT',x:410,y:185,label:'d'},
+      {id:10,type:'OUTPUT',x:410,y:225,label:'e'},
+      {id:11,type:'OUTPUT',x:410,y:265,label:'f'},
+      {id:12,type:'OUTPUT',x:410,y:305,label:'g'},
+    ],
+    connections:[
+      {fromId:1,fromPin:0,toId:5,toPin:0},{fromId:2,fromPin:0,toId:5,toPin:1},
+      {fromId:3,fromPin:0,toId:5,toPin:2},{fromId:4,fromPin:0,toId:5,toPin:3},
+      {fromId:5,fromPin:0,toId:6,toPin:0},{fromId:5,fromPin:1,toId:7,toPin:0},
+      {fromId:5,fromPin:2,toId:8,toPin:0},{fromId:5,fromPin:3,toId:9,toPin:0},
+      {fromId:5,fromPin:4,toId:10,toPin:0},{fromId:5,fromPin:5,toId:11,toPin:0},
+      {fromId:5,fromPin:6,toId:12,toPin:0},
+    ]
+  },
+
+  demux4ic: {
+    name:'1-to-4 Demultiplexer (IC)',
+    gates:[
+      {id:1,type:'INPUT',x:40,y:80, value:1,label:'In'},
+      {id:2,type:'INPUT',x:40,y:170,value:0,label:'S0'},
+      {id:3,type:'INPUT',x:40,y:260,value:1,label:'S1'},
+      {id:4,type:'DEMUX4',x:210,y:120},
+      {id:5,type:'OUTPUT',x:400,y:80, label:'Y0'},
+      {id:6,type:'OUTPUT',x:400,y:140,label:'Y1'},
+      {id:7,type:'OUTPUT',x:400,y:200,label:'Y2'},
+      {id:8,type:'OUTPUT',x:400,y:260,label:'Y3'},
+    ],
+    connections:[
+      {fromId:1,fromPin:0,toId:4,toPin:0},{fromId:2,fromPin:0,toId:4,toPin:1},{fromId:3,fromPin:0,toId:4,toPin:2},
+      {fromId:4,fromPin:0,toId:5,toPin:0},{fromId:4,fromPin:1,toId:6,toPin:0},
+      {fromId:4,fromPin:2,toId:7,toPin:0},{fromId:4,fromPin:3,toId:8,toPin:0},
+    ]
+  },
+
+  alu1_demo: {
+    name:'1-bit Slice ALU (AND/OR/XOR/ADD)',
+    gates:[
+      {id:1,type:'INPUT',x:40,y:50, value:1,label:'A'},
+      {id:2,type:'INPUT',x:40,y:115,value:1,label:'B'},
+      {id:3,type:'INPUT',x:40,y:180,value:0,label:'Ci'},
+      {id:4,type:'INPUT',x:40,y:245,value:1,label:'S0'},
+      {id:5,type:'INPUT',x:40,y:310,value:1,label:'S1'},
+      {id:6,type:'ALU1', x:210,y:125},
+      {id:7,type:'OUTPUT',x:400,y:140,label:'F'},
+      {id:8,type:'OUTPUT',x:400,y:220,label:'Co'},
+    ],
+    connections:[
+      {fromId:1,fromPin:0,toId:6,toPin:0},{fromId:2,fromPin:0,toId:6,toPin:1},
+      {fromId:3,fromPin:0,toId:6,toPin:2},{fromId:4,fromPin:0,toId:6,toPin:3},
+      {fromId:5,fromPin:0,toId:6,toPin:4},{fromId:6,fromPin:0,toId:7,toPin:0},
+      {fromId:6,fromPin:1,toId:8,toPin:0},
+    ]
+  },
+
+  comp2_demo: {
+    name:'2-bit Magnitude Comparator',
+    gates:[
+      {id:1,type:'INPUT',x:40,y:60, value:1,label:'A0'},
+      {id:2,type:'INPUT',x:40,y:130,value:0,label:'A1'},
+      {id:3,type:'INPUT',x:40,y:200,value:0,label:'B0'},
+      {id:4,type:'INPUT',x:40,y:270,value:1,label:'B1'},
+      {id:5,type:'COMP2',x:210,y:115},
+      {id:6,type:'OUTPUT',x:400,y:105,label:'A>B'},
+      {id:7,type:'OUTPUT',x:400,y:165,label:'A=B'},
+      {id:8,type:'OUTPUT',x:400,y:225,label:'A<B'},
+    ],
+    connections:[
+      {fromId:1,fromPin:0,toId:5,toPin:0},{fromId:2,fromPin:0,toId:5,toPin:1},
+      {fromId:3,fromPin:0,toId:5,toPin:2},{fromId:4,fromPin:0,toId:5,toPin:3},
+      {fromId:5,fromPin:0,toId:6,toPin:0},{fromId:5,fromPin:1,toId:7,toPin:0},
+      {fromId:5,fromPin:2,toId:8,toPin:0},
     ]
   }
 };

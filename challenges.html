@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>30 Logic Design Challenges — GateMeld by Nodexi</title>
-<meta name="description" content="Master digital logic with 30 auto-graded circuit challenges from basic gates to ALU slices and counters. Real-time test vectors and certificates."/>
+<title>40 Logic Design Challenges — GateMeld by Nodexi</title>
+<meta name="description" content="Master digital logic with 40 auto-graded circuit challenges from basic gates to ALU slices and counters. Real-time test vectors and certificates."/>
 <link rel="canonical" href="{{SITE_URL}}/challenges"/>
 <link rel="alternate" type="text/plain" title="LLM Context" href="/llms.txt"/>
 <meta property="og:site_name" content="GateMeld"/>
 <meta property="og:type" content="website"/>
-<meta property="og:title" content="30 Logic Design Challenges — GateMeld by Nodexi"/>
-<meta property="og:description" content="Solve 30 interactive digital logic design challenges in GateMeld by Nodexi — from basic gates and ripple-carry adders to 1-bit ALU slices and Johnson counters."/>
+<meta property="og:title" content="40 Logic Design Challenges — GateMeld by Nodexi"/>
+<meta property="og:description" content="Solve 40 interactive digital logic design challenges in GateMeld by Nodexi — from basic gates and BCD 7-segment decoders to ALU slices and counters."/>
 <meta property="og:url" content="{{SITE_URL}}/challenges"/>
 <meta property="og:image" content="{{SITE_URL}}/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta property="og:image:alt" content="GateMeld by Nodexi digital logic gate simulator: a half adder built from XOR and AND gates with live signal states"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="30 Logic Design Challenges — GateMeld by Nodexi"/>
-<meta name="twitter:description" content="Solve 30 interactive digital logic design challenges in GateMeld by Nodexi — from basic gates and ripple-carry adders to 1-bit ALU slices and Johnson counters."/>
+<meta name="twitter:title" content="40 Logic Design Challenges — GateMeld by Nodexi"/>
+<meta name="twitter:description" content="Solve 40 interactive digital logic design challenges in GateMeld by Nodexi — from basic gates and BCD 7-segment decoders to ALU slices and counters."/>
 <meta name="twitter:image" content="{{SITE_URL}}/og-image.png"/>
 <meta name="twitter:image:alt" content="GateMeld by Nodexi digital logic gate simulator: a half adder built from XOR and AND gates with live signal states"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
@@ -28,7 +28,7 @@
   "@context": "https://schema.org",
   "@type": "Course",
   "name": "GateMeld Digital Logic Circuit Design Challenges",
-  "description": "30 interactive digital electronics challenges with automated test vectors covering combinational logic, arithmetic circuits, code converters, and sequential finite state machines.",
+  "description": "40 interactive digital electronics challenges with automated test vectors covering combinational logic, arithmetic circuits, code converters, and sequential finite state machines.",
   "provider": {
     "@type": "Organization",
     "name": "Nodexi"
@@ -52,7 +52,7 @@
       "name": "How are GateMeld digital logic challenges graded?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Every challenge runs an automated multi-vector test bench directly in your browser across combinational truth tables and sequential clock cycles, verifying every output bit before awarding completion and tier progress (7 Easy, 8 Medium, 15 Hard)."
+        "text": "Every challenge runs an automated multi-vector test bench directly in your browser across combinational truth tables and sequential clock cycles, verifying every output bit before awarding completion and tier progress (10 Easy, 12 Medium, 18 Hard)."
       }
     },
     {
@@ -60,7 +60,7 @@
       "name": "Can I solve GateMeld circuit challenges offline without creating an account?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. All 30 challenges, automated test vectors, and progress tracking run locally in your browser and offline once GateMeld is cached or installed as a PWA."
+        "text": "Yes. All 40 challenges, automated test vectors, and progress tracking run locally in your browser and offline once GateMeld is cached or installed as a PWA."
       }
     }
   ]
@@ -109,26 +109,22 @@
   </ol>
 </nav>
 <header class="ch-head-bar">
-  <h1>30 Digital Logic Circuit Challenges</h1>
-  <p>GateMeld by Nodexi — 7 Easy · 8 Medium · 15 Hard · Automated test-bench verification</p>
+  <h1>40 Digital Logic Circuit Challenges</h1>
+  <p>GateMeld by Nodexi — 10 Easy · 12 Medium · 18 Hard · Automated test-bench verification</p>
 </header>
 <div id="cp-guest" class="nx-banner" hidden></div>
 <div class="cp-grid">
  <section class="cp-left" aria-label="Challenges">
-  <div class="ch-card"><h2>Your progress</h2>
-   <p id="cp-count" class="cp-sum" style="margin:0"></p><div class="cp-bar" aria-hidden="true"><i id="cp-bar" style="width:0%"></i></div>
-   <p style="margin:6px 0"><span id="cp-tier"></span> <span id="cp-next" class="ch-note"></span></p>
-   <div id="cp-certs" class="cp-certs"></div><p id="cp-cert-msg" class="ch-msg" role="status"></p>
-   <p class="ch-note"><a href="leaderboard.html">Leaderboard</a> · <a href="verify.html">Verify a certificate</a></p></div>
+  <article id="cp-detail" class="ch-card" aria-label="Selected challenge"><p>Loading…</p></article>
    <div class="ch-card"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;"><h2 style="margin:0">Challenges</h2><button type="button" class="nx-btn" id="cp-custom-btn" style="min-height:28px;padding:0 10px;font-size:12px">+ Custom Lab</button></div>
-    <div id="cp-tiers" class="seg" role="group" aria-label="Filter by level"><button type="button" data-tier="" aria-pressed="true">All (30)</button><button type="button" data-tier="bronze" aria-pressed="false">Easy (7)</button><button type="button" data-tier="silver" aria-pressed="false">Medium (8)</button><button type="button" data-tier="gold" aria-pressed="false">Hard (15)</button></div>
+    <div id="cp-tiers" class="seg" role="group" aria-label="Filter by level"><button type="button" data-tier="" aria-pressed="true">All (40)</button><button type="button" data-tier="bronze" aria-pressed="false">Easy (10)</button><button type="button" data-tier="silver" aria-pressed="false">Medium (12)</button><button type="button" data-tier="gold" aria-pressed="false">Hard (18)</button></div>
     <div class="cp-seq-box">
-      <label title="Solve challenges in order, unlocking the next challenge as you complete each one"><input type="checkbox" id="cp-seq-mode" checked/> <span>Sequential unlock</span></label>
+      <label title="Optional: unlock challenges one-by-one in sequence"><input type="checkbox" id="cp-seq-mode"/> <span>Sequential unlock</span></label>
       <span id="cp-unlocked-count"></span>
     </div>
     <ul id="cp-list" class="cp-list"></ul>
     <nav class="nx-sr-only" aria-label="Index of Circuit Challenges">
-      <h3>All 30 Interactive Challenges</h3>
+      <h3>All 40 Interactive Challenges</h3>
       <ol>
         <li id="half-adder"><a href="#half-adder">Half Adder</a> — Arithmetic design with XOR and AND gates.</li>
         <li id="xor-nand"><a href="#xor-nand">XOR from NAND gates</a> — Universal NAND logic synthesis.</li>
@@ -160,15 +156,29 @@
         <li id="johnson3"><a href="#johnson3">3-bit Johnson Counter</a> — Twisted ring counter with self-inverting feedback.</li>
         <li id="and-nor"><a href="#and-nor">AND Gate from NOR Gates Only</a> — Universal NOR logic gate synthesis.</li>
         <li id="johnson4"><a href="#johnson4">4-bit Johnson Counter</a> — 4-bit synchronous twisted ring counter sequence.</li>
+        <li id="or-nor"><a href="#or-nor">OR Gate from NOR Gates Only</a> — Universal NOR gate OR synthesis.</li>
+        <li id="xnor-nand"><a href="#xnor-nand">XNOR Gate from NAND Gates Only</a> — Universal 5-NAND equivalence gate.</li>
+        <li id="half-subtractor"><a href="#half-subtractor">Half Subtractor</a> — Single-bit binary subtraction difference and borrow.</li>
+        <li id="demux1to4"><a href="#demux1to4">1-to-4 Demultiplexer (Gate-Level)</a> — Binary-addressed 4-channel demultiplexer.</li>
+        <li id="decoder2to4-en"><a href="#decoder2to4-en">2-to-4 Decoder with Enable</a> — Enabled binary address decoder.</li>
+        <li id="even-parity4"><a href="#even-parity4">4-bit Even Parity Generator</a> — 4-bit even parity check generator.</li>
+        <li id="inc3"><a href="#inc3">3-bit Binary Incrementer (+1)</a> — Combinational 3-bit increment-by-one circuit.</li>
+        <li id="comparator2"><a href="#comparator2">2-bit Magnitude Comparator</a> — Gate-level 2-bit unsigned number comparator.</li>
+        <li id="bcd-7seg"><a href="#bcd-7seg">BCD to 7-Segment Display Decoder</a> — Active-high 7-segment display driver from gates.</li>
+        <li id="updown2"><a href="#updown2">2-bit Synchronous Up/Down Counter</a> — Bidirectional synchronous D-FF counter.</li>
       </ol>
     </nav>
    </div>
-  <article id="cp-detail" class="ch-card" aria-label="Selected challenge"><p>Loading…</p></article>
+  <div class="ch-card"><h2>Your progress</h2>
+   <p id="cp-count" class="cp-sum" style="margin:0"></p><div class="cp-bar" aria-hidden="true"><i id="cp-bar" style="width:0%"></i></div>
+   <p style="margin:6px 0"><span id="cp-tier"></span> <span id="cp-next" class="ch-note"></span></p>
+   <div id="cp-certs" class="cp-certs"></div><p id="cp-cert-msg" class="ch-msg" role="status"></p>
+   <p class="ch-note"><a href="leaderboard.html">Leaderboard</a> · <a href="verify.html">Verify a certificate</a></p></div>
  </section>
  <section class="cp-right" aria-label="Circuit editor"><iframe id="cp-frame" class="cp-frame" title="Circuit editor" loading="eager"></iframe></section>
 </div></main>
 <footer class="nx-subfoot" aria-label="Footer">
-  <span>GateMeld by Nodexi &middot; 30 Digital Logic Challenges</span>
+  <span>GateMeld by Nodexi &middot; 40 Digital Logic Challenges</span>
   <nav class="nx-subfoot-links">
     <a href="simulator.html">Simulator</a>
     <a href="kmap.html">K-Map Solver</a>

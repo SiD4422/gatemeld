@@ -10,8 +10,8 @@
 (function (root) {
   var SEQ = { SR_FF: 1, D_FF: 1, JK_FF: 1, T_FF: 1 };
   var IO = { INPUT: 1, CLOCK: 1, OUTPUT: 1, LED: 1 };
-  var COMB = { BUFFER: 1, NOT: 1, AND: 1, OR: 1, NAND: 1, NOR: 1, XOR: 1, XNOR: 1, AND3: 1, OR3: 1, AND4: 1, OR4: 1,
-               MUX2: 1, MUX4: 1, DEMUX2: 1, DEC2: 1, DEC3: 1, ENC4: 1, PRIO4: 1, BIN2HEX: 1, COMP1: 1, HADD: 1, FADD: 1 };
+  var COMB = { BUFFER: 1, NOT: 1, AND: 1, OR: 1, NAND: 1, NOR: 1, XOR: 1, XNOR: 1, AND3: 1, OR3: 1, AND4: 1, OR4: 1, NAND3: 1, NOR3: 1,
+               MUX2: 1, MUX4: 1, DEMUX2: 1, DEMUX4: 1, DEC2: 1, DEC3: 1, ENC4: 1, PRIO4: 1, BIN2HEX: 1, SEG7: 1, COMP1: 1, COMP2: 1, HADD: 1, FADD: 1, ADD2: 1, SUB2: 1, ALU1: 1, PAR4: 1 };
   var LANG_NAMES = { python: 'Python', c: 'C', cpp: 'C++', javascript: 'JavaScript', arduino: 'Arduino', verilog: 'Verilog', systemverilog: 'SystemVerilog', vhdl: 'VHDL' };
 
   var KW = {
@@ -28,6 +28,7 @@
 
   /* ---------- tiny boolean AST ---------- */
   var C0 = { t: 'c', v: 0 };
+  var C1 = { t: 'c', v: 1 };
   function V(n) { return { t: 'v', n: n }; }
   function AND() { return { t: 'and', a: [].slice.call(arguments) }; }
   function OR()  { return { t: 'or',  a: [].slice.call(arguments) }; }
@@ -35,27 +36,71 @@
   function NOT(x) { return { t: 'not', a: x }; }
   function MUX(s, one, zero) { return { t: 'mux', s: s, one: one, zero: zero }; }
 
+  function muxTree4(bits, vars) {
+    function build(idx, level) {
+      if (level < 0) return bits[idx] ? C1 : C0;
+      var step = 1 << level;
+      var hi = build(idx | step, level - 1);
+      var lo = build(idx, level - 1);
+      if (hi.t === 'c' && lo.t === 'c' && hi.v === lo.v) return hi;
+      return MUX(vars[level], hi, lo);
+    }
+    return build(0, 3);
+  }
+
+  var SEG7_TABLE = [
+    [1,1,1,1,1,1,0], [0,1,1,0,0,0,0], [1,1,0,1,1,0,1], [1,1,1,1,0,0,1],
+    [0,1,1,0,0,1,1], [1,0,1,1,0,1,1], [1,0,1,1,1,1,1], [1,1,1,0,0,0,0],
+    [1,1,1,1,1,1,1], [1,1,1,1,0,1,1], [1,1,1,0,1,1,1], [0,0,1,1,1,1,1],
+    [1,0,0,1,1,1,0], [0,1,1,1,1,0,1], [1,0,0,1,1,1,1], [1,0,0,0,1,1,1],
+  ];
+
   /* outputs of a combinational block as ASTs, given its input ASTs (pin order = GATE_DEFS / evaluateGate) */
   function blockOutputs(type, I) {
-    var a = I[0] || C0, b = I[1] || C0, c = I[2] || C0, d = I[3] || C0;
+    var a = I[0] || C0, b = I[1] || C0, c = I[2] || C0, d = I[3] || C0, e = I[4] || C0;
     switch (type) {
       case 'BUFFER': return [a];
       case 'NOT': return [NOT(a)];
       case 'AND': return [AND(a, b)];       case 'AND3': return [AND(a, b, c)];  case 'AND4': return [AND(a, b, c, d)];
       case 'OR': return [OR(a, b)];         case 'OR3': return [OR(a, b, c)];    case 'OR4': return [OR(a, b, c, d)];
       case 'NAND': return [NOT(AND(a, b))]; case 'NOR': return [NOT(OR(a, b))];
+      case 'NAND3': return [NOT(AND(a, b, c))]; case 'NOR3': return [NOT(OR(a, b, c))];
       case 'XOR': return [XOR(a, b)];       case 'XNOR': return [NOT(XOR(a, b))];
       case 'MUX2': return [MUX(c, b, a)];                                     /* sel ? B : A */
       case 'MUX4': { var s0 = I[4] || C0, s1 = I[5] || C0; return [MUX(s1, MUX(s0, d, c), MUX(s0, b, a))]; }   /* index = S1*2 + S0 */
       case 'DEMUX2': return [AND(NOT(b), a), AND(b, a)];                       /* Y0 = in & !sel, Y1 = in & sel */
+      case 'DEMUX4': return [AND(a, NOT(c), NOT(b)), AND(a, NOT(c), b), AND(a, c, NOT(b)), AND(a, c, b)];
       case 'DEC2': { var o2 = []; for (var k = 0; k < 4; k++) o2.push(AND(k & 2 ? b : NOT(b), k & 1 ? a : NOT(a))); return o2; }   /* value = B*2 + A */
       case 'DEC3': { var o3 = []; for (var j = 0; j < 8; j++) o3.push(AND(j & 4 ? c : NOT(c), j & 2 ? b : NOT(b), j & 1 ? a : NOT(a))); return o3; }
       case 'ENC4': return [OR(d, AND(NOT(c), b)), OR(d, c)];                  /* highest active input wins; none -> 00 */
       case 'PRIO4': return [OR(d, AND(NOT(c), b)), OR(d, c), OR(a, b, c, d)]; /* A0, A1, GS */
       case 'BIN2HEX': return [a, b, c, d];
+      case 'SEG7': {
+        var vars = [a, b, c, d], res = [];
+        for (var s = 0; s < 7; s++) res.push(muxTree4(SEG7_TABLE.map(function (row) { return row[s]; }), vars));
+        return res;
+      }
       case 'COMP1': return [AND(a, NOT(b)), NOT(XOR(a, b)), AND(NOT(a), b)];  /* A>B, A=B, A<B */
+      case 'COMP2': {
+        var eq1 = NOT(XOR(b, d)), eq0 = NOT(XOR(a, c));
+        return [OR(AND(b, NOT(d)), AND(eq1, a, NOT(c))), AND(eq1, eq0), OR(AND(NOT(b), d), AND(eq1, NOT(a), c))];
+      }
       case 'HADD': return [XOR(a, b), AND(a, b)];
       case 'FADD': return [XOR(a, b, c), OR(AND(a, b), AND(b, c), AND(a, c))];
+      case 'ADD2': {
+        var c0 = OR(AND(a, c), AND(c, e), AND(a, e));
+        return [XOR(a, c, e), XOR(b, d, c0), OR(AND(b, d), AND(d, c0), AND(b, c0))];
+      }
+      case 'SUB2': {
+        var b0 = OR(AND(NOT(a), c), AND(NOT(XOR(a, c)), e));
+        return [XOR(a, c, e), XOR(b, d, b0), OR(AND(NOT(b), d), AND(NOT(XOR(b, d)), b0))];
+      }
+      case 'ALU1': {
+        var aluF = MUX(e, MUX(d, XOR(a, b, c), XOR(a, b)), MUX(d, OR(a, b), AND(a, b)));
+        var aluCo = AND(e, d, OR(AND(a, b), AND(b, c), AND(a, c)));
+        return [aluF, aluCo];
+      }
+      case 'PAR4': return [XOR(a, b, c, d), NOT(XOR(a, b, c, d))];
     }
     return null;
   }

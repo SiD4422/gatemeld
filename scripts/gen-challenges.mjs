@@ -252,6 +252,93 @@ C.push(comb({ id: 'and-nor', title: 'AND Gate from NOR Gates Only', tier: 'bronz
     allowedTypes: [...BASIC,'D_FF'], steps }));
 }
 
+/* ──────────────────────────────────────────────────────────────────
+ * GATE-LEVEL EXPANSION #31 – #40
+ * ────────────────────────────────────────────────────────────────── */
+
+/* #31 — OR Gate from NOR Gates Only */
+C.push(comb({ id: 'or-nor', title: 'OR Gate from NOR Gates Only', tier: 'bronze', topic: 'Universal gates',
+  description: 'Build Y = A OR B using ONLY NOR gates.\nDouble-invert the NOR output with at most 2 NOR gates.',
+  inputs: ['A', 'B'], outputs: ['Y'], allowedTypes: ['NOR'], gateLimit: 2,
+  fn: ([a, b]) => [a | b]
+}));
+
+/* #32 — XNOR Gate from NAND Gates Only */
+C.push(comb({ id: 'xnor-nand', title: 'XNOR Gate from NAND Gates Only', tier: 'bronze', topic: 'Universal gates',
+  description: 'Build equivalence Y = A XNOR B using ONLY NAND gates.\nReuse the 4-NAND XOR structure and add one inverting NAND gate (5 gates total).',
+  inputs: ['A', 'B'], outputs: ['Y'], allowedTypes: ['NAND'], gateLimit: 5,
+  fn: ([a, b]) => [(a ^ b) ^ 1]
+}));
+
+/* #33 — Half Subtractor */
+C.push(comb({ id: 'half-subtractor', title: 'Half Subtractor', tier: 'bronze', topic: 'Arithmetic',
+  description: 'Subtract single bit B from A (A − B).\nDIFF is the difference bit (A XOR B) and BOUT is 1 when A < B (borrow required).',
+  inputs: ['A', 'B'], outputs: ['DIFF', 'BOUT'], allowedTypes: BASIC,
+  fn: ([a, b]) => [a ^ b, (a ^ 1) & b]
+}));
+
+/* #34 — 1-to-4 Demultiplexer (Gate-Level) */
+C.push(comb({ id: 'demux1to4', title: '1-to-4 Demultiplexer (Gate-Level)', tier: 'silver', topic: 'Combinational logic',
+  description: 'Route single data input IN to one of four outputs Y0…Y3 selected by S1 S0 (S1 most significant); all other outputs stay 0.\nBuild from basic gates (no Demux IC block).',
+  inputs: ['IN', 'S1', 'S0'], outputs: ['Y0', 'Y1', 'Y2', 'Y3'], allowedTypes: BASIC,
+  fn: ([inp, s1, s0]) => [0, 1, 2, 3].map(k => (s1 * 2 + s0) === k ? inp : 0)
+}));
+
+/* #35 — 2-to-4 Decoder with Active-High Enable */
+C.push(comb({ id: 'decoder2to4-en', title: '2-to-4 Decoder with Enable', tier: 'silver', topic: 'Combinational logic',
+  description: 'Decode A1 A0 into one-hot outputs Y0…Y3 ONLY when enable EN = 1.\nWhen EN = 0, every output Y0…Y3 must be 0.',
+  inputs: ['EN', 'A1', 'A0'], outputs: ['Y0', 'Y1', 'Y2', 'Y3'], allowedTypes: BASIC,
+  fn: ([en, a1, a0]) => [0, 1, 2, 3].map(k => (en && (a1 * 2 + a0) === k) ? 1 : 0)
+}));
+
+/* #36 — 4-bit Even Parity Generator */
+C.push(comb({ id: 'even-parity4', title: '4-bit Even Parity Generator', tier: 'silver', topic: 'Combinational logic',
+  description: 'Generate even parity bit PE for data bits D3…D0 such that D3 + D2 + D1 + D0 + PE has an EVEN number of 1s.',
+  inputs: ['D3', 'D2', 'D1', 'D0'], outputs: ['PE'], allowedTypes: BASIC,
+  fn: ([d3, d2, d1, d0]) => [d3 ^ d2 ^ d1 ^ d0]
+}));
+
+/* #37 — 3-bit Binary Incrementer (+1) */
+C.push(comb({ id: 'inc3', title: '3-bit Binary Incrementer (+1)', tier: 'silver', topic: 'Arithmetic',
+  description: 'Increment unsigned 3-bit number A2 A1 A0 by 1 (modulo 8), producing sum S2 S1 S0 and carry-out COUT when 7 wraps to 0.',
+  inputs: ['A2', 'A1', 'A0'], outputs: ['S2', 'S1', 'S0', 'COUT'], allowedTypes: BASIC,
+  fn: ([a2, a1, a0]) => { const s = (a2 * 4 + a1 * 2 + a0) + 1; return [(s >> 2) & 1, (s >> 1) & 1, s & 1, (s >> 3) & 1]; }
+}));
+
+/* #38 — 2-bit Magnitude Comparator (Gate-Level) */
+C.push(comb({ id: 'comparator2', title: '2-bit Magnitude Comparator', tier: 'gold', topic: 'Combinational logic',
+  description: 'Compare two 2-bit unsigned numbers A1 A0 and B1 B0 (A1, B1 most significant).\nGT = 1 if A > B, EQ = 1 if A = B, LT = 1 if A < B. Build from basic gates only.',
+  inputs: ['A1', 'A0', 'B1', 'B0'], outputs: ['GT', 'EQ', 'LT'], allowedTypes: BASIC,
+  fn: ([a1, a0, b1, b0]) => { const A = a1 * 2 + a0, B = b1 * 2 + b0; return [A > B ? 1 : 0, A === B ? 1 : 0, A < B ? 1 : 0]; }
+}));
+
+/* #39 — BCD to 7-Segment Display Decoder */
+{
+  const BCD_SEG7 = [
+    [1,1,1,1,1,1,0], [0,1,1,0,0,0,0], [1,1,0,1,1,0,1], [1,1,1,1,0,0,1], [0,1,1,0,0,1,1],
+    [1,0,1,1,0,1,1], [1,0,1,1,1,1,1], [1,1,1,0,0,0,0], [1,1,1,1,1,1,1], [1,1,1,1,0,1,1],
+  ];
+  C.push(comb({ id: 'bcd-7seg', title: 'BCD to 7-Segment Display Decoder', tier: 'gold', topic: 'Code converters',
+    description: 'Convert valid BCD digit B3 B2 B1 B0 (0…9, B3 MSB) into active-high 7-segment display outputs A, B, C, D, E, F, G.\nBuild using basic gates (inputs 10–15 are don\'t care).',
+    inputs: ['B3', 'B2', 'B1', 'B0'], outputs: ['A', 'B', 'C', 'D', 'E', 'F', 'G'], allowedTypes: BASIC,
+    valid: m => m <= 9,
+    fn: ([b3, b2, b1, b0]) => BCD_SEG7[b3 * 8 + b2 * 4 + b1 * 2 + b0]
+  }));
+}
+
+/* #40 — 2-bit Synchronous Up/Down Counter */
+{
+  let n = 0; const steps = []; const seq = [1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1];
+  for (const up of seq) {
+    const pre = toObj(['Q1', 'Q0'], bits(n, 2));
+    n = up ? (n + 1) % 4 : (n + 3) % 4;
+    steps.push({ set: { UP: up }, pre, post: toObj(['Q1', 'Q0'], bits(n, 2)) });
+  }
+  C.push(seqc({ id: 'updown2', title: '2-bit Synchronous Up/Down Counter', tier: 'gold', topic: 'Sequential logic',
+    description: 'Build a synchronous 2-bit counter Q1 Q0 using D flip-flops.\nCount up (0→1→2→3→0) when UP = 1 and count down (0→3→2→1→0) when UP = 0. Power-up at 00.',
+    inputs: ['UP'], outputs: ['Q1', 'Q0'], allowedTypes: [...BASIC, 'D_FF'], steps }));
+}
+
 const out = { schema: 1, points: POINTS, tiers: { bronze: 'Logic Associate', silver: 'Systems Specialist', gold: 'Hardware Architecture Master' }, challenges: C };
 const json = JSON.stringify(out, null, 1).replace(/\[\s*((?:-?\d+\s*,?\s*)+)\]/g, (m, inner) => '[' + inner.replace(/\s+/g, '') + ']') + '\n';   // keep number arrays on one line
 const target = path.join(root, 'challenges.json');

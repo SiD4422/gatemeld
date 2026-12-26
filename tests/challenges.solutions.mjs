@@ -238,3 +238,70 @@ export const solutions = {};
   c.wire([f2,0], f3, 0); c.wire(clk, f3, 1);
   c.out('Q3',[f3,0]); c.out('Q2',[f2,0]); c.out('Q1',[f1,0]); c.out('Q0',[f0,0]);
   solutions['johnson4'] = c.json(); }
+
+/* #31 or-nor */
+{ const c = new Circ(), a=c.input('A'), b=c.input('B'), nr=c.g('NOR',a,b);
+  c.out('Y', c.g('NOR',nr,nr)); solutions['or-nor'] = c.json(); }
+
+/* #32 xnor-nand (5 NAND gates) */
+{ const c = new Circ(), a=c.input('A'), b=c.input('B');
+  const t=c.g('NAND',a,b), n1=c.g('NAND',a,t), n2=c.g('NAND',b,t), xr=c.g('NAND',n1,n2);
+  c.out('Y', c.g('NAND',xr,xr)); solutions['xnor-nand'] = c.json(); }
+
+/* #33 half-subtractor */
+{ const c = new Circ(), a=c.input('A'), b=c.input('B');
+  c.out('DIFF', c.g('XOR',a,b)); c.out('BOUT', c.g('AND', c.g('NOT',a), b));
+  solutions['half-subtractor'] = c.json(); }
+
+/* #34 demux1to4 */
+{ const c = new Circ(), inp=c.input('IN'), s1=c.input('S1'), s0=c.input('S0');
+  const ns1=c.g('NOT',s1), ns0=c.g('NOT',s0);
+  c.out('Y0', c.g('AND3',inp,ns1,ns0)); c.out('Y1', c.g('AND3',inp,ns1,s0));
+  c.out('Y2', c.g('AND3',inp,s1,ns0));  c.out('Y3', c.g('AND3',inp,s1,s0));
+  solutions['demux1to4'] = c.json(); }
+
+/* #35 decoder2to4-en */
+{ const c = new Circ(), en=c.input('EN'), a1=c.input('A1'), a0=c.input('A0');
+  const na1=c.g('NOT',a1), na0=c.g('NOT',a0);
+  c.out('Y0', c.g('AND3',en,na1,na0)); c.out('Y1', c.g('AND3',en,na1,a0));
+  c.out('Y2', c.g('AND3',en,a1,na0));  c.out('Y3', c.g('AND3',en,a1,a0));
+  solutions['decoder2to4-en'] = c.json(); }
+
+/* #36 even-parity4 */
+{ const c = new Circ(), d3=c.input('D3'), d2=c.input('D2'), d1=c.input('D1'), d0=c.input('D0');
+  c.out('PE', c.g('XOR', c.g('XOR',d3,d2), c.g('XOR',d1,d0)));
+  solutions['even-parity4'] = c.json(); }
+
+/* #37 inc3 */
+{ const c = new Circ(), a2=c.input('A2'), a1=c.input('A1'), a0=c.input('A0');
+  const s0=c.g('NOT',a0), s1=c.g('XOR',a1,a0), c2=c.g('AND',a1,a0);
+  c.out('S2', c.g('XOR',a2,c2)); c.out('S1', s1); c.out('S0', s0); c.out('COUT', c.g('AND',a2,c2));
+  solutions['inc3'] = c.json(); }
+
+/* #38 comparator2 */
+{ const c = new Circ(), a1=c.input('A1'), a0=c.input('A0'), b1=c.input('B1'), b0=c.input('B0');
+  const eq1=c.g('XNOR',a1,b1), eq0=c.g('XNOR',a0,b0);
+  c.out('GT', c.g('OR', c.g('AND',a1,c.g('NOT',b1)), c.g('AND3',eq1,a0,c.g('NOT',b0))));
+  c.out('EQ', c.g('AND',eq1,eq0));
+  c.out('LT', c.g('OR', c.g('AND',c.g('NOT',a1),b1), c.g('AND3',eq1,c.g('NOT',a0),b0)));
+  solutions['comparator2'] = c.json(); }
+
+/* #39 bcd-7seg */
+{ const c = new Circ(), b3=c.input('B3'), b2=c.input('B2'), b1=c.input('B1'), b0=c.input('B0');
+  const nb2=c.g('NOT',b2), nb1=c.g('NOT',b1), nb0=c.g('NOT',b0);
+  c.out('A', c.g('OR4', b3, b1, c.g('AND',b2,b0), c.g('AND',nb2,nb0)));
+  c.out('B', c.g('OR3', nb2, c.g('AND',b1,b0), c.g('AND',nb1,nb0)));
+  c.out('C', c.g('OR3', b2, nb1, b0));
+  c.out('D', c.g('OR', c.g('OR4', b3, c.g('AND',nb2,nb0), c.g('AND',nb2,b1), c.g('AND',b1,nb0)), c.g('AND3',b2,nb1,b0)));
+  c.out('E', c.g('AND', nb0, c.g('OR',nb2,b1)));
+  c.out('F', c.g('OR4', b3, c.g('AND',nb1,nb0), c.g('AND',b2,nb1), c.g('AND',b2,nb0)));
+  c.out('G', c.g('OR4', b3, c.g('AND',b2,nb1), c.g('AND',nb2,b1), c.g('AND',b1,nb0)));
+  solutions['bcd-7seg'] = c.json(); }
+
+/* #40 updown2 */
+{ const c = new Circ(), up=c.input('UP'), clk=c.clock();
+  const f1=c.add('D_FF'), f0=c.add('D_FF');
+  c.wire(c.g('NOT',[f0,0]), f0, 0); c.wire(clk, f0, 1);
+  c.wire(c.g('XOR', c.g('XNOR',[f0,0],up), [f1,0]), f1, 0); c.wire(clk, f1, 1);
+  c.out('Q1',[f1,0]); c.out('Q0',[f0,0]);
+  solutions['updown2'] = c.json(); }

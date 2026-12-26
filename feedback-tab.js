@@ -59,9 +59,18 @@ function buildWidget() {
       <p class="gtx-fb-status" id="gtx-fb-status">Connecting…</p>
     </div>
     <form class="gtx-chat-input-bar" id="gtx-fb-form" novalidate>
+      <div class="gtx-fb-meta-row">
+        <div class="gtx-fb-topics" role="group" aria-label="Feedback topic (optional)">
+          <button type="button" class="gtx-fb-chip" data-topic="Bug" aria-pressed="false">Bug</button>
+          <button type="button" class="gtx-fb-chip" data-topic="Feature" aria-pressed="false">Feature</button>
+          <button type="button" class="gtx-fb-chip" data-topic="Challenge" aria-pressed="false">Challenge</button>
+          <button type="button" class="gtx-fb-chip" data-ctx="1" aria-pressed="false" title="Attach current page path">Attach Page</button>
+        </div>
+        <span class="gtx-fb-counter" id="gtx-fb-counter">0 / ${MAX_MESSAGE_LEN}</span>
+      </div>
       <input class="gtx-chat-name" id="gtx-fb-name" type="text" maxlength="${MAX_NAME_LEN}" placeholder="Name (optional)" autocomplete="off">
       <div class="gtx-chat-input-wrapper">
-        <textarea class="gtx-chat-textarea" id="gtx-fb-message" maxlength="${MAX_MESSAGE_LEN}" placeholder="Type your message..." required rows="1"></textarea>
+        <textarea class="gtx-chat-textarea" id="gtx-fb-message" maxlength="${MAX_MESSAGE_LEN}" placeholder="Type your feedback, bug report, or request..." required rows="1"></textarea>
         <button type="submit" class="gtx-chat-send" id="gtx-fb-send-btn" title="Send" aria-label="Send feedback">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
         </button>
@@ -258,7 +267,7 @@ function renderFeed(feedEl, entries, firstLoad) {
   const isScrolledToBottom = feedEl.scrollHeight - feedEl.clientHeight <= feedEl.scrollTop + 10;
 
   if (!entries || entries.length === 0) {
-    feedEl.innerHTML = `<p class="gtx-fb-empty">No messages yet. Say hello!</p>`;
+    feedEl.innerHTML = `<p class="gtx-fb-empty">No messages yet. Report a bug, suggest a component or challenge, or say hello.</p>`;
     return;
   }
 
@@ -347,6 +356,38 @@ function wireSubmit(form, feedEl, cfg, pendingEntries, refreshThread) {
   const formMsg = form.querySelector("#gtx-fb-form-msg");
   const msgInput = form.querySelector("#gtx-fb-message");
   const nameInput = form.querySelector("#gtx-fb-name");
+  const counterEl = form.querySelector("#gtx-fb-counter");
+  const topicBtns = Array.from(form.querySelectorAll(".gtx-fb-chip[data-topic]"));
+  const ctxBtn = form.querySelector(".gtx-fb-chip[data-ctx]");
+  let selectedTopic = "";
+  let attachPage = false;
+
+  topicBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const val = btn.dataset.topic || "";
+      selectedTopic = selectedTopic === val ? "" : val;
+      topicBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.topic === selectedTopic)));
+    });
+  });
+
+  if (ctxBtn) {
+    ctxBtn.addEventListener("click", () => {
+      attachPage = !attachPage;
+      ctxBtn.setAttribute("aria-pressed", String(attachPage));
+    });
+  }
+
+  function syncCounter() {
+    if (!counterEl || !msgInput) return;
+    counterEl.textContent = `${msgInput.value.length} / ${MAX_MESSAGE_LEN}`;
+  }
+  if (msgInput) {
+    msgInput.addEventListener("input", () => {
+      syncCounter();
+      msgInput.style.height = "auto";
+      msgInput.style.height = Math.min(120, msgInput.scrollHeight) + "px";
+    });
+  }
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -354,11 +395,15 @@ function wireSubmit(form, feedEl, cfg, pendingEntries, refreshThread) {
 
     if (hpInput && hpInput.value) return;
 
-    const message = (msgInput.value || "").trim();
-    if (!message) {
+    const rawMessage = (msgInput.value || "").trim();
+    if (!rawMessage) {
       showFormMsg(formMsg, "Write a message first.", "error");
       return;
     }
+
+    const prefix = selectedTopic ? `[${selectedTopic}] ` : "";
+    const pageTag = attachPage ? ` (${location.pathname}${location.hash || ""})` : "";
+    const message = (prefix + rawMessage + pageTag).trim();
 
     const waitMs = SUBMIT_COOLDOWN_MS - (Date.now() - getLastSubmitTs());
     if (waitMs > 0) {
@@ -371,6 +416,7 @@ function wireSubmit(form, feedEl, cfg, pendingEntries, refreshThread) {
     if (msgInput) {
       msgInput.value = "";
       msgInput.style.height = "auto";
+      syncCounter();
     }
     setLastSubmitTs(Date.now());
 
@@ -397,13 +443,17 @@ function wireSubmit(form, feedEl, cfg, pendingEntries, refreshThread) {
       await supaFetch(cfg, "/rest/v1/feedback_messages", payload, "POST", SUBMIT_TIMEOUT_MS, { Prefer: "return=minimal" });
       const idx = pendingEntries.indexOf(pendingItem);
       if (idx !== -1) pendingEntries.splice(idx, 1);
+      selectedTopic = "";
+      topicBtns.forEach((b) => b.setAttribute("aria-pressed", "false"));
+      attachPage = false;
+      if (ctxBtn) ctxBtn.setAttribute("aria-pressed", "false");
       await refreshThread();
       showFormMsg(formMsg, "Sent. Thank you!", "ok");
     } catch (err) {
       const idx = pendingEntries.indexOf(pendingItem);
       if (idx !== -1) pendingEntries.splice(idx, 1);
       await refreshThread();
-      if (msgInput) msgInput.value = oldMsg;
+      if (msgInput) { msgInput.value = oldMsg; syncCounter(); }
       setLastSubmitTs(0);
       showFormMsg(formMsg, "Not confirmed. If your message appears in the chat above it was delivered; otherwise check your connection and try again.", "error");
     } finally {

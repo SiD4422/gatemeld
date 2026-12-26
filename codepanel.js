@@ -77,10 +77,11 @@ window.CodePanel = (function () {
     var KNOWN_INPUTS = {
       'INPUT':0,'CLOCK':0,'OUTPUT':1,'LED':1,
       'AND':2,'OR':2,'NOT':1,'NAND':2,'NOR':2,'XOR':2,'XNOR':2,'BUFFER':1,
-      'AND3':3,'OR3':3,'AND4':4,'OR4':4,
+      'AND3':3,'OR3':3,'AND4':4,'OR4':4,'NAND3':3,'NOR3':3,
       'SR_FF':2,'D_FF':2,'JK_FF':3,'T_FF':2,
-      'MUX2':3,'MUX4':6,'DEMUX2':2,'DEC2':2,'DEC3':3,
-      'ENC4':4,'PRIO4':4,'BIN2HEX':4,'COMP1':2,'HADD':2,'FADD':3
+      'MUX2':3,'MUX4':6,'DEMUX2':2,'DEMUX4':3,'DEC2':2,'DEC3':3,
+      'ENC4':4,'PRIO4':4,'BIN2HEX':4,'SEG7':4,'COMP1':2,'COMP2':4,
+      'HADD':2,'FADD':3,'ADD2':5,'SUB2':5,'ALU1':5,'PAR4':4
     };
 
     function getInputCount(type){
@@ -309,15 +310,21 @@ window.CodePanel = (function () {
     var inLabels = {
       'NOT':['A'], 'BUFFER':['A'],
       'AND':['A','B'],'OR':['A','B'],'NAND':['A','B'],'NOR':['A','B'],'XOR':['A','B'],'XNOR':['A','B'],
-      'AND3':['A','B','C'],'OR3':['A','B','C'],
+      'AND3':['A','B','C'],'OR3':['A','B','C'],'NAND3':['A','B','C'],'NOR3':['A','B','C'],
       'AND4':['A','B','C','D'],'OR4':['A','B','C','D'],
+      'DEMUX2':['In','S'],'DEMUX4':['In','S0','S1'],
+      'BIN2HEX':['B0','B1','B2','B3'],'SEG7':['B0','B1','B2','B3'],
       'HADD':['A','B'],'FADD':['A','B','Ci'],
-      'COMP1':['A','B'],
+      'ADD2':['A0','A1','B0','B1','Ci'],'SUB2':['A0','A1','B0','B1','Bi'],
+      'ALU1':['A','B','Ci','S0','S1'],'PAR4':['D0','D1','D2','D3'],
+      'COMP1':['A','B'],'COMP2':['A0','A1','B0','B1'],
       'SR_FF':['S','R','CLK'],'D_FF':['D','CLK'],'JK_FF':['J','K','CLK'],'T_FF':['T','CLK'],
     };
     var outLabels = {
       'HADD':['S','C'],'FADD':['S','Co'],
-      'COMP1':['>','=','<'],
+      'ADD2':['S0','S1','Co'],'SUB2':['D0','D1','Bo'],'ALU1':['F','Co'],'PAR4':['Pe','Po'],
+      'COMP1':['>','=','<'],'COMP2':['>','=','<'],
+      'SEG7':['a','b','c','d','e','f','g'],
       'SR_FF':['Q','Q\''],'D_FF':['Q','Q\''],'JK_FF':['Q','Q\''],'T_FF':['Q','Q\''],
     };
     var iLbls = (def && def._inLabels) || inLabels[g.type]  || Array.from({length:n},function(_,i){return String.fromCharCode(65+i);});
@@ -400,9 +407,9 @@ window.CodePanel = (function () {
       wrap.innerHTML='<div class="tt-empty">Add INPUT and OUTPUT gates<br>to generate truth table.</div>';
       _ttRunning=false; return;
     }
-    if(inputs.length>4){
+    if(inputs.length>5){
       _lastTruthTable=null;
-      wrap.innerHTML='<div class="tt-empty">Too many inputs (max 4)<br>for truth table display.</div>';
+      wrap.innerHTML='<div class="tt-empty">Too many inputs (max 5)<br>for truth table display.</div>';
       _ttRunning=false; return;
     }
 
@@ -613,13 +620,14 @@ window.CodePanel = (function () {
         'INPUT':[], 'CLOCK':[], 'OUTPUT':['In'], 'LED':['In'],
         'BUFFER':['A'], 'NOT':['A'],
         'AND':['A','B'],'OR':['A','B'],'NAND':['A','B'],'NOR':['A','B'],'XOR':['A','B'],'XNOR':['A','B'],
-        'AND3':['A','B','C'],'OR3':['A','B','C'],'AND4':['A','B','C','D'],'OR4':['A','B','C','D'],
+        'AND3':['A','B','C'],'OR3':['A','B','C'],'NAND3':['A','B','C'],'NOR3':['A','B','C'],'AND4':['A','B','C','D'],'OR4':['A','B','C','D'],
         'SR_FF':['S','R','CLK'],'D_FF':['D','CLK'],'JK_FF':['J','K','CLK'],'T_FF':['T','CLK'],
         'MUX2':['A','B','S'],'MUX4':['D0','D1','D2','D3','S0','S1'],
-        'DEMUX2':['In','S'],'DEC2':['A','B'],'DEC3':['A','B','C'],
+        'DEMUX2':['In','S'],'DEMUX4':['In','S0','S1'],'DEC2':['A','B'],'DEC3':['A','B','C'],
         'ENC4':['D0','D1','D2','D3'],'PRIO4':['D0','D1','D2','D3'],
-        'BIN2HEX':['B0','B1','B2','B3'],'COMP1':['A','B'],
-        'HADD':['A','B'],'FADD':['A','B','Ci'],
+        'BIN2HEX':['B0','B1','B2','B3'],'SEG7':['B0','B1','B2','B3'],'COMP1':['A','B'],'COMP2':['A0','A1','B0','B1'],
+        'HADD':['A','B'],'FADD':['A','B','Ci'],'ADD2':['A0','A1','B0','B1','Ci'],'SUB2':['A0','A1','B0','B1','Bi'],
+        'ALU1':['A','B','Ci','S0','S1'],'PAR4':['D0','D1','D2','D3'],
       };
       var lbl = (def && def._inLabels ? def._inLabels[i] : null) || (pinLabels[g.type]||[])[i] || ('pin'+i);
       var srcName = '(unconnected)';
@@ -643,10 +651,11 @@ window.CodePanel = (function () {
     var outConns = '';
     var outLabels = {
       'SR_FF':['Q','Q\''],'D_FF':['Q','Q\''],'JK_FF':['Q','Q\''],'T_FF':['Q','Q\''],
-      'HADD':['S','C'],'FADD':['S','Co'],'COMP1':['>','=','<'],
-      'DEMUX2':['Y0','Y1'],'DEC2':['Y0','Y1','Y2','Y3'],
+      'HADD':['S','C'],'FADD':['S','Co'],'ADD2':['S0','S1','Co'],'SUB2':['D0','D1','Bo'],'ALU1':['F','Co'],'PAR4':['Pe','Po'],
+      'COMP1':['>','=','<'],'COMP2':['>','=','<'],
+      'DEMUX2':['Y0','Y1'],'DEMUX4':['Y0','Y1','Y2','Y3'],'DEC2':['Y0','Y1','Y2','Y3'],
       'ENC4':['A0','A1'],'PRIO4':['A0','A1','GS'],
-      'BIN2HEX':['H0','H1','H2','H3'],
+      'BIN2HEX':['H0','H1','H2','H3'],'SEG7':['a','b','c','d','e','f','g'],
     };
     for (var j=0; j<def.outputs; j++) {
       var destConns = cs.filter(function(c){ return c.fromId===g.id && (c.fromPin||0)===j; });

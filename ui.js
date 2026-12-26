@@ -394,7 +394,8 @@
   if (wfPanel) new MutationObserver(function () { wfBtn.setAttribute('aria-pressed', wfPanel.classList.contains('wf-open') ? 'true' : 'false'); resize(); }).observe(wfPanel, { attributes: true, attributeFilter: ['class'] });
   window.addEventListener('load', function () {
     var tt = document.querySelector('.cp-mode-btn[data-mode="truthtable"]'); if (tt) tt.click();
-    if (isDesktop() && window.WF && wfPanel && !wfPanel.classList.contains('wf-open')) WF.show();
+    var hasSeq = typeof gates !== 'undefined' && gates.some(function (g) { return g.type === 'CLOCK' || (typeof FF_TYPES !== 'undefined' && FF_TYPES.has(g.type)); });
+    if (isDesktop() && hasSeq && window.WF && wfPanel && !wfPanel.classList.contains('wf-open')) WF.show();
     updateLogUI(savedLogPref !== '0');
     resize(); log('Circuit initialized', 'ok'); refresh();
     if (typeof gates !== 'undefined' && gates.length && typeof fitView === 'function') {

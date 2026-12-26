@@ -107,7 +107,7 @@
   function status(id) { var r = store.get(id); return r ? (r.verified ? 'Verified ✓' : (r.pending ? 'Solved · waiting to verify' : 'Solved (practice)')) : 'Not solved'; }
 
   /* ---------- sequential unlock state ---------- */
-  var sequentialMode = true;
+  var sequentialMode = false;
   try {
     var savedSeq = localStorage.getItem('nx_chal_seq');
     if (savedSeq !== null) sequentialMode = savedSeq === '1';
@@ -229,6 +229,7 @@
       goBtn.addEventListener('click', function () { select(prevId); });
       card.appendChild(goBtn);
       box.appendChild(card);
+      if (editor) editor.load({ gates: [], connections: [], nextId: 1 });
       renderList();
       return;
     }
@@ -462,7 +463,7 @@
     Array.prototype.forEach.call($('cp-tiers').querySelectorAll('button'), function (q) {
       var t = q.dataset.tier || '';
       var n = t ? (tierCounts[t] || 0) : ids.length;
-      if (tierNames[t]) q.textContent = tierNames[t] + ' (' + n + ')';
+      if (Object.prototype.hasOwnProperty.call(tierNames, t)) q.textContent = tierNames[t] + ' (' + n + ')';
     });
     $('cp-tiers').addEventListener('click', function (e) { var x = e.target.closest('button'); if (!x) return; filter = x.dataset.tier || ''; Array.prototype.forEach.call($('cp-tiers').querySelectorAll('button'), function (q) { q.setAttribute('aria-pressed', String((q.dataset.tier || '') === filter)); }); renderList(); });
     var seqToggle = $('cp-seq-mode');

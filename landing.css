@@ -338,7 +338,8 @@ body.nx-home h1, body.nx-home h2, body.nx-home h3, body.nx-home p { margin: 0; }
 .hl-chal-h2 span { color: var(--nx-accent); }
 .hl-chal-desc { margin-top: 12px; font-size: 15px; color: var(--nx-text-2); line-height: 1.6; }
 .hl-chal-list { list-style: none; padding: 0; margin: 22px 0 24px; display: flex; flex-direction: column; gap: 10px; }
-.hl-chal-list li { display: flex; align-items: center; gap: 11px; font-size: 14.5px; font-weight: 500; color: var(--nx-text); }
+.hl-chal-list li { display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: start; gap: 11px; font-size: 14.5px; font-weight: 500; color: var(--nx-text); line-height: 1.5; }
+.hl-chal-list li > span:last-child code { display: inline; padding: 1px 5px; border-radius: 5px; background: var(--nx-surface-2); font: 600 12.5px var(--nx-mono); color: var(--nx-accent); }
 .hl-check-dot {
   width: 20px; height: 20px; border-radius: 999px;
   background: var(--nx-accent-soft); color: var(--nx-accent);
@@ -572,7 +573,7 @@ body.nx-home h1, body.nx-home h2, body.nx-home h3, body.nx-home p { margin: 0; }
 }
 @media (max-width: 520px) {
   .hl-hero-inner { padding: 26px 16px 20px; }
-  .hl-cta-row { padding-right: 28px; }
+  .hl-cta-row { padding-right: 0; }
   .hl-mini-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hl-cap-grid { grid-template-columns: 1fr; }
   .hl-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -29,7 +29,17 @@ insert into public.challenges (id, title, tier, points, position) values
   ('mod6-counter', 'Synchronous Mod-6 Counter', 'gold', 50, 27),
   ('johnson3', '3-bit Johnson (Twisted Ring) Counter', 'gold', 50, 28),
   ('and-nor', 'AND Gate from NOR Gates Only', 'bronze', 10, 29),
-  ('johnson4', '4-bit Johnson Counter', 'gold', 50, 30)
+  ('johnson4', '4-bit Johnson Counter', 'gold', 50, 30),
+  ('or-nor', 'OR Gate from NOR Gates Only', 'bronze', 10, 31),
+  ('xnor-nand', 'XNOR Gate from NAND Gates Only', 'bronze', 10, 32),
+  ('half-subtractor', 'Half Subtractor', 'bronze', 10, 33),
+  ('demux1to4', '1-to-4 Demultiplexer (Gate-Level)', 'silver', 25, 34),
+  ('decoder2to4-en', '2-to-4 Decoder with Enable', 'silver', 25, 35),
+  ('even-parity4', '4-bit Even Parity Generator', 'silver', 25, 36),
+  ('inc3', '3-bit Binary Incrementer (+1)', 'silver', 25, 37),
+  ('comparator2', '2-bit Magnitude Comparator', 'gold', 50, 38),
+  ('bcd-7seg', 'BCD to 7-Segment Display Decoder', 'gold', 50, 39),
+  ('updown2', '2-bit Synchronous Up/Down Counter', 'gold', 50, 40)
 on conflict (id) do update set title = excluded.title, tier = excluded.tier, points = excluded.points, position = excluded.position;
 -- challenges that no longer exist in challenges.json are NOT deleted here (people may already have solved them); remove them deliberately if needed.
 select public.refresh_profile_progress(id) from public.profiles;   -- tiers depend on the total number of challenges

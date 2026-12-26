@@ -23,37 +23,39 @@
   box-sizing: border-box;
 }
 
-/* ---------- edge tab ---------- */
+/* ---------- floating feedback launcher pill (never covers vertical page edges) ---------- */
+
+.nx-embed .gtx-feedback-widget {
+  display: none !important;
+}
 
 .gtx-fb-tab {
   position: fixed;
-  top: 50%;
-  right: 0;
+  bottom: 14px;
+  right: 14px;
   z-index: 2147483000;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 14px 10px;
+  gap: 7px;
+  padding: 8px 14px;
   background: var(--gtx-fb-bg-panel);
   border: 1px solid var(--gtx-fb-copper-dim);
-  border-right: none;
-  border-radius: 8px 0 0 8px;
+  border-radius: 999px;
   color: var(--gtx-fb-silk);
-  font-family: var(--gtx-fb-font-mono);
-  font-size: 12px;
+  font-family: var(--gtx-fb-font-sans);
+  font-size: 12.5px;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  writing-mode: vertical-rl;
+  letter-spacing: 0.01em;
   cursor: pointer;
-  transform: translate(0, -50%);
-  transition: background-color 0.15s ease, padding-right 0.15s ease, transform 0.15s ease;
-  box-shadow: -2px 2px 10px rgba(0, 0, 0, 0.35);
+  transform: translateY(0);
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.2s ease, box-shadow 0.15s ease;
+  box-shadow: var(--nx-shadow-md, 0 8px 22px -6px rgba(15, 23, 42, 0.25));
 }
 
 .gtx-fb-tab:hover {
   background: var(--gtx-fb-bg-raise);
-  padding-right: 14px;
+  border-color: var(--gtx-fb-copper);
+  transform: translateY(-1px);
 }
 
 .gtx-fb-tab:focus-visible {
@@ -65,14 +67,67 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--gtx-fb-trace);
-  box-shadow: 0 0 6px var(--gtx-fb-trace);
+  background: var(--gtx-fb-copper);
   flex-shrink: 0;
-  animation: gtx-fb-pulse 2.4s ease-in-out infinite;
 }
 
 .gtx-feedback-widget[data-open="true"] .gtx-fb-tab {
-  transform: translate(100%, -50%);
+  transform: translateY(180%);
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .gtx-fb-tab {
+    bottom: 10px;
+    right: 10px;
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+}
+
+.gtx-fb-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gtx-fb-topics {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.gtx-fb-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--nx-border-strong);
+  background: var(--nx-surface-2);
+  color: var(--gtx-fb-silk-dim);
+  font-family: var(--gtx-fb-font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.gtx-fb-chip:hover {
+  color: var(--gtx-fb-silk);
+  border-color: var(--gtx-fb-copper);
+}
+
+.gtx-fb-chip[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--nx-accent-solid) 16%, transparent);
+  color: var(--nx-accent);
+  border-color: var(--nx-accent);
+}
+
+.gtx-fb-counter {
+  font-family: var(--gtx-fb-font-mono);
+  font-size: 11px;
+  color: var(--gtx-fb-silk-dim);
 }
 
 /* ---------- overlay (mobile focus) ---------- */

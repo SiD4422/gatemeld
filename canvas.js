@@ -270,14 +270,21 @@ function drawMSI(ctx, g, sigVals, isSel) {
     MUX2:    { in:['A','B','S'],    out:['Y'] },
     MUX4:    { in:['D0','D1','D2','D3','S0','S1'], out:['Y'] },
     DEMUX2:  { in:['In','S'],       out:['Y0','Y1'] },
+    DEMUX4:  { in:['In','S0','S1'], out:['Y0','Y1','Y2','Y3'] },
     DEC2:    { in:['A','B'],        out:['Y0','Y1','Y2','Y3'] },
     DEC3:    { in:['A','B','C'],    out:['Y0','Y1','Y2','Y3','Y4','Y5','Y6','Y7'] },
     ENC4:    { in:['D0','D1','D2','D3'], out:['A0','A1'] },
     PRIO4:   { in:['D0','D1','D2','D3'], out:['A0','A1','GS'] },
     BIN2HEX: { in:['B0','B1','B2','B3'], out:['H0','H1','H2','H3'] },
+    SEG7:    { in:['B0','B1','B2','B3'], out:['a','b','c','d','e','f','g'] },
     COMP1:   { in:['A','B'],        out:['>'  ,'=','<'] },
+    COMP2:   { in:['A0','A1','B0','B1'], out:['>'  ,'=','<'] },
     HADD:    { in:['A','B'],        out:['S','C'] },
     FADD:    { in:['A','B','Ci'],   out:['S','Co'] },
+    ADD2:    { in:['A0','A1','B0','B1','Ci'], out:['S0','S1','Co'] },
+    SUB2:    { in:['A0','A1','B0','B1','Bi'], out:['D0','D1','Bo'] },
+    ALU1:    { in:['A','B','Ci','S0','S1'],   out:['F','Co'] },
+    PAR4:    { in:['D0','D1','D2','D3'],      out:['Pe','Po'] },
   };
   const labels = PIN_LABELS[g.type] || { in:[], out:[] };
 
@@ -314,12 +321,66 @@ function drawMSI(ctx, g, sigVals, isSel) {
     ctx.fillStyle = C.high; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('0x'+hexVal, x+w/2, y+h/2+4);
   }
-  if (g.type === 'COMP1') {
-    const gt=outVals[0]??0,eq=outVals[1]??1,lt=outVals[2]??0;
+  if (g.type === 'SEG7') {
+    // Glowing 7-segment LED display inside the block
+    const sx = x + 31, sy = y + 26, sw = w - 54, sh = h - 48;
+    rr(ctx, sx, sy, sw, sh, 5);
+    ctx.fillStyle = '#090f1d'; ctx.fill();
+    ctx.strokeStyle = A(C.info, 0.35); ctx.lineWidth = 1; ctx.stroke();
+    const padX = sx + 9, padW = sw - 18, topY = sy + 9, midY = sy + sh / 2, botY = sy + sh - 9;
+    const segs = [
+      [padX + 2, topY, padX + padW - 2, topY],          // a
+      [padX + padW, topY + 2, padX + padW, midY - 2],   // b
+      [padX + padW, midY + 2, padX + padW, botY - 2],   // c
+      [padX + 2, botY, padX + padW - 2, botY],          // d
+      [padX, midY + 2, padX, botY - 2],                 // e
+      [padX, topY + 2, padX, midY - 2],                 // f
+      [padX + 2, midY, padX + padW - 2, midY],          // g
+    ];
+    ctx.save();
+    ctx.lineCap = 'round';
+    segs.forEach((s, i) => {
+      const on = !!outVals[i];
+      ctx.beginPath(); ctx.moveTo(s[0], s[1]); ctx.lineTo(s[2], s[3]);
+      ctx.strokeStyle = on ? '#ef4444' : 'rgba(148,163,184,0.18)';
+      ctx.lineWidth = on ? 4 : 3;
+      if (on) { ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 8; } else { ctx.shadowBlur = 0; }
+      ctx.stroke();
+    });
+    ctx.restore();
+    let hexNib = 0;
+    for (let i = 0; i < 4; i++) {
+      const c2 = window._conns?.find(c => c.toId === g.id && c.toPin === i);
+      const pv = c2 ? (sigVals[c2.fromId]?.[c2.fromPin??0] ?? 0) : 0;
+      if (pv) hexNib |= (1 << i);
+    }
+    ctx.font = 'bold 9px "JetBrains Mono",monospace';
+    ctx.fillStyle = C.text3; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('0x' + hexNib.toString(16).toUpperCase(), sx + sw / 2, y + h - 10);
+  }
+  if (g.type === 'COMP1' || g.type === 'COMP2') {
+    const gt=outVals[0]??0,lt=outVals[2]??0;
     const sym = gt?'>':(lt?'<':'=');
     ctx.font = 'bold 18px "JetBrains Mono",monospace';
     ctx.fillStyle = C.high; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(sym, x+w/2, y+h/2+4);
+    ctx.fillText(sym, x+w/2+4, y+h/2+4);
+  }
+  if (g.type === 'ALU1') {
+    const cS0 = window._conns?.find(c => c.toId === g.id && c.toPin === 3);
+    const cS1 = window._conns?.find(c => c.toId === g.id && c.toPin === 4);
+    const vS0 = cS0 ? (sigVals[cS0.fromId]?.[cS0.fromPin??0] ?? 0) : 0;
+    const vS1 = cS1 ? (sigVals[cS1.fromId]?.[cS1.fromPin??0] ?? 0) : 0;
+    const opName = ['AND','OR','XOR','ADD'][(vS1<<1)|vS0];
+    ctx.font = 'bold 11px "JetBrains Mono",monospace';
+    ctx.fillStyle = C.accent; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(opName, x+w/2+4, y+h/2+4);
+  }
+  if (g.type === 'ADD2' || g.type === 'SUB2') {
+    const val3 = ((outVals[2]??0)<<2)|((outVals[1]??0)<<1)|(outVals[0]??0);
+    ctx.font = 'bold 11px "JetBrains Mono",monospace';
+    ctx.fillStyle = C.high; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText((g.type==='ADD2'?'SUM=':'DIFF=')+(outVals[1]*2+outVals[0])+(outVals[2]?(g.type==='ADD2'?'+C':'-B'):''), x+w/2+4, y+h/2+4);
+    void val3;
   }
 }
 

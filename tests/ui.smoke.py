@@ -204,7 +204,43 @@ with sync_playwright() as p:
             check('landing quick search escapes XSS via textContent', js(pg, 'window.__xss') is None and js(pg, 'document.querySelectorAll("#search-results img").length') == 0)
             pg.keyboard.press('Escape'); pg.click('#nx-theme'); pg.wait_for_timeout(150)
             check('landing theme toggle sets data-theme=dark cleanly', js(pg, "document.documentElement.getAttribute('data-theme')") == 'dark')
+            fb_rect = js(pg, "(()=>{const r=document.getElementById('gtx-fb-tab-btn').getBoundingClientRect();return {w:r.width,h:r.height,b:window.innerHeight-r.bottom}})()")
+            check('feedback launcher is a compact horizontal pill at bottom-right', fb_rect['w'] > fb_rect['h'] and fb_rect['b'] <= 32, fb_rect)
         pg.close()
+
+    # ---------- 16. new components (SEG7, ALU1, COMP2, DEMUX4, etc.) & 40 challenges UX ----------
+    pg = open_sim(b)
+    load_tmpl(pg, 'seg7_hex')
+    pg.wait_for_timeout(200)
+    seg_rows = js(pg, "[...document.querySelectorAll('#tt-panel-body tr.tt-row')].length")
+    pg.click('.cp-mode-btn[data-mode="code"]'); pg.click('.cp-lang[data-lang="verilog"]'); pg.wait_for_timeout(150)
+    seg_v = js(pg, "document.getElementById('cp-editor').value")
+    check('SEG7 template renders 16-row truth table and clean Verilog export', seg_rows == 16 and 'module circuit' in seg_v and 'assign' in seg_v, (seg_rows, len(seg_v)))
+    load_tmpl(pg, 'alu1_demo'); pg.click('.cp-mode-btn[data-mode="truthtable"]'); pg.wait_for_timeout(250)
+    alu_rows = js(pg, "[...document.querySelectorAll('#tt-panel-body tr.tt-row')].length")
+    pg.click('.cp-mode-btn[data-mode="code"]'); pg.click('.cp-lang[data-lang="python"]'); pg.wait_for_timeout(150)
+    alu_py = js(pg, "document.getElementById('cp-editor').value")
+    check('5-input ALU1 renders full 32-row truth table and Python export', alu_rows == 32 and '# Gates' in alu_py and 'print(f"' in alu_py, (alu_rows, len(alu_py)))
+    pg.close()
+
+    pg = new_page(b, w=1440, h=900)
+    pg.goto(BASE + '/challenges.html', wait_until='domcontentloaded')
+    pg.wait_for_selector('#cp-run', timeout=10000)
+    pg.wait_for_timeout(500)
+    chal_geo = js(pg, """(()=>{
+      const d=document.getElementById('cp-detail').getBoundingClientRect();
+      const r=document.getElementById('cp-run').getBoundingClientRect();
+      const l=document.getElementById('cp-list').getBoundingClientRect();
+      const lk=document.querySelectorAll('#cp-list button.locked').length;
+      const emb=document.getElementById('cp-frame').contentDocument;
+      const kmapHidden=!emb||getComputedStyle(emb.getElementById('btn-kmap')).display==='none';
+      const fbHidden=!emb||!emb.getElementById('gtx-feedback-widget')||getComputedStyle(emb.getElementById('gtx-feedback-widget')).display==='none';
+      return {cnt:document.querySelectorAll('#cp-list li').length, dTop:d.top, lTop:l.top, runVis:r.bottom <= window.innerHeight, locked:lk, allBtn:document.querySelector('#cp-tiers button[data-tier=""]').textContent.trim(), kmapHidden, fbHidden};
+    })()""")
+    check('challenges: 40 unlocked by default, prompt & Run Test above list/fold, embed hides studio clutter',
+          chal_geo['cnt'] == 40 and chal_geo['locked'] == 0 and chal_geo['allBtn'] == 'All (40)' and chal_geo['dTop'] < chal_geo['lTop'] and chal_geo['runVis'] and chal_geo['kmapHidden'] and chal_geo['fbHidden'],
+          chal_geo)
+    pg.close()
     b.close()
 
 failed = [r for r in results if not r[1]]

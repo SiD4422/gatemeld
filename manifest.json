@@ -2,7 +2,7 @@
   "id": "/",
   "name": "GateMeld — Logic Gate Simulator by Nodexi",
   "short_name": "GateMeld",
-  "description": "Free offline-ready digital logic gate simulator by Nodexi. Build circuits with gates, flip-flops, custom ICs & 4/8/16-bit buses. Solve 30 challenges & export to Verilog, SystemVerilog, VHDL, Arduino, C, C++, Python & JavaScript.",
+  "description": "Free offline-ready digital logic gate simulator by Nodexi. Build circuits with gates, flip-flops, custom ICs & 4/8/16-bit buses. Solve 40 challenges & export to Verilog, SystemVerilog, VHDL, Arduino, C, C++, Python & JavaScript.",
   "start_url": "/simulator",
   "scope": "/",
   "display": "standalone",
@@ -23,7 +23,7 @@
       "url": "/simulator.html"
     },
     {
-      "name": "30 Circuit Challenges",
+      "name": "40 Circuit Challenges",
       "short_name": "Challenges",
       "description": "Solve automated digital logic design challenges",
       "url": "/challenges.html"

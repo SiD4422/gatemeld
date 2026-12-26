@@ -543,6 +543,7 @@ document.getElementById('btn-clock').addEventListener('click', ()=>{
   if(clockOn){
     clockBadge.className='clk-on';
     document.getElementById('btn-clock').textContent='Stop'; document.getElementById('btn-clock').setAttribute('aria-pressed','true');
+    if(window.WF&&window.innerWidth>820){var wp=document.getElementById('wf-panel');if(wp&&!wp.classList.contains('wf-open'))WF.show();}
     clockTimer=setInterval(()=>{
       gates.forEach(g=>{if(g.type==='CLOCK') g.clockVal=g.clockVal?0:1;});
       simulate();render();updateProps();
