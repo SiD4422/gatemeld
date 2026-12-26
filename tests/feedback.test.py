@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 srv, BASE = start(); R = Results(); chk = R.check
 
-def page(b, rpc_handler, post_handler, cfg=None, abort_all_api=False):
+def page(b, rpc_handler, post_handler, cfg=None, abort_all_api=False, notify_handler=None):
     pg = new_page(b, BASE, user='Tester')
     pg.unroute_all() if hasattr(pg, 'unroute_all') else None
     if cfg is None:
@@ -22,6 +22,8 @@ def page(b, rpc_handler, post_handler, cfg=None, abort_all_api=False):
             return route.continue_()
         if abort_all_api:
             return route.abort()
+        if '/functions/v1/notify-feedback' in u:
+            return notify_handler(route) if notify_handler else route.fulfill(status=200, content_type='application/json', body='{"ok":true,"sent":1}')
         if '/rest/v1/rpc/get_feedback_messages' in u:
             return rpc_handler(route)
         if '/rest/v1/feedback_messages' in u:
@@ -56,7 +58,12 @@ with sync_playwright() as p:
         })
         route.fulfill(status=201, body='')
 
-    pg = page(b, rpc_ok, post_ok)
+    def notify_ok(route):
+        body = json.loads(route.request.post_data or '{}')
+        pg.evaluate("p => window.__notified = (window.__notified||[]).concat([p])", body)
+        route.fulfill(status=200, content_type='application/json', body='{"ok":true,"sent":1}')
+
+    pg = page(b, rpc_ok, post_ok, notify_handler=notify_ok)
     chk('connected: form enabled, no error status',
         pg.evaluate("!document.getElementById('gtx-fb-message').disabled")
         and 'reach' not in pg.evaluate("document.getElementById('gtx-fb-feed').textContent"))
@@ -68,6 +75,11 @@ with sync_playwright() as p:
         pg.evaluate("window.__sent[0].message") == 'hello from the test'
         and pg.evaluate("/^sid_[0-9a-f]{32}$/.test(window.__sent[0].session_id)"),
         pg.evaluate("window.__sent"))
+    chk('confirmed submit triggers notify-feedback Edge Function with session_id and page',
+        pg.evaluate("(window.__notified||[]).length") == 1
+        and pg.evaluate("window.__notified[0].session_id") == pg.evaluate("window.__sent[0].session_id")
+        and pg.evaluate("window.__notified[0].page") == '/feedback.html',
+        pg.evaluate("window.__notified"))
     chk('no page errors', not pg.errs, pg.errs); pg.close()
 
     # B. server never answers (timeout) -> must NOT claim success; text restored

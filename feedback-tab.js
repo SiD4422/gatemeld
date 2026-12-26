@@ -441,6 +441,22 @@ function wireSubmit(form, feedEl, cfg, pendingEntries, refreshThread) {
 
     try {
       await supaFetch(cfg, "/rest/v1/feedback_messages", payload, "POST", SUBMIT_TIMEOUT_MS, { Prefer: "return=minimal" });
+      try {
+        fetch(`${cfg.url}/functions/v1/notify-feedback`, {
+          method: "POST",
+          headers: {
+            apikey: cfg.key,
+            Authorization: `Bearer ${cfg.key}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            session_id: SESSION_ID,
+            page: `${location.pathname}${location.hash || ""}`.slice(0, 200),
+          }),
+        }).catch(() => {});
+      } catch {
+        /* non-blocking email notification trigger */
+      }
       const idx = pendingEntries.indexOf(pendingItem);
       if (idx !== -1) pendingEntries.splice(idx, 1);
       selectedTopic = "";
