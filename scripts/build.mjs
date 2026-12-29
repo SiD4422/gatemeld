@@ -79,6 +79,10 @@ function transformHtml(html, file) {
       t = t.replace('</head>', '<meta name="robots" content="noindex, nofollow"/>\n</head>');
     }
   }
+  if (SITE && !res.local && t.includes('</head>')) {
+    const claritySnippet = '\n<!-- Microsoft Clarity -->\n<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","100v0pcxaja");</script>\n';
+    t = t.replace('</head>', claritySnippet + '</head>');
+  }
   const vaSnippet = '\n<!-- Vercel Web Analytics & Speed Insights -->\n<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments);};</script>\n<script defer src="/_vercel/insights/script.js"></script>\n<script defer src="/_vercel/speed-insights/script.js"></script>\n';
   if (t.includes('</body>')) {
     t = t.replace('</body>', vaSnippet + '</body>');

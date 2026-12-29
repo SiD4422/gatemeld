@@ -80,6 +80,13 @@ t('a key with any other role is refused', () => { const r = build({ NX_SUPABASE_
 t('the production CSP allows the Supabase API host and keeps the other protections', () => {
   const csp = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8')).headers[0].headers.find(h => h.key === 'Content-Security-Policy').value;
   assert(/connect-src[^;]*https:\/\/\*\.supabase\.co/.test(csp)); assert(/frame-ancestors 'self'/.test(csp) && !/frame-ancestors[^;]*\*/.test(csp) && /object-src 'none'/.test(csp), 'only the site itself may frame its pages (the challenge page embeds the editor)');
+  assert(/script-src[^;]*https:\/\/www\.clarity\.ms/.test(csp) && /connect-src[^;]*https:\/\/\*\.clarity\.ms/.test(csp), 'CSP allows Microsoft Clarity telemetry');
+});
+t('Microsoft Clarity is injected for production SITE_URL builds and omitted on NOINDEX / localhost builds', () => {
+  assert(read(ok.out, 'index.html').includes('100v0pcxaja') && read(ok.out, 'simulator.html').includes('100v0pcxaja'));
+  assert(!read(un.out, 'index.html').includes('100v0pcxaja'));
+  const loc = build({ SITE_URL: 'http://localhost:4173' });
+  assert(!read(loc.out, 'index.html').includes('100v0pcxaja'));
 });
 t('cloud files ship, backend SQL and tooling do not', () => {
   const f = fs.readdirSync(ok.out); ['cloud.js', 'cloudsync.js', 'cloud-ui.js', 'login-cloud.js', 'account.js', 'nx-config.js', 'account.html', 'privacy.html', 'terms.html'].forEach(x => assert(f.includes(x), x));
