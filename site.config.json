@@ -79,6 +79,30 @@
       "path": "/challenges",
       "changefreq": "weekly",
       "priority": "0.9"
+    },
+    {
+      "file": "logisim-alternative.html",
+      "path": "/logisim-alternative",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "file": "circuitverse-alternative.html",
+      "path": "/circuitverse-alternative",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "file": "verilog-testbench-generator.html",
+      "path": "/verilog-testbench-generator",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "file": "boolean-algebra-truth-table.html",
+      "path": "/boolean-algebra-truth-table",
+      "changefreq": "monthly",
+      "priority": "0.8"
     }
   ],
   "noindex": [

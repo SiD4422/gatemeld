@@ -176,7 +176,7 @@ with sync_playwright() as p:
         pg.close()
 
     # ---------- 14. content pages: load clean, nav present, no overflow on phone ----------
-    for name in ['learn', 'gallery', 'kmap', 'help', 'about', 'developer', 'feedback']:
+    for name in ['learn', 'gallery', 'kmap', 'help', 'about', 'developer', 'feedback', 'logisim-alternative', 'circuitverse-alternative', 'verilog-testbench-generator', 'boolean-algebra-truth-table']:
         pg = new_page(b, w=390, h=844); pg.goto(f'{BASE}/{name}.html', wait_until='domcontentloaded'); pg.wait_for_timeout(700)
         errs = [e for e in pg.errs if 'firebase' not in e.lower()]
         ov = js(pg, "document.documentElement.scrollWidth - window.innerWidth")
@@ -199,7 +199,7 @@ with sync_playwright() as p:
             pg.click('#sim-btn-sel'); pg.wait_for_timeout(100)
             check('landing 2:1 MUX SEL toggle updates state to 1', 'SEL = 1' in pg.inner_text('#sim-btn-sel'))
             pg.keyboard.press('Escape'); pg.click('#btn-hero-install'); pg.wait_for_selector('#install-modal:not([hidden])')
-            check('landing Install modal uses honest PWA guide linking to simulator.html', 'simulator.html' in (pg.get_attribute('#install-modal a.hl-btn-secondary', 'href') or ''))
+            check('landing Install modal uses honest PWA guide linking to simulator', '/simulator' in (pg.get_attribute('#install-modal a.hl-btn-secondary', 'href') or ''))
             pg.keyboard.press('Escape'); pg.click('#btn-hero-search'); pg.fill('#search-input', '<img src=x onerror=window.__xss=1>'); pg.wait_for_timeout(120)
             check('landing quick search escapes XSS via textContent', js(pg, 'window.__xss') is None and js(pg, 'document.querySelectorAll("#search-results img").length') == 0)
             pg.keyboard.press('Escape'); pg.click('#nx-theme'); pg.wait_for_timeout(150)

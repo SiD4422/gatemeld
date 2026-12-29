@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Boolean Expression to Logic Circuit &amp; Truth Table — GateMeld</title>
+  <meta name="description" content="Convert any Boolean expression like A'B + AB' into a live truth table and wired digital logic gate circuit instantly, free online and offline in GateMeld."/>
+  <link rel="canonical" href="{{SITE_URL}}/boolean-algebra-truth-table"/>
+  <link rel="alternate" type="text/plain" title="LLM Context" href="/llms.txt"/>
+  <meta property="og:site_name" content="GateMeld"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Boolean Expression to Logic Circuit &amp; Truth Table — GateMeld"/>
+  <meta property="og:description" content="Type Boolean algebra formulas (AND, OR, NOT, XOR, NAND, NOR, XNOR, juxtaposed terms) to view exact truth tables and open the wired gate schematic in GateMeld."/>
+  <meta property="og:url" content="{{SITE_URL}}/boolean-algebra-truth-table"/>
+  <meta property="og:image" content="{{SITE_URL}}/og-image.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="GateMeld by Nodexi logic gate simulator: a half adder built from XOR and AND gates with live signal states"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Boolean Expression to Logic Circuit &amp; Truth Table — GateMeld"/>
+  <meta name="twitter:description" content="Live Boolean expression parser, truth table generator, and 1-click schematic builder in GateMeld by Nodexi."/>
+  <meta name="twitter:image" content="{{SITE_URL}}/og-image.png"/>
+  <meta name="twitter:image:alt" content="GateMeld by Nodexi logic gate simulator: a half adder built from XOR and AND gates with live signal states"/>
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+  <meta name="theme-color" content="#2563EB"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png"/>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="nodexi.css"/>
+  <link rel="stylesheet" href="feedback-tab.css"/>
+  <script src="theme.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Boolean Expression to Logic Circuit & Truth Table — GateMeld",
+        "url": "{{SITE_URL}}/boolean-algebra-truth-table",
+        "dateModified": "2026-12-29",
+        "description": "Convert Boolean equations into verified truth tables and wired logic gate diagrams online or offline with GateMeld by Nodexi.",
+        "isPartOf": { "@id": "{{SITE_URL}}/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{SITE_URL}}/" },
+          { "@type": "ListItem", "position": 2, "name": "Boolean Expression to Circuit", "item": "{{SITE_URL}}/boolean-algebra-truth-table" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Convert a Boolean Expression into a Logic Gate Schematic",
+        "step": [
+          { "@type": "HowToStep", "position": 1, "name": "Enter a Boolean expression such as A'B + AB' or (A+B)(A'+C)" },
+          { "@type": "HowToStep", "position": 2, "name": "Inspect the computed gate count and live binary truth table" },
+          { "@type": "HowToStep", "position": 3, "name": "Click Open Schematic in Simulator to edit, test, or export Verilog/VHDL code" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What Boolean algebra notation does GateMeld accept?",
+            "acceptedAnswer": { "@type": "Answer", "text": "GateMeld parses juxtaposed multiplication (AB), explicit operators (AND, OR, NOT, XOR, NAND, NOR, XNOR), symbolic forms (A', ~A, !A, A+B, A*B, A^B, A⊕B), and multi-letter signal names such as Cin and Sel." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I simplify a Boolean function before drawing gates?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Use GateMeld's free 2-to-5 variable Karnaugh Map (K-Map) Solver (/kmap) with don't-care (X) minimization, then click Export to Canvas or launch directly in /challenges." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    body { margin: 0; background: var(--nx-bg); color: var(--nx-text); font-family: var(--nx-font); line-height: 1.65; }
+    .gm-wrap { max-width: 1100px; margin: 0 auto; padding: 26px 20px 72px; }
+    .gm-hero { background: var(--nx-surface); border: 1px solid var(--nx-border); border-radius: 18px; padding: 30px 26px; box-shadow: var(--nx-shadow-sm); margin: 12px 0 24px; }
+    .gm-badge { display: inline-block; font: 700 11px var(--nx-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--nx-accent); background: var(--nx-accent-soft); padding: 5px 11px; border-radius: 999px; margin-bottom: 12px; }
+    .gm-hero h1 { font: 800 clamp(25px, 3.5vw, 38px)/1.12 var(--nx-font); letter-spacing: -.03em; margin: 0 0 12px; }
+    .gm-hero p { font-size: 16px; color: var(--nx-text-2); max-width: 760px; margin: 0; }
+    .gm-panel { background: var(--nx-surface); border: 1px solid var(--nx-border); border-radius: 16px; padding: 22px; box-shadow: var(--nx-shadow-sm); margin-bottom: 24px; }
+    .gm-inp-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+    .gm-inp { flex: 1; min-width: 240px; height: 44px; padding: 0 14px; border: 1px solid var(--nx-border-strong); border-radius: 10px; background: var(--nx-bg); color: var(--nx-text); font: 600 15px var(--nx-mono); }
+    .gm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 16px; }
+    .gm-chip { padding: 5px 10px; border-radius: 8px; border: 1px solid var(--nx-border); background: var(--nx-surface-2); color: var(--nx-text-2); font: 600 12px var(--nx-mono); cursor: pointer; }
+    .gm-chip:hover { border-color: var(--nx-accent); color: var(--nx-text); }
+    .gm-meta { font: 600 13px var(--nx-mono); color: var(--nx-text-2); margin-bottom: 12px; }
+    .gm-meta.err { color: var(--nx-danger-text); }
+    .gm-tt-wrap { overflow-x: auto; max-height: 360px; border: 1px solid var(--nx-border); border-radius: 12px; }
+    table.gm-tt { width: 100%; border-collapse: collapse; font: 500 13px var(--nx-mono); text-align: center; }
+    .gm-tt th, .gm-tt td { padding: 8px 12px; border-top: 1px solid var(--nx-border); }
+    .gm-tt thead th { position: sticky; top: 0; border-top: 0; background: var(--nx-surface-2); color: var(--nx-text); }
+    .gm-tt td.hi { color: var(--nx-accent); font-weight: 800; }
+    .gm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 18px 0 24px; }
+    .gm-card { background: var(--nx-surface); border: 1px solid var(--nx-border); border-radius: 14px; padding: 18px; }
+    .gm-card h3 { margin: 0 0 8px; }
+    .gm-card p { margin: 0; font-size: 14px; color: var(--nx-text-2); }
+    a { color: var(--nx-accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h2.sec-h { font: 800 22px/1.25 var(--nx-font); letter-spacing: -.02em; margin: 28px 0 10px; }
+  </style>
+</head>
+<body>
+<script src="nx-config.js"></script>
+<script src="nav.js"></script>
+<main id="main-content" class="gm-wrap">
+  <nav class="nx-breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li aria-current="page">Boolean Expression to Circuit</li>
+    </ol>
+  </nav>
+
+  <section class="gm-hero">
+    <span class="gm-badge">Live Gate Synthesis &amp; Truth Table Engine</span>
+    <h1>Boolean Expression to Logic Circuit &amp; Truth Table</h1>
+    <p>Type any Boolean formula &mdash; including algebraic (<span style="font-family:var(--nx-mono)">A'B + AB'</span>), symbolic (<span style="font-family:var(--nx-mono)">~(A &amp; B) | C</span>), or word operators (<span style="font-family:var(--nx-mono)">A XOR B</span>) &mdash; to evaluate its exact truth table and launch a wired schematic directly in GateMeld.</p>
+  </section>
+
+  <section class="gm-panel" aria-label="Boolean expression workbench">
+    <div class="gm-inp-row">
+      <input id="bool-in" class="gm-inp" type="text" value="A'B + AB'" maxlength="200" aria-label="Boolean expression"/>
+      <a id="bool-open-sim" class="nx-btn primary" href="/simulator?expr=A%27B%20%2B%20AB%27">Open Schematic in Simulator &rarr;</a>
+    </div>
+    <div class="gm-chips" aria-label="Example expressions">
+      <button type="button" class="gm-chip" data-expr="A'B + AB'">A'B + AB' (XOR)</button>
+      <button type="button" class="gm-chip" data-expr="(A+B)(A'+C)">(A+B)(A'+C)</button>
+      <button type="button" class="gm-chip" data-expr="AB + BCin + ACin">Carry: AB + BCin + ACin</button>
+      <button type="button" class="gm-chip" data-expr="(A XOR B) XOR Cin">Sum: (A XOR B) XOR Cin</button>
+      <button type="button" class="gm-chip" data-expr="!(A &amp; B) | (C ^ D)">!(A &amp; B) | (C ^ D)</button>
+    </div>
+    <div id="bool-meta" class="gm-meta"></div>
+    <div class="gm-tt-wrap">
+      <table class="gm-tt">
+        <thead id="bool-thead"></thead>
+        <tbody id="bool-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <h2 class="sec-h">From Formula to Verified Hardware</h2>
+  <div class="gm-grid">
+    <article class="gm-card">
+      <h3>Minimize First with K-Maps</h3>
+      <p>Have a 2–5 variable truth table instead of a formula? Minimize SOP/POS expressions with don&apos;t-care (<span style="font-family:var(--nx-mono)">X</span>) cells in the <a href="/kmap">K-Map Solver</a>.</p>
+    </article>
+    <article class="gm-card">
+      <h3>Export Verilog &amp; Testbenches</h3>
+      <p>Once your synthesized circuit opens in the studio, switch to the <strong>Code</strong> tab to generate Verilog, SystemVerilog, VHDL, C++, or Python + testbenches. <a href="/verilog-testbench-generator">See examples &rarr;</a></p>
+    </article>
+    <article class="gm-card">
+      <h3>Test in 40 Circuit Challenges</h3>
+      <p>Practice building minimal-gate XORs, adders, and code converters under strict gate budgets in <a href="/challenges">GateMeld Challenges</a>.</p>
+    </article>
+  </div>
+</main>
+<footer class="nx-subfoot" aria-label="Footer">
+  <span>GateMeld by Nodexi &middot; Boolean Expression Builder</span>
+  <nav class="nx-subfoot-links">
+    <a href="/simulator">Simulator</a>
+    <a href="/kmap">K-Map Solver</a>
+    <a href="/verilog-testbench-generator">HDL Testbenches</a>
+    <a href="/challenges">Challenges</a>
+    <a href="/logisim-alternative">Logisim Alternative</a>
+    <a href="/circuitverse-alternative">CircuitVerse Alternative</a>
+    <a href="/privacy">Privacy</a>
+  </nav>
+</footer>
+<script src="gates.js"></script>
+<script src="boolparser.js"></script>
+<script>
+(function () {
+  var inp = document.getElementById('bool-in');
+  var meta = document.getElementById('bool-meta');
+  var thead = document.getElementById('bool-thead');
+  var tbody = document.getElementById('bool-tbody');
+  var openBtn = document.getElementById('bool-open-sim');
+  function evaluate() {
+    var expr = (inp.value || '').trim();
+    thead.textContent = '';
+    tbody.textContent = '';
+    if (!expr) {
+      meta.className = 'gm-meta err';
+      meta.textContent = 'Enter a Boolean expression above (up to 6 variables for table display).';
+      openBtn.href = '/simulator';
+      return;
+    }
+    try {
+      var res = BoolParser.buildCircuit(expr);
+      if (!res || res.error) throw new Error(res ? res.error : 'Invalid expression');
+      var inputs = res.gates.filter(function (g) { return g.type === 'INPUT'; });
+      var outGate = res.gates.find(function (g) { return g.type === 'OUTPUT'; });
+      var gateCnt = res.gates.filter(function (g) { return g.type !== 'INPUT' && g.type !== 'OUTPUT'; }).length;
+      meta.className = 'gm-meta';
+      meta.textContent = inputs.length + ' input' + (inputs.length === 1 ? '' : 's') + ', ' + gateCnt + ' logic gate' + (gateCnt === 1 ? '' : 's') + ', ' + res.connections.length + ' wires';
+      openBtn.href = '/simulator?expr=' + encodeURIComponent(expr);
+      if (inputs.length > 6) {
+        meta.textContent += ' (Truth table capped at 6 variables — click Open Schematic to simulate all inputs)';
+        return;
+      }
+      var trH = document.createElement('tr');
+      inputs.forEach(function (g, i) {
+        var th = document.createElement('th');
+        th.textContent = g.label || ('In' + (i + 1));
+        trH.appendChild(th);
+      });
+      var thOut = document.createElement('th');
+      thOut.textContent = (outGate && outGate.label) || 'F';
+      trH.appendChild(thOut);
+      thead.appendChild(trH);
+
+      var rows = 1 << inputs.length;
+      for (var mask = 0; mask < rows; mask++) {
+        var cloneGates = res.gates.map(function (g) { return Object.assign({}, g); });
+        var cloneIns = cloneGates.filter(function (g) { return g.type === 'INPUT'; });
+        for (var b = 0; b < cloneIns.length; b++) {
+          cloneIns[b].value = (mask >> (cloneIns.length - 1 - b)) & 1;
+        }
+        var sigs = simulateCircuit(cloneGates, res.connections);
+        var tr = document.createElement('tr');
+        for (var j = 0; j < cloneIns.length; j++) {
+          var td = document.createElement('td');
+          td.textContent = String(cloneIns[j].value);
+          tr.appendChild(td);
+        }
+        var outVal = outGate ? (sigs['in_' + outGate.id] ? 1 : 0) : 0;
+        var tdO = document.createElement('td');
+        tdO.textContent = String(outVal);
+        if (outVal) tdO.className = 'hi';
+        tr.appendChild(tdO);
+        tbody.appendChild(tr);
+      }
+    } catch (e) {
+      meta.className = 'gm-meta err';
+      meta.textContent = 'Syntax check: ' + (e && e.message ? e.message : 'Unable to parse expression');
+      openBtn.href = '/simulator';
+    }
+  }
+  inp.addEventListener('input', evaluate);
+  document.querySelectorAll('.gm-chip[data-expr]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      inp.value = b.dataset.expr;
+      evaluate();
+    });
+  });
+  evaluate();
+})();
+</script>
+<script src="profile.js"></script>
+<script type="module" src="feedback-tab.js"></script>
+</body>
+</html>

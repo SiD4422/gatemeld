@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Offline CircuitVerse &amp; Logic.ly Alternative — GateMeld</title>
+  <meta name="description" content="Switch to a 100% free, zero-login offline PWA alternative to CircuitVerse and Logic.ly featuring K-Map solving, Custom ICs, 40 challenges, and HDL testbenches."/>
+  <link rel="canonical" href="{{SITE_URL}}/circuitverse-alternative"/>
+  <link rel="alternate" type="text/plain" title="LLM Context" href="/llms.txt"/>
+  <meta property="og:site_name" content="GateMeld"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Offline CircuitVerse &amp; Logic.ly Alternative — GateMeld"/>
+  <meta property="og:description" content="100% free, zero-login offline PWA alternative to CircuitVerse and Logic.ly with Custom ICs, K-Map synthesis, 40 automated labs, and Verilog/VHDL testbenches."/>
+  <meta property="og:url" content="{{SITE_URL}}/circuitverse-alternative"/>
+  <meta property="og:image" content="{{SITE_URL}}/og-image.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="GateMeld by Nodexi logic gate simulator: a half adder built from XOR and AND gates with live signal states"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Offline CircuitVerse &amp; Logic.ly Alternative — GateMeld"/>
+  <meta name="twitter:description" content="Free offline PWA alternative to CircuitVerse &amp; Logic.ly with zero paywalls, K-Maps, 40 challenges, and 9-language HDL export."/>
+  <meta name="twitter:image" content="{{SITE_URL}}/og-image.png"/>
+  <meta name="twitter:image:alt" content="GateMeld by Nodexi logic gate simulator: a half adder built from XOR and AND gates with live signal states"/>
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+  <meta name="theme-color" content="#2563EB"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png"/>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="nodexi.css"/>
+  <link rel="stylesheet" href="feedback-tab.css"/>
+  <script src="theme.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Offline CircuitVerse & Logic.ly Alternative — GateMeld",
+        "url": "{{SITE_URL}}/circuitverse-alternative",
+        "dateModified": "2026-12-29",
+        "description": "Compare GateMeld by Nodexi with CircuitVerse and Logic.ly: offline PWA support, zero paid licenses, zero sign-up barriers, K-Map synthesis, and automated challenge grading.",
+        "isPartOf": { "@id": "{{SITE_URL}}/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{SITE_URL}}/" },
+          { "@type": "ListItem", "position": 2, "name": "CircuitVerse Alternative", "item": "{{SITE_URL}}/circuitverse-alternative" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is GateMeld a free alternative to Logic.ly?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Logic.ly limits free browser sessions and requires a paid commercial license for desktop offline use, whereas GateMeld is 100% free both in browser and installed offline as a desktop or mobile PWA." }
+          },
+          {
+            "@type": "Question",
+            "name": "How does GateMeld differ from CircuitVerse?",
+            "acceptedAnswer": { "@type": "Answer", "text": "GateMeld works offline via Service Worker PWA, requires zero login to build or share circuits via URL (#circuit=), includes a 2–5 variable K-Map solver that exports straight to graded challenges, and generates Verilog/SystemVerilog/VHDL testbenches." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can teachers create auto-graded assignments without managing student accounts?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Build any custom truth table inside K-Map Solver or + Custom Lab on /challenges, share the ?custom= URL with students, and collect shareable #circuit= solution links." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    body { margin: 0; background: var(--nx-bg); color: var(--nx-text); font-family: var(--nx-font); line-height: 1.65; }
+    .gm-wrap { max-width: 1100px; margin: 0 auto; padding: 26px 20px 72px; }
+    .gm-hero { background: var(--nx-surface); border: 1px solid var(--nx-border); border-radius: 18px; padding: 32px 28px; box-shadow: var(--nx-shadow-sm); margin: 12px 0 26px; }
+    .gm-badge { display: inline-block; font: 700 11px var(--nx-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--nx-accent); background: var(--nx-accent-soft); padding: 5px 11px; border-radius: 999px; margin-bottom: 12px; }
+    .gm-hero h1 { font: 800 clamp(26px, 3.6vw, 40px)/1.12 var(--nx-font); letter-spacing: -.03em; margin: 0 0 12px; }
+    .gm-hero p { font-size: 16px; color: var(--nx-text-2); max-width: 760px; margin: 0 0 20px; }
+    .gm-cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gm-card { background: var(--nx-surface); border: 1px solid var(--nx-border); border-radius: 14px; padding: 20px; box-shadow: var(--nx-shadow-sm); }
+    .gm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 18px 0 26px; }
+    .gm-card h2, .gm-card h3 { margin: 0 0 8px; color: var(--nx-text); }
+    .gm-card p { margin: 0; font-size: 14px; color: var(--nx-text-2); }
+    .gm-table-wrap { overflow-x: auto; border: 1px solid var(--nx-border); border-radius: 14px; background: var(--nx-surface); margin: 18px 0 28px; }
+    table.gm-tbl { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+    .gm-tbl th, .gm-tbl td { padding: 12px 15px; border-top: 1px solid var(--nx-border); color: var(--nx-text-2); }
+    .gm-tbl thead th { border-top: 0; background: var(--nx-surface-2); color: var(--nx-text); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+    .gm-tbl td.gm-col, .gm-tbl th.gm-col { background: color-mix(in srgb, var(--nx-accent-solid) 6%, transparent); color: var(--nx-text); font-weight: 700; }
+    a { color: var(--nx-accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h2.sec-h { font: 800 22px/1.25 var(--nx-font); letter-spacing: -.02em; margin: 28px 0 10px; }
+  </style>
+</head>
+<body>
+<script src="nx-config.js"></script>
+<script src="nav.js"></script>
+<main id="main-content" class="gm-wrap">
+  <nav class="nx-breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li aria-current="page">CircuitVerse &amp; Logic.ly Alternative</li>
+    </ol>
+  </nav>
+
+  <section class="gm-hero">
+    <span class="gm-badge">100% Free · Offline PWA · Zero Forced Accounts</span>
+    <h1>Free Offline Alternative to CircuitVerse &amp; Logic.ly</h1>
+    <p>Skip trial timers, paywalls, and cloud-only bottlenecks. GateMeld by Nodexi runs offline as a desktop or mobile app, exports 9 HDL and code languages with automatic testbenches, synthesizes circuits from K-Maps and Boolean equations, and verifies designs across 40 built-in logic challenges.</p>
+    <div class="gm-cta-row">
+      <a class="nx-btn primary" href="/simulator">Launch Simulator as Guest &rarr;</a>
+      <a class="nx-btn" href="/challenges">Browse 40 Challenges</a>
+      <a class="nx-btn" href="/logisim-alternative">Compare with Logisim</a>
+    </div>
+  </section>
+
+  <h2 class="sec-h">Side-by-Side Comparison</h2>
+  <div class="gm-table-wrap">
+    <table class="gm-tbl">
+      <thead>
+        <tr>
+          <th>Capability</th>
+          <th class="gm-col">GateMeld (by Nodexi)</th>
+          <th>CircuitVerse</th>
+          <th>Logic.ly</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Pricing Model</td><td class="gm-col">100% Free Forever (Zero Paywalls)</td><td>Free (Open Source)</td><td>Commercial license after online preview</td></tr>
+        <tr><td>True Offline Mode</td><td class="gm-col">Yes — Installable Service Worker PWA</td><td>Web app (requires connection to load/save)</td><td>Requires paid desktop download</td></tr>
+        <tr><td>Guest Workflow</td><td class="gm-col">Full canvas, JSON export, &amp; URL <code>#circuit=</code> share with zero login</td><td>Requires account for cloud saves/groups</td><td>No cloud share URLs</td></tr>
+        <tr><td>K-Map &amp; Boolean Synthesizer</td><td class="gm-col">Integrated 2–5 var K-Map + Boolean parser &rarr; schematic</td><td>Combinational analysis table</td><td>Generate from truth table (desktop)</td></tr>
+        <tr><td>HDL &amp; Testbench Export</td><td class="gm-col">Verilog + <code>_tb.v</code>, SystemVerilog + <code>_tb.sv</code>, VHDL + <code>_tb.vhd</code>, C/C++/Python/Arduino/JS</td><td>Basic Verilog generation</td><td>None</td></tr>
+        <tr><td>Auto-Graded Practice</td><td class="gm-col">40 challenges + custom truth-table labs (<code>?custom=</code>)</td><td>Instructor-created groups</td><td>None</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sec-h">Picking the Right Tool for Your Workflow</h2>
+  <div class="gm-grid">
+    <article class="gm-card">
+      <h3>Choose GateMeld for Digital Logic &amp; HDL</h3>
+      <p>Ideal for Boolean algebra, K-Maps, FSMs, MSI decoders/ALUs, offline lab exams, and auto-generated HDL testbenches. <a href="/boolean-algebra-truth-table">Try Boolean Builder &rarr;</a></p>
+    </article>
+    <article class="gm-card">
+      <h3>Choose NodeSim for Analog SPICE</h3>
+      <p>Need Nodal DC operating points, AC frequency sweeps, RLC transients, op-amps, or BJT/MOSFET characteristics? Launch Nodexi&apos;s analog simulator at <a href="https://nodesimapp.com" target="_blank" rel="noopener noreferrer">nodesimapp.com</a>.</p>
+    </article>
+    <article class="gm-card">
+      <h3>Built for Zero-Friction Teaching</h3>
+      <p>Generate a custom assignment from <a href="/kmap">K-Map Solver</a> in seconds, share the link in Google Classroom or LMS, and verify student <span style="font-family:var(--nx-mono)">#circuit=</span> submissions deterministically.</p>
+    </article>
+  </div>
+</main>
+<footer class="nx-subfoot" aria-label="Footer">
+  <span>GateMeld by Nodexi &middot; CircuitVerse &amp; Logic.ly Alternative</span>
+  <nav class="nx-subfoot-links">
+    <a href="/simulator">Simulator</a>
+    <a href="/logisim-alternative">Logisim Alternative</a>
+    <a href="/verilog-testbench-generator">HDL Testbenches</a>
+    <a href="/boolean-algebra-truth-table">Boolean Builder</a>
+    <a href="/kmap">K-Map</a>
+    <a href="/challenges">Challenges</a>
+    <a href="/privacy">Privacy</a>
+  </nav>
+</footer>
+<script src="profile.js"></script>
+<script type="module" src="feedback-tab.js"></script>
+</body>
+</html>

@@ -441,8 +441,25 @@
 <script src="cloud-ui.js"></script>
 <script>
   LFExport.init();
+  (function () {
+    try {
+      var sp = new URLSearchParams(location.search);
+      var rawExpr = sp.get('expr');
+      if (rawExpr && rawExpr.length <= 240 && typeof BoolParser !== 'undefined' && typeof loadCircuitSafely === 'function') {
+        history.replaceState(null, '', location.pathname);
+        var built = BoolParser.buildCircuit(rawExpr);
+        if (built && !built.error) {
+          var res = loadCircuitSafely({ gates: built.gates, connections: built.connections, nextId: built.nextId }, { fit: true });
+          if (res && res.ok && typeof setStatus === 'function') {
+            setStatus('Built from "' + rawExpr + '" — ' + gates.length + ' components, ' + connections.length + ' wires');
+          }
+        }
+      }
+    } catch (_) {}
+  })();
   document.getElementById('btn-bool-parser').addEventListener('click', function () { BoolParser.open(); });
-  window.addEventListener('load', function () { document.getElementById('btn-waveform').onclick = function () { WF.toggle(); }; });
+  var _wfBtn = document.getElementById('btn-waveform');
+  if (_wfBtn) _wfBtn.addEventListener('click', function () { WF.toggle(); });
 </script>
 <script type="module" src="feedback-tab.js"></script>
 </body>

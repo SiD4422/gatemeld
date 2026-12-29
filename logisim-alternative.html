@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Online Logisim Alternative (No Java) — GateMeld by Nodexi</title>
+  <meta name="description" content="Free browser and offline PWA alternative to Logisim and Logisim-Evolution with zero Java setup, Custom ICs, buses, K-Maps, 40 challenges, and Verilog export."/>
+  <link rel="canonical" href="{{SITE_URL}}/logisim-alternative"/>
+  <link rel="alternate" type="text/plain" title="LLM Context" href="/llms.txt"/>
+  <meta property="og:site_name" content="GateMeld"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Online Logisim Alternative (No Java) — GateMeld by Nodexi"/>
+  <meta property="og:description" content="Free online &amp; offline PWA alternative to Logisim and Logisim-Evolution with zero Java installation, Custom ICs, multi-bit buses, K-Maps, and HDL testbenches."/>
+  <meta property="og:url" content="{{SITE_URL}}/logisim-alternative"/>
+  <meta property="og:image" content="{{SITE_URL}}/og-image.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="GateMeld by Nodexi logic gate simulator: a half adder built from XOR and AND gates with live signal states"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Online Logisim Alternative (No Java) — GateMeld by Nodexi"/>
+  <meta name="twitter:description" content="Free online &amp; offline PWA Logisim alternative with Custom ICs, buses, K-Maps, 40 auto-graded challenges, and Verilog/VHDL testbenches."/>
+  <meta name="twitter:image" content="{{SITE_URL}}/og-image.png"/>
+  <meta name="twitter:image:alt" content="GateMeld by Nodexi logic gate simulator: a half adder built from XOR and AND gates with live signal states"/>
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+  <meta name="theme-color" content="#2563EB"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png"/>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="nodexi.css"/>
+  <link rel="stylesheet" href="feedback-tab.css"/>
+  <script src="theme.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Online Logisim Alternative (No Java) — GateMeld by Nodexi",
+        "url": "{{SITE_URL}}/logisim-alternative",
+        "dateModified": "2026-12-29",
+        "description": "Compare GateMeld by Nodexi with Logisim Classic and Logisim-Evolution: zero Java installation, offline PWA, Custom ICs, 4/8/16-bit buses, K-Map synthesis, and Verilog testbenches.",
+        "isPartOf": { "@id": "{{SITE_URL}}/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{SITE_URL}}/" },
+          { "@type": "ListItem", "position": 2, "name": "Logisim Alternative", "item": "{{SITE_URL}}/logisim-alternative" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I run a Logisim-style logic simulator without installing Java?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. GateMeld by Nodexi runs natively in modern browsers with zero Java (JRE) installation and can be installed offline via PWA on Windows, macOS, Linux, Chromebooks, and tablets." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does GateMeld support Logisim subcircuits, multi-bit buses, and sequential flip-flops?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Shift-click gates and click Package IC to create reusable nested subcircuits, wire 4/8/16-bit buses with BUS and SPLIT blocks, and simulate SR, D, JK, and T flip-flops with clocked waveform capture." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do GateMeld test vectors compare to Logisim Test Vector files?",
+            "acceptedAnswer": { "@type": "Answer", "text": "GateMeld lets instructors build interactive custom truth-table challenges via URL (?custom=) for instant browser grading and exports standalone Verilog (_tb.v), SystemVerilog (_tb.sv), and VHDL (_tb.vhd) testbenches." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    body { margin: 0; background: var(--nx-bg); color: var(--nx-text); font-family: var(--nx-font); line-height: 1.65; }
+    .gm-wrap { max-width: 1100px; margin: 0 auto; padding: 26px 20px 72px; }
+    .gm-hero { background: var(--nx-surface); border: 1px solid var(--nx-border); border-radius: 18px; padding: 32px 28px; box-shadow: var(--nx-shadow-sm); margin: 12px 0 26px; }
+    .gm-badge { display: inline-block; font: 700 11px var(--nx-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--nx-accent); background: var(--nx-accent-soft); padding: 5px 11px; border-radius: 999px; margin-bottom: 12px; }
+    .gm-hero h1 { font: 800 clamp(26px, 3.6vw, 40px)/1.12 var(--nx-font); letter-spacing: -.03em; margin: 0 0 12px; }
+    .gm-hero p { font-size: 16px; color: var(--nx-text-2); max-width: 760px; margin: 0 0 20px; }
+    .gm-cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gm-card { background: var(--nx-surface); border: 1px solid var(--nx-border); border-radius: 14px; padding: 20px; margin-bottom: 20px; box-shadow: var(--nx-shadow-sm); }
+    .gm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 18px 0 26px; }
+    .gm-grid .gm-card { margin-bottom: 0; }
+    .gm-card h2, .gm-card h3 { margin: 0 0 8px; color: var(--nx-text); }
+    .gm-card p { margin: 0; font-size: 14px; color: var(--nx-text-2); }
+    .gm-table-wrap { overflow-x: auto; border: 1px solid var(--nx-border); border-radius: 14px; background: var(--nx-surface); margin: 18px 0 28px; }
+    table.gm-tbl { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+    .gm-tbl th, .gm-tbl td { padding: 12px 15px; border-top: 1px solid var(--nx-border); color: var(--nx-text-2); }
+    .gm-tbl thead th { border-top: 0; background: var(--nx-surface-2); color: var(--nx-text); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+    .gm-tbl td.gm-col, .gm-tbl th.gm-col { background: color-mix(in srgb, var(--nx-accent-solid) 6%, transparent); color: var(--nx-text); font-weight: 700; }
+    .gm-mono { font-family: var(--nx-mono); font-size: 12.5px; }
+    a { color: var(--nx-accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h2.sec-h { font: 800 22px/1.25 var(--nx-font); letter-spacing: -.02em; margin: 28px 0 10px; }
+  </style>
+</head>
+<body>
+<script src="nx-config.js"></script>
+<script src="nav.js"></script>
+<main id="main-content" class="gm-wrap">
+  <nav class="nx-breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li aria-current="page">Logisim Alternative</li>
+    </ol>
+  </nav>
+
+  <section class="gm-hero">
+    <span class="gm-badge">Zero-Install Digital Logic Studio · Browser + Offline PWA</span>
+    <h1>Online &amp; Offline Logisim Alternative (Zero Java Required)</h1>
+    <p>GateMeld by Nodexi gives digital logic courses and hobbyists the schematic precision of Logisim without hunting for Java 8/17 runtimes — complete with Custom IC packaging, 4/8/16-bit buses, an integrated 2–5 variable K-Map solver, 40 auto-graded labs, and 1-click Verilog/SystemVerilog/VHDL testbenches.</p>
+    <div class="gm-cta-row">
+      <a class="nx-btn primary" href="/simulator">Open GateMeld Studio &rarr;</a>
+      <a class="nx-btn" href="/challenges">Try 40 Auto-Graded Challenges</a>
+      <a class="nx-btn" href="/kmap">Launch K-Map Solver</a>
+    </div>
+  </section>
+
+  <h2 class="sec-h">GateMeld vs Logisim vs Logisim-Evolution</h2>
+  <div class="gm-table-wrap">
+    <table class="gm-tbl">
+      <thead>
+        <tr>
+          <th>Feature / Classroom Need</th>
+          <th class="gm-col">GateMeld (by Nodexi)</th>
+          <th>Logisim Classic (2.7)</th>
+          <th>Logisim-Evolution</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Install &amp; Runtime</td><td class="gm-col">Instant browser + Offline PWA (Windows, macOS, Linux, ChromeOS, Mobile)</td><td>Abandoned; requires Java runtime</td><td>Desktop `.jar` / installer + Java 17+</td></tr>
+        <tr><td>Cost &amp; Sign-up</td><td class="gm-col">100% Free · Opens directly as Guest</td><td>Free</td><td>Free</td></tr>
+        <tr><td>Subcircuits / Custom ICs</td><td class="gm-col">Yes — Shift-select &rarr; Package IC (nested hierarchy)</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Multi-Bit Buses</td><td class="gm-col">4-bit, 8-bit &amp; 16-bit BUS / SPLIT + Hex Displays</td><td>Splitter + Tunnel</td><td>Splitter + Tunnel</td></tr>
+        <tr><td>Built-in K-Map &amp; Boolean Synthesis</td><td class="gm-col">2–5 var SOP/POS Quine-McCluskey + Boolean Parser</td><td>Up to 4 vars (Analyze Circuit)</td><td>Combinational Analysis</td></tr>
+        <tr><td>HDL &amp; Testbench Export</td><td class="gm-col">Verilog + <code>_tb.v</code>, SV + <code>_tb.sv</code>, VHDL + <code>_tb.vhd</code>, C/C++/Python/Arduino</td><td>None built-in</td><td>VHDL / Verilog export</td></tr>
+        <tr><td>Shareable Auto-Graded Assignments</td><td class="gm-col">40 built-in challenges + shareable <code>#circuit=</code> &amp; <code>?custom=</code> labs</td><td>CLI external JAR grading</td><td>Test vector CLI</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sec-h">Logisim-to-GateMeld Tool Mapping</h2>
+  <div class="gm-grid">
+    <article class="gm-card">
+      <h3>Project &rarr; Subcircuits</h3>
+      <p>In GateMeld, Shift-click any connected group of gates on canvas and choose <strong>Package IC</strong>. Your module immediately appears in the palette as a reusable Custom IC chip.</p>
+    </article>
+    <article class="gm-card">
+      <h3>Wiring &rarr; Splitters &amp; Tunnels</h3>
+      <p>Use <span class="gm-mono">BUS4 / BUS8 / BUS16</span> join and split components alongside <span class="gm-mono">BIN2HEX</span> and live 7-segment LED (<span class="gm-mono">SEG7</span>) blocks.</p>
+    </article>
+    <article class="gm-card">
+      <h3>Analyze Circuit</h3>
+      <p>Click <strong>Truth Table</strong> or <strong>Expression</strong> on any circuit for live multi-variable outputs + LaTeX/CSV copies, or open <a href="/kmap">K-Map Solver</a> to synthesize gates automatically.</p>
+    </article>
+    <article class="gm-card">
+      <h3>Need Analog Circuits Too?</h3>
+      <p>Logisim handles digital gates only. When labs move to RLC transients, op-amps, diodes, or MOSFETs, use Nodexi&apos;s companion <a href="https://nodesimapp.com" target="_blank" rel="noopener noreferrer">NodeSim SPICE simulator</a>.</p>
+    </article>
+  </div>
+
+  <h2 class="sec-h">Frequently Asked Questions</h2>
+  <div class="gm-grid">
+    <article class="gm-card">
+      <h3>Does GateMeld work in offline university exam labs?</h3>
+      <p>Yes. Visit GateMeld once or install it as a Chrome/Edge PWA; the simulator engine, Custom ICs, K-Map solver, waveforms, all 40 challenges, and HDL/PDF exporters run with zero internet.</p>
+    </article>
+    <article class="gm-card">
+      <h3>Can I convert schematics straight into Verilog testbenches?</h3>
+      <p>Open the <strong>Code</strong> panel, switch to Verilog, SystemVerilog, or VHDL, and click <strong>Testbench</strong> to download runnable <span class="gm-mono">circuit_tb.v</span>, <span class="gm-mono">.sv</span>, or <span class="gm-mono">.vhd</span> files. <a href="/verilog-testbench-generator">Preview HDL outputs &rarr;</a></p>
+    </article>
+    <article class="gm-card">
+      <h3>How else does GateMeld compare with web tools?</h3>
+      <p>Read our breakdown of <a href="/circuitverse-alternative">GateMeld vs CircuitVerse &amp; Logic.ly</a> or convert formulas live in the <a href="/boolean-algebra-truth-table">Boolean Expression to Circuit builder</a>.</p>
+    </article>
+  </div>
+</main>
+<footer class="nx-subfoot" aria-label="Footer">
+  <span>GateMeld by Nodexi &middot; Logisim Alternative</span>
+  <nav class="nx-subfoot-links">
+    <a href="/simulator">Simulator</a>
+    <a href="/circuitverse-alternative">CircuitVerse Alternative</a>
+    <a href="/verilog-testbench-generator">HDL Testbenches</a>
+    <a href="/boolean-algebra-truth-table">Boolean Builder</a>
+    <a href="/challenges">Challenges</a>
+    <a href="/kmap">K-Map</a>
+    <a href="/privacy">Privacy</a>
+  </nav>
+</footer>
+<script src="profile.js"></script>
+<script type="module" src="feedback-tab.js"></script>
+</body>
+</html>

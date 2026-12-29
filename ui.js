@@ -178,11 +178,20 @@
   search.addEventListener('keydown', function (e) { if (e.key === 'Escape') { search.value = ''; applySearch(); } });
 
   var chipSel = null;
-  function selectChip(c) { if (chipSel) chipSel.classList.remove('selected'); chipSel = c; if (c) c.classList.add('selected'); }
-  function placeGate(type) {
+  NXUI.selectedChipType = null;
+  function selectChip(c) {
+    if (chipSel) chipSel.classList.remove('selected');
+    chipSel = c;
+    NXUI.selectedChipType = (c && c.dataset) ? c.dataset.type : null;
+    if (c) c.classList.add('selected');
+    document.body.classList.toggle('nx-placing', !!NXUI.selectedChipType);
+  }
+  function placeGate(type, wx, wy) {
     var def = GATE_DEFS[type]; if (!def) return;
-    var r = mainCanvas.getBoundingClientRect(), pos = s2w(r.width / 2, r.height / 2), n = 0, x, y;
-    do { x = snapV(pos.x - def.w / 2 + n * 20); y = snapV(pos.y - def.h / 2 + n * 20); n++; }
+    var r = mainCanvas.getBoundingClientRect();
+    var pos = (typeof wx === 'number' && typeof wy === 'number') ? { x: wx, y: wy } : s2w(r.width / 2, r.height / 2);
+    var n = 0, x, y;
+    do { x = snapV(pos.x - def.w / 2 + (typeof wx === 'number' ? 0 : n * 20)); y = snapV(pos.y - def.h / 2 + (typeof wy === 'number' ? 0 : n * 20)); n++; }
     while (gates.some(function (g) { return g.x === x && g.y === y; }) && n < 25);
     snapshot();
     var id = nextId++;
@@ -191,8 +200,28 @@
     setStatus(def.label + ' added to canvas'); closeDrawer();
   }
   NXUI.placeGate = placeGate;
-  scroll.addEventListener('click', function (e) { var c = e.target.closest('.chip'); if (c) selectChip(c); });
-  scroll.addEventListener('dblclick', function (e) { var c = e.target.closest('.chip'); if (c) placeGate(c.dataset.type); });
+  NXUI.placeGateAt = function (type, wx, wy, keepSel) {
+    placeGate(type, wx, wy);
+    if (!keepSel) selectChip(null);
+  };
+  NXUI.clearChipSelection = function () { selectChip(null); };
+  scroll.addEventListener('click', function (e) {
+    var c = e.target.closest('.chip'); if (!c) return;
+    if (!isDesktop() || window._nxTouch) {
+      placeGate(c.dataset.type);
+      selectChip(null);
+      return;
+    }
+    if (chipSel === c && e.detail <= 1) {
+      placeGate(c.dataset.type);
+      selectChip(null);
+      return;
+    }
+    selectChip(c);
+    var def = GATE_DEFS[c.dataset.type];
+    setStatus((def ? def.label : c.dataset.type) + ' selected — click on canvas or click again to place');
+  });
+  scroll.addEventListener('dblclick', function (e) { var c = e.target.closest('.chip'); if (c) { placeGate(c.dataset.type); selectChip(null); } });
   scroll.addEventListener('keydown', function (e) {
     var c = e.target.closest && e.target.closest('.chip');
     if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); placeGate(c.dataset.type); }

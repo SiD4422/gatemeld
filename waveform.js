@@ -213,34 +213,48 @@ window.WF = (function() {
       if (recording) this.classList.remove('wf-rec'); else this.classList.add('wf-rec');
     };
 
-    /* Step mode toggle */
-    document.getElementById('wf-bstep-mode').onclick = function() {
-      stepMode = !stepMode;
-      this.textContent = stepMode ? '⬛ Step ON' : '⬛ Step';
-      if (stepMode) this.classList.add('wf-step'); else this.classList.remove('wf-step');
-      document.getElementById('wf-bstep').style.display = stepMode ? '' : 'none';
-      /* pause recording in step mode so nothing auto-records */
-      if (stepMode) {
-        recording = false;
-        var rb = document.getElementById('wf-brec');
-        rb.textContent = '⏸ Paused'; rb.classList.remove('wf-on'); rb.classList.add('wf-rec');
-      }
-    };
+    /* Step mode toggle + always-accessible +1 Tick button */
+    var bStepMode = document.getElementById('wf-bstep-mode');
+    var bStepTick = document.getElementById('wf-bstep');
+    if (bStepMode) {
+      bStepMode.textContent = stepMode ? '▶ Step ON' : '⏸ Step';
+      bStepMode.title = 'Toggle manual clock step mode (pauses auto-recording)';
+      bStepMode.onclick = function() {
+        stepMode = !stepMode;
+        this.textContent = stepMode ? '▶ Step ON' : '⏸ Step';
+        if (stepMode) this.classList.add('wf-step'); else this.classList.remove('wf-step');
+        if (stepMode) {
+          recording = false;
+          var rb = document.getElementById('wf-brec');
+          rb.textContent = '⏸ Paused'; rb.classList.remove('wf-on'); rb.classList.add('wf-rec');
+        }
+      };
+    }
 
-    /* Step +1 tick */
-    document.getElementById('wf-bstep').onclick = function() {
-      /* Toggle all clocks then simulate — identical to what the auto-clock timer does */
-      if (typeof gates !== 'undefined') {
-        gates.forEach(function(g) { if (g.type === 'CLOCK') g.clockVal = g.clockVal ? 0 : 1; });
-      }
-      if (typeof simulate === 'function' && typeof render === 'function') {
-        recording = true;
-        simulate();
-        render();
-        if (typeof updateProps === 'function') updateProps();
-        recording = false;
-      }
-    };
+    if (bStepTick) {
+      bStepTick.style.display = '';
+      bStepTick.textContent = '⏭ +1 Tick';
+      bStepTick.title = 'Toggle all Clock gates and advance simulation by 1 tick';
+      bStepTick.onclick = function() {
+        if (!stepMode && bStepMode) {
+          stepMode = true;
+          bStepMode.textContent = '▶ Step ON';
+          bStepMode.classList.add('wf-step');
+        }
+        if (typeof gates !== 'undefined') {
+          gates.forEach(function(g) { if (g.type === 'CLOCK') g.clockVal = g.clockVal ? 0 : 1; });
+        }
+        if (typeof simulate === 'function' && typeof render === 'function') {
+          recording = true;
+          simulate();
+          render();
+          if (typeof updateProps === 'function') updateProps();
+          recording = false;
+          var rb = document.getElementById('wf-brec');
+          if (rb) { rb.textContent = '⏸ Paused'; rb.classList.remove('wf-on'); rb.classList.add('wf-rec'); }
+        }
+      };
+    }
 
     /* Edge markers toggle */
     document.getElementById('wf-bedge').onclick = function() {

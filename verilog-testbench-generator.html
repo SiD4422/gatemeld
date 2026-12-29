@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Verilog, SystemVerilog &amp; VHDL Testbench Generator — GateMeld</title>
+  <meta name="description" content="Design logic circuits visually and export clean Verilog, SystemVerilog, VHDL, and auto-generated _tb.v/_tb.sv/_tb.vhd testbenches free offline with GateMeld."/>
+  <link rel="canonical" href="{{SITE_URL}}/verilog-testbench-generator"/>
+  <link rel="alternate" type="text/plain" title="LLM Context" href="/llms.txt"/>
+  <meta property="og:site_name" content="GateMeld"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Verilog, SystemVerilog &amp; VHDL Testbench Generator — GateMeld"/>
+  <meta property="og:description" content="Convert schematic gates and sequential flip-flops into clean Verilog, SystemVerilog, VHDL modules plus downloadable _tb testbenches free in browser or offline PWA."/>
+  <meta property="og:url" content="{{SITE_URL}}/verilog-testbench-generator"/>
+  <meta property="og:image" content="{{SITE_URL}}/og-image.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="GateMeld by Nodexi logic gate simulator: a half adder built from XOR and AND gates with live signal states"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Verilog, SystemVerilog &amp; VHDL Testbench Generator — GateMeld"/>
+  <meta name="twitter:description" content="Export schematics to Verilog, SystemVerilog, VHDL, and auto-generated testbenches (_tb.v, _tb.sv, _tb.vhd) free with GateMeld."/>
+  <meta name="twitter:image" content="{{SITE_URL}}/og-image.png"/>
+  <meta name="twitter:image:alt" content="GateMeld by Nodexi logic gate simulator: a half adder built from XOR and AND gates with live signal states"/>
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+  <meta name="theme-color" content="#2563EB"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png"/>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="nodexi.css"/>
+  <link rel="stylesheet" href="feedback-tab.css"/>
+  <script src="theme.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Verilog, SystemVerilog & VHDL Testbench Generator — GateMeld",
+        "url": "{{SITE_URL}}/verilog-testbench-generator",
+        "dateModified": "2026-12-29",
+        "description": "Free schematic-to-HDL compiler and testbench generator supporting Verilog (.v + _tb.v), SystemVerilog (.sv + _tb.sv), and VHDL (.vhd + _tb.vhd).",
+        "isPartOf": { "@id": "{{SITE_URL}}/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{SITE_URL}}/" },
+          { "@type": "ListItem", "position": 2, "name": "Verilog & VHDL Testbench Generator", "item": "{{SITE_URL}}/verilog-testbench-generator" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Generate a Verilog or VHDL Testbench from a Schematic in GateMeld",
+        "step": [
+          { "@type": "HowToStep", "position": 1, "name": "Build or load a circuit template in /simulator (half adder, ALU, counter, or custom gates)" },
+          { "@type": "HowToStep", "position": 2, "name": "Open the Code tab in the right-hand inspector and select Verilog, SystemVerilog, or VHDL" },
+          { "@type": "HowToStep", "position": 3, "name": "Click Testbench to download circuit_tb.v, circuit_tb.sv, or circuit_tb.vhd with port wiring and stimulus" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can GateMeld generate testbenches for sequential flip-flop circuits?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Whenever a circuit includes CLOCK or SR/D/JK/T flip-flops, GateMeld emits clocked sequential logic (always @(posedge clk) / always_ff) and generates a multi-cycle clock + stimulus testbench." }
+          },
+          {
+            "@type": "Question",
+            "name": "What other languages can GateMeld export besides Verilog and VHDL?",
+            "acceptedAnswer": { "@type": "Answer", "text": "All 9 built-in exports include Verilog, SystemVerilog, VHDL, Arduino (.ino), C, C++, Python, JavaScript, and raw JSON." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    body { margin: 0; background: var(--nx-bg); color: var(--nx-text); font-family: var(--nx-font); line-height: 1.65; }
+    .gm-wrap { max-width: 1100px; margin: 0 auto; padding: 26px 20px 72px; }
+    .gm-hero { background: var(--nx-surface); border: 1px solid var(--nx-border); border-radius: 18px; padding: 30px 26px; box-shadow: var(--nx-shadow-sm); margin: 12px 0 24px; }
+    .gm-badge { display: inline-block; font: 700 11px var(--nx-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--nx-accent); background: var(--nx-accent-soft); padding: 5px 11px; border-radius: 999px; margin-bottom: 12px; }
+    .gm-hero h1 { font: 800 clamp(25px, 3.5vw, 38px)/1.12 var(--nx-font); letter-spacing: -.03em; margin: 0 0 12px; }
+    .gm-hero p { font-size: 16px; color: var(--nx-text-2); max-width: 760px; margin: 0 0 18px; }
+    .gm-panel { background: var(--nx-surface); border: 1px solid var(--nx-border); border-radius: 16px; padding: 20px; box-shadow: var(--nx-shadow-sm); margin-bottom: 24px; }
+    .gm-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .gm-tabs { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+    .gm-tab { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--nx-border-strong); background: var(--nx-surface-2); color: var(--nx-text-2); font: 600 13px var(--nx-font); cursor: pointer; }
+    .gm-tab.active { background: var(--nx-accent-solid); border-color: var(--nx-accent-solid); color: var(--nx-on-accent); }
+    .gm-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+    .gm-code-card { border: 1px solid var(--nx-border); border-radius: 12px; overflow: hidden; background: var(--nx-surface-2); }
+    .gm-code-hd { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--nx-border); font: 600 12px var(--nx-mono); color: var(--nx-text-2); }
+    pre.gm-pre { margin: 0; padding: 14px; font: 400 12.5px/1.55 var(--nx-mono); color: var(--nx-text); overflow-x: auto; max-height: 360px; }
+    .gm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 18px 0 24px; }
+    .gm-card { background: var(--nx-surface); border: 1px solid var(--nx-border); border-radius: 14px; padding: 18px; }
+    .gm-card h3 { margin: 0 0 8px; }
+    .gm-card p { margin: 0; font-size: 14px; color: var(--nx-text-2); }
+    a { color: var(--nx-accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h2.sec-h { font: 800 22px/1.25 var(--nx-font); letter-spacing: -.02em; margin: 28px 0 10px; }
+  </style>
+</head>
+<body>
+<script src="nx-config.js"></script>
+<script src="nav.js"></script>
+<main id="main-content" class="gm-wrap">
+  <nav class="nx-breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li aria-current="page">Verilog &amp; VHDL Testbench Generator</li>
+    </ol>
+  </nav>
+
+  <section class="gm-hero">
+    <span class="gm-badge">9 Export Targets · Combinational + Sequential Clock Stimulus</span>
+    <h1>Schematic to Verilog, SystemVerilog &amp; VHDL Testbench Generator</h1>
+    <p>Wire any digital logic diagram in GateMeld and inspect synthesizable Verilog, SystemVerilog (<span style="font-family:var(--nx-mono)">always_ff</span>), or VHDL code side-by-side with its auto-generated testbench (<span style="font-family:var(--nx-mono)">_tb.v</span>, <span style="font-family:var(--nx-mono)">_tb.sv</span>, <span style="font-family:var(--nx-mono)">_tb.vhd</span>) — verified directly in Icarus Verilog and GHDL regressions.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <a class="nx-btn primary" id="hdl-open-sim" href="/simulator?tmpl=halfadder">Open Half Adder in Simulator &rarr;</a>
+      <a class="nx-btn" href="/help#export">Read Full Export Documentation</a>
+    </div>
+  </section>
+
+  <section class="gm-panel" aria-label="Interactive HDL and Testbench Preview">
+    <div class="gm-bar">
+      <div class="gm-tabs" role="group" aria-label="Select circuit preset">
+        <button type="button" class="gm-tab active" data-preset="halfadder">Half Adder</button>
+        <button type="button" class="gm-tab" data-preset="counter2bit">2-bit Sync Counter</button>
+        <button type="button" class="gm-tab" data-preset="alu1_demo">1-bit ALU Slice</button>
+      </div>
+      <div class="gm-tabs" role="group" aria-label="Select HDL target">
+        <button type="button" class="gm-tab active" data-lang="verilog">Verilog (.v)</button>
+        <button type="button" class="gm-tab" data-lang="sv">SystemVerilog (.sv)</button>
+        <button type="button" class="gm-tab" data-lang="vhdl">VHDL (.vhd)</button>
+      </div>
+    </div>
+    <div class="gm-split">
+      <div class="gm-code-card">
+        <div class="gm-code-hd"><span id="hdl-mod-name">circuit.v</span><button type="button" class="nx-btn" id="hdl-copy-mod" style="min-height:26px;padding:0 10px;font-size:12px">Copy Module</button></div>
+        <pre id="hdl-mod-pre" class="gm-pre"></pre>
+      </div>
+      <div class="gm-code-card">
+        <div class="gm-code-hd"><span id="hdl-tb-name">circuit_tb.v</span><button type="button" class="nx-btn" id="hdl-copy-tb" style="min-height:26px;padding:0 10px;font-size:12px">Copy Testbench</button></div>
+        <pre id="hdl-tb-pre" class="gm-pre"></pre>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="sec-h">Why GateMeld HDL Export Is Tested to Compile</h2>
+  <div class="gm-grid">
+    <article class="gm-card">
+      <h3>Declared Wires &amp; Clean Identifiers</h3>
+      <p>Multi-word pin labels and bus names are automatically sanitized to legal HDL identifiers, avoiding reserved-keyword collisions and undeclared net warnings.</p>
+    </article>
+    <article class="gm-card">
+      <h3>Exhaustive &amp; Clocked Testbenches</h3>
+      <p>Combinational circuits emit exhaustive binary input loops; sequential circuits emit clock toggles (<span style="font-family:var(--nx-mono)">$dumpfile</span> VCD support included) ready for Icarus Verilog or Verilator.</p>
+    </article>
+    <article class="gm-card">
+      <h3>Boolean Formula &rarr; Schematic &rarr; HDL</h3>
+      <p>Start in our <a href="/boolean-algebra-truth-table">Boolean Expression to Circuit generator</a> or <a href="/kmap">K-Map Solver</a>, wire up extra gates in the simulator, and export tested HDL in seconds.</p>
+    </article>
+  </div>
+</main>
+<footer class="nx-subfoot" aria-label="Footer">
+  <span>GateMeld by Nodexi &middot; HDL &amp; Testbench Export</span>
+  <nav class="nx-subfoot-links">
+    <a href="/simulator">Simulator</a>
+    <a href="/boolean-algebra-truth-table">Boolean Builder</a>
+    <a href="/kmap">K-Map Solver</a>
+    <a href="/logisim-alternative">Logisim Alternative</a>
+    <a href="/circuitverse-alternative">CircuitVerse Alternative</a>
+    <a href="/challenges">Challenges</a>
+    <a href="/privacy">Privacy</a>
+  </nav>
+</footer>
+<script>
+(function () {
+  var EXAMPLES = {
+    halfadder: {
+      tmpl: 'halfadder',
+      label: 'Half Adder',
+      verilog: {
+        modFile: 'half_adder.v',
+        tbFile: 'half_adder_tb.v',
+        mod: 'module circuit (\n  input  wire A,\n  input  wire B,\n  output wire Sum,\n  output wire Carry\n);\n  assign Sum   = (A ^ B);\n  assign Carry = (A & B);\nendmodule',
+        tb: "`timescale 1ns/1ps\nmodule circuit_tb;\n  reg A, B;\n  wire Sum, Carry;\n  integer i;\n  circuit dut (.A(A), .B(B), .Sum(Sum), .Carry(Carry));\n  initial begin\n    $dumpfile(\"circuit.vcd\"); $dumpvars(0, circuit_tb);\n    for (i = 0; i < 4; i = i + 1) begin\n      {A, B} = i[1:0]; #10;\n      $display(\"A=%b B=%b -> Sum=%b Carry=%b\", A, B, Sum, Carry);\n    end\n    $finish;\n  end\nendmodule"
+      },
+      sv: {
+        modFile: 'half_adder.sv',
+        tbFile: 'half_adder_tb.sv',
+        mod: 'module circuit (\n  input  logic A,\n  input  logic B,\n  output logic Sum,\n  output logic Carry\n);\n  assign Sum   = A ^ B;\n  assign Carry = A & B;\nendmodule',
+        tb: '`timescale 1ns/1ps\nmodule circuit_tb;\n  logic A = 0, B = 0, Sum, Carry;\n  circuit dut (.*);\n  initial begin\n    for (int i = 0; i < 4; i++) begin\n      {A, B} = i[1:0]; #10;\n    end\n    $finish;\n  end\nendmodule'
+      },
+      vhdl: {
+        modFile: 'half_adder.vhd',
+        tbFile: 'half_adder_tb.vhd',
+        mod: "library ieee;\nuse ieee.std_logic_1164.all;\nentity circuit is\n  port (A, B : in std_logic; Sum, Carry : out std_logic);\nend entity;\narchitecture rtl of circuit is\nbegin\n  Sum   <= A xor B;\n  Carry <= A and B;\nend architecture;",
+        tb: "library ieee;\nuse ieee.std_logic_1164.all;\nentity circuit_tb is end entity;\narchitecture sim of circuit_tb is\n  signal A, B, Sum, Carry : std_logic := '0';\nbegin\n  dut: entity work.circuit port map (A => A, B => B, Sum => Sum, Carry => Carry);\n  process begin\n    A <= '0'; B <= '0'; wait for 10 ns;\n    A <= '0'; B <= '1'; wait for 10 ns;\n    A <= '1'; B <= '0'; wait for 10 ns;\n    A <= '1'; B <= '1'; wait for 10 ns;\n    wait;\n  end process;\nend architecture;"
+      }
+    },
+    counter2bit: {
+      tmpl: 'counter2bit',
+      label: '2-bit Sync Counter',
+      verilog: {
+        modFile: 'counter2bit.v',
+        tbFile: 'counter2bit_tb.v',
+        mod: 'module circuit (\n  input  wire clk,\n  input  wire En,\n  output reg  Q0 = 1\'b0,\n  output reg  Q1 = 1\'b0\n);\n  always @(posedge clk) begin\n    if (En) begin\n      Q0 <= ~Q0;\n      if (Q0) Q1 <= ~Q1;\n    end\n  end\nendmodule',
+        tb: "`timescale 1ns/1ps\nmodule circuit_tb;\n  reg clk = 0, En = 1;\n  wire Q0, Q1;\n  circuit dut (.clk(clk), .En(En), .Q0(Q0), .Q1(Q1));\n  always #5 clk = ~clk;\n  initial begin\n    $dumpfile(\"counter.vcd\"); $dumpvars(0, circuit_tb);\n    #80 $finish;\n  end\nendmodule"
+      },
+      sv: {
+        modFile: 'counter2bit.sv',
+        tbFile: 'counter2bit_tb.sv',
+        mod: 'module circuit (\n  input  logic clk,\n  input  logic En,\n  output logic Q0,\n  output logic Q1\n);\n  always_ff @(posedge clk) begin\n    if (En) {Q1, Q0} <= {Q1, Q0} + 2\'d1;\n  end\nendmodule',
+        tb: '`timescale 1ns/1ps\nmodule circuit_tb;\n  logic clk = 0, En = 1, Q0, Q1;\n  circuit dut (.*);\n  always #5 clk = ~clk;\n  initial begin #80 $finish; end\nendmodule'
+      },
+      vhdl: {
+        modFile: 'counter2bit.vhd',
+        tbFile: 'counter2bit_tb.vhd',
+        mod: "library ieee;\nuse ieee.std_logic_1164.all;\nentity circuit is\n  port (clk, En : in std_logic; Q0, Q1 : buffer std_logic := '0');\nend entity;\narchitecture rtl of circuit is\nbegin\n  process(clk) begin\n    if rising_edge(clk) and En = '1' then\n      Q0 <= not Q0;\n      if Q0 = '1' then Q1 <= not Q1; end if;\n    end if;\n  end process;\nend architecture;",
+        tb: "library ieee;\nuse ieee.std_logic_1164.all;\nentity circuit_tb is end entity;\narchitecture sim of circuit_tb is\n  signal clk, Q0, Q1 : std_logic := '0';\n  signal En : std_logic := '1';\nbegin\n  dut: entity work.circuit port map (clk => clk, En => En, Q0 => Q0, Q1 => Q1);\n  clk <= not clk after 5 ns;\nend architecture;"
+      }
+    },
+    alu1_demo: {
+      tmpl: 'alu1_demo',
+      label: '1-bit ALU Slice',
+      verilog: {
+        modFile: 'alu1.v',
+        tbFile: 'alu1_tb.v',
+        mod: 'module circuit (\n  input wire A, B, Cin, S0, S1,\n  output wire Y, Cout\n);\n  assign Y = (S1 & S0) ? (A ^ B ^ Cin) : S1 ? (A ^ B) : S0 ? (A | B) : (A & B);\n  assign Cout = (S1 & S0) ? ((A & B) | (Cin & (A ^ B))) : 1\'b0;\nendmodule',
+        tb: '`timescale 1ns/1ps\nmodule circuit_tb;\n  reg A, B, Cin, S0, S1; wire Y, Cout; integer i;\n  circuit dut (.A(A), .B(B), .Cin(Cin), .S0(S0), .S1(S1), .Y(Y), .Cout(Cout));\n  initial begin\n    for (i = 0; i < 32; i = i + 1) begin\n      {S1, S0, Cin, A, B} = i[4:0]; #10;\n    end\n    $finish;\n  end\nendmodule'
+      },
+      sv: {
+        modFile: 'alu1.sv',
+        tbFile: 'alu1_tb.sv',
+        mod: 'module circuit (\n  input logic A, B, Cin, S0, S1,\n  output logic Y, Cout\n);\n  always_comb begin\n    Cout = 1\'b0;\n    unique case ({S1, S0})\n      2\'b00: Y = A & B;\n      2\'b01: Y = A | B;\n      2\'b10: Y = A ^ B;\n      default: {Cout, Y} = A + B + Cin;\n    endcase\n  end\nendmodule',
+        tb: '`timescale 1ns/1ps\nmodule circuit_tb;\n  logic A=0, B=0, Cin=0, S0=0, S1=0, Y, Cout;\n  circuit dut (.*);\n  initial begin\n    for (int i = 0; i < 32; i++) begin\n      {S1, S0, Cin, A, B} = i[4:0]; #10;\n    end\n    $finish;\n  end\nendmodule'
+      },
+      vhdl: {
+        modFile: 'alu1.vhd',
+        tbFile: 'alu1_tb.vhd',
+        mod: "library ieee;\nuse ieee.std_logic_1164.all;\nentity circuit is\n  port (A, B, Cin, S0, S1 : in std_logic; Y, Cout : out std_logic);\nend entity;\narchitecture rtl of circuit is\nbegin\n  Y <= (A and B) when (S1='0' and S0='0') else (A or B) when (S1='0' and S0='1') else (A xor B) when (S1='1' and S0='0') else (A xor B xor Cin);\n  Cout <= ((A and B) or (Cin and (A xor B))) when (S1='1' and S0='1') else '0';\nend architecture;",
+        tb: "library ieee;\nuse ieee.std_logic_1164.all;\nentity circuit_tb is end entity;\narchitecture sim of circuit_tb is\n  signal A, B, Cin, S0, S1, Y, Cout : std_logic := '0';\nbegin\n  dut: entity work.circuit port map (A, B, Cin, S0, S1, Y, Cout);\n  process begin\n    S1 <= '1'; S0 <= '1'; A <= '1'; B <= '1'; Cin <= '0'; wait for 10 ns;\n    Cin <= '1'; wait for 10 ns;\n    wait;\n  end process;\nend architecture;"
+      }
+    }
+  };
+  var preset = 'halfadder', lang = 'verilog';
+  function render() {
+    var ex = EXAMPLES[preset], data = ex[lang];
+    document.getElementById('hdl-mod-name').textContent = data.modFile;
+    document.getElementById('hdl-tb-name').textContent = data.tbFile;
+    document.getElementById('hdl-mod-pre').textContent = data.mod;
+    document.getElementById('hdl-tb-pre').textContent = data.tb;
+    var link = document.getElementById('hdl-open-sim');
+    link.href = '/simulator?tmpl=' + ex.tmpl;
+    link.textContent = 'Open ' + ex.label + ' in Simulator \u2192';
+  }
+  document.querySelectorAll('[data-preset]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      preset = b.dataset.preset;
+      document.querySelectorAll('[data-preset]').forEach(function (x) { x.classList.toggle('active', x === b); });
+      render();
+    });
+  });
+  document.querySelectorAll('[data-lang]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      lang = b.dataset.lang;
+      document.querySelectorAll('[data-lang]').forEach(function (x) { x.classList.toggle('active', x === b); });
+      render();
+    });
+  });
+  function copyText(txt, btn, orig) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () {
+        btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = orig; }, 1400);
+      }).catch(function () {});
+    }
+  }
+  document.getElementById('hdl-copy-mod').addEventListener('click', function () {
+    copyText(document.getElementById('hdl-mod-pre').textContent, this, 'Copy Module');
+  });
+  document.getElementById('hdl-copy-tb').addEventListener('click', function () {
+    copyText(document.getElementById('hdl-tb-pre').textContent, this, 'Copy Testbench');
+  });
+  render();
+})();
+</script>
+<script src="profile.js"></script>
+<script type="module" src="feedback-tab.js"></script>
+</body>
+</html>

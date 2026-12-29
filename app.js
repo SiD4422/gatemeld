@@ -294,7 +294,7 @@ function screenPinHit(e, type) {
 
 mainCanvas.addEventListener('mousedown', e=>{
   if(e.button===1||(e.button===0&&e.altKey)){
-    isPanning=true; mainCanvas.style.cursor='grabbing';
+    isPanning=true; _panClient0=null; mainCanvas.style.cursor='grabbing';
     panStart={x:e.clientX-view.panX, y:e.clientY-view.panY}; return;
   }
   const pos=getPos(e);
@@ -368,7 +368,9 @@ mainCanvas.addEventListener('mousedown', e=>{
   } else {
     selected=null;
     clearMultiSelect();
-    isPanning=true; mainCanvas.style.cursor='grabbing';
+    isPanning=true;
+    _panClient0=(e.button===0&&!e.altKey)?{x:e.clientX,y:e.clientY}:null;
+    mainCanvas.style.cursor=(window.NXUI&&NXUI.selectedChipType)?'crosshair':'grabbing';
     panStart={x:e.clientX-view.panX, y:e.clientY-view.panY};
     simulate();render();updateProps();
   }
@@ -377,6 +379,7 @@ mainCanvas.addEventListener('mousedown', e=>{
 let _toggleOnUp = null; // INPUT id to toggle when the press ends without a drag
 let _didDrag = false; // track if gate actually moved during drag
 let _dragStartPos = null; // world pos where drag started
+let _panClient0 = null; // client pos where empty-canvas press started (for click-to-place palette gate)
 const DRAG_THRESHOLD = 4; // world units before drag activates
 
 mainCanvas.addEventListener('mousemove', e=>{
@@ -405,18 +408,21 @@ mainCanvas.addEventListener('mousemove', e=>{
   }
 });
 
-function endPointer(){
+function endPointer(e){
   if(dragging && _didDrag && window.CodePanel && CodePanel.push) CodePanel.push();   // refresh code/JSON panel once, with the final position
   if(dragging && !_didDrag && _toggleOnUp===dragging.id){
     snapshot(); dragging.value=dragging.value?0:1;
     setStatus(`Input ${dragging.label||('#'+dragging.id)} set to ${dragging.value}`);
     simulate();render();updateProps();renderCircuitTruthTable();
+  } else if(e && isPanning && _panClient0 && Math.hypot(e.clientX-_panClient0.x, e.clientY-_panClient0.y)<5 && window.NXUI && NXUI.selectedChipType && NXUI.placeGateAt){
+    const pos=getPos(e);
+    NXUI.placeGateAt(NXUI.selectedChipType, pos.x, pos.y, !!e.shiftKey);
   }
-  _toggleOnUp=null; dragging=null; isPanning=false; _didDrag=false; _dragStartPos=null;
+  _toggleOnUp=null; dragging=null; isPanning=false; _didDrag=false; _dragStartPos=null; _panClient0=null;
   if(!pendingWire) mainCanvas.style.cursor='';
 }
-mainCanvas.addEventListener('mouseup', endPointer);
-window.addEventListener('mouseup', ()=>{ if(dragging||isPanning) endPointer(); }); // released outside the canvas
+mainCanvas.addEventListener('mouseup', e=>endPointer(e));
+window.addEventListener('mouseup', ()=>{ if(dragging||isPanning) endPointer(null); }); // released outside the canvas
 
 mainCanvas.addEventListener('wheel', e=>{
   e.preventDefault();
@@ -430,7 +436,7 @@ mainCanvas.addEventListener('wheel', e=>{
 },{passive:false});
 
 window.addEventListener('keydown', e=>{
-  if(e.key==='Escape'){ pendingWire=null; mainCanvas.style.cursor=''; render(); }
+  if(e.key==='Escape'){ pendingWire=null; if(window.NXUI&&NXUI.clearChipSelection) NXUI.clearChipSelection(); mainCanvas.style.cursor=''; render(); }
   if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!e.shiftKey){ e.preventDefault();undo(); }
   if((e.ctrlKey||e.metaKey)&&(e.key==='y'||(e.shiftKey&&e.key==='z'))){ e.preventDefault();redo(); }
   if((e.key==='Delete'||e.key==='Backspace')&&selected&&document.activeElement===document.body) deleteSelected();

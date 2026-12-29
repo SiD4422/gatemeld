@@ -89,8 +89,12 @@ checks++;
   const idx = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const nav = fs.readFileSync(path.join(root, 'nav.js'), 'utf8');
   const reachable = new Set(['index.html']);
-  for (const m of idx.matchAll(/\bhref="([^"#?]+\.html)"/g)) reachable.add(m[1].replace(/^\//, ''));
-  for (const m of nav.matchAll(/['"]\/?([a-z0-9_-]+\.html)['"]/gi)) reachable.add(m[1]);
+  for (const m of idx.matchAll(/\bhref="([^"#?]+)(?:[#?][^"]*)?"/g)) {
+    const ref = m[1].replace(/^\//, '');
+    if (ref.endsWith('.html')) reachable.add(ref);
+    else if (/^[a-z0-9_-]+$/i.test(ref)) reachable.add(ref + '.html');
+  }
+  for (const m of nav.matchAll(/['"]\/([a-z0-9_-]+)(?:\.html)?['"]/gi)) reachable.add(m[1] + '.html');
   for (const p of cfg.pages) if (!reachable.has(p.file)) bad(`${p.file}: orphan indexable page (not linked from index.html or nav.js)`);
 }
 checks++;

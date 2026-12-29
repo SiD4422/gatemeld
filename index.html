@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <script>
-(function(){try{var s=location.search||'',h=location.hash||'',p=new URLSearchParams(s);if(p.has('tmpl')||p.has('circuit')||p.has('embed')||h.indexOf('#circuit=')===0){location.replace('simulator.html'+s+h);}}catch(_){}})();
+(function(){try{var s=location.search||'',h=location.hash||'',p=new URLSearchParams(s);if(p.has('tmpl')||p.has('circuit')||p.has('expr')||p.has('embed')||h.indexOf('#circuit=')===0){location.replace('simulator.html'+s+h);}}catch(_){}})();
 </script>
 <title>GateMeld by Nodexi — Digital Logic Simulator &amp; Lab</title>
 <meta name="description" content="Free online &amp; offline logic gate simulator by Nodexi. Build custom ICs, multi-bit buses &amp; flip-flops, solve 40 challenges, and export Verilog/VHDL/C."/>
@@ -165,7 +165,7 @@
           </p>
 
           <div class="hl-cta-row">
-            <a href="simulator.html" class="hl-btn-primary">
+            <a href="/simulator" class="hl-btn-primary">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
               <span>Open Simulator</span>
               <span aria-hidden="true">&rarr;</span>
@@ -476,25 +476,25 @@
     </div>
 
     <div class="hl-cap-grid">
-      <a href="simulator.html" class="hl-cap-card">
+      <a href="/simulator" class="hl-cap-card">
         <div class="hl-cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg></div>
         <h3>Visual Design</h3>
         <p>Wire IEEE logic gates, SR/D/JK/T flip-flops, 4/8/16-bit buses, and packaged Custom ICs cleanly on canvas.</p>
         <span class="hl-cap-link">Open Simulator &rarr;</span>
       </a>
-      <a href="kmap.html" class="hl-cap-card">
+      <a href="/kmap" class="hl-cap-card">
         <div class="hl-cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></div>
         <h3>K-Map &amp; Waveforms</h3>
         <p>Solve 2–5 variable SOP/POS Karnaugh Maps with Quine-McCluskey and inspect multi-channel clock waveforms.</p>
         <span class="hl-cap-link">Open K-Map Solver &rarr;</span>
       </a>
-      <a href="help.html#export" class="hl-cap-card">
+      <a href="/help#export" class="hl-cap-card">
         <div class="hl-cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
         <h3>HDL &amp; Testbenches</h3>
         <p>Generate Verilog (+ <code>_tb.v</code>), SystemVerilog, VHDL, Arduino, C, C++, Python, and JavaScript in one click.</p>
         <span class="hl-cap-link">Read Export Guide &rarr;</span>
       </a>
-      <a href="learn.html" class="hl-cap-card">
+      <a href="/learn" class="hl-cap-card">
         <div class="hl-cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
         <h3>Learn &amp; Gallery</h3>
         <p>Explore 15 pre-built adders, MUXes, counters, and step-by-step tutorials that launch live inside GateMeld.</p>
@@ -521,11 +521,11 @@
         </ul>
 
         <div class="hl-cta-row" style="margin-top:0">
-          <a href="challenges.html" class="hl-btn-primary" style="display:inline-flex">
+          <a href="/challenges" class="hl-btn-primary" style="display:inline-flex">
             <span>Browse 40 Challenges</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
-          <a href="challenges.html#half-adder" class="hl-btn-secondary" style="display:inline-flex">
+          <a href="/challenges#half-adder" class="hl-btn-secondary" style="display:inline-flex">
             <span>Try #1: Half Adder &rarr;</span>
           </a>
         </div>
@@ -626,12 +626,31 @@
       </article>
       <article class="nx-aeo-card">
         <h3>Can I verify a K-Map directly in a challenge?</h3>
-        <p>Solve any 2–5 variable Boolean table in the <a href="kmap.html" style="color:var(--nx-accent)">K-Map Solver</a>, then click <strong>Export to Canvas</strong> or <strong>Grade in Challenges</strong> for live truth-table grading.</p>
+        <p>Solve any 2–5 variable Boolean table in the <a href="/kmap" style="color:var(--nx-accent)">K-Map Solver</a>, then click <strong>Export to Canvas</strong> or <strong>Grade in Challenges</strong> for live truth-table grading.</p>
       </article>
       <article class="nx-aeo-card">
         <h3>Need analog SPICE (RLC, Op-Amps, MOSFETs)?</h3>
         <p>GateMeld focuses purely on digital logic and HDL. For analog circuits, Nodexi maintains <a href="https://nodesimapp.com" target="_blank" rel="noopener noreferrer" style="color:var(--nx-accent)">NodeSim (nodesimapp.com)</a>.</p>
       </article>
+    </div>
+
+    <div class="nx-aeo-grid" style="margin-top:16px">
+      <a href="/logisim-alternative" class="nx-aeo-card" style="display:block">
+        <h3>Logisim Alternative (No Java) &rarr;</h3>
+        <p>Compare browser + offline PWA logic simulation, Custom ICs, buses, and automated challenge grading against Logisim and Logisim-Evolution.</p>
+      </a>
+      <a href="/circuitverse-alternative" class="nx-aeo-card" style="display:block">
+        <h3>Offline CircuitVerse &amp; Logic.ly Alternative &rarr;</h3>
+        <p>Zero forced sign-up, zero commercial license fees, integrated 2–5 var K-Map solver, and classroom custom challenge links.</p>
+      </a>
+      <a href="/verilog-testbench-generator" class="nx-aeo-card" style="display:block">
+        <h3>Verilog, SV &amp; VHDL Testbench Generator &rarr;</h3>
+        <p>Compile schematics directly into synthesizable HDL modules and runnable <code>_tb.v</code>, <code>_tb.sv</code>, and <code>_tb.vhd</code> testbenches.</p>
+      </a>
+      <a href="/boolean-algebra-truth-table" class="nx-aeo-card" style="display:block">
+        <h3>Boolean Expression to Circuit Generator &rarr;</h3>
+        <p>Enter expressions like <code>A'B + AB'</code>, preview truth tables live, and launch wired schematics straight into the simulator.</p>
+      </a>
     </div>
   </section>
 
@@ -652,7 +671,7 @@
           </div>
         </div>
         <div class="hl-cta-actions">
-          <a href="simulator.html" class="hl-cta-btn-white">
+          <a href="/simulator" class="hl-cta-btn-white">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="#2563EB" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             <span>Open Simulator</span>
             <span aria-hidden="true">&rarr;</span>
@@ -678,18 +697,22 @@
     <span>GateMeld <small style="font-weight:500;color:var(--nx-text-3)">by Nodexi</small></span>
   </div>
   <nav class="nx-home-foot-links" aria-label="Site directory">
-    <a href="simulator.html">Simulator</a>
-    <a href="challenges.html">Challenges</a>
-    <a href="leaderboard.html">Leaderboard</a>
-    <a href="learn.html">Learn</a>
-    <a href="gallery.html">Gallery</a>
-    <a href="kmap.html">K-Map</a>
-    <a href="about.html">About</a>
-    <a href="help.html">Guide</a>
-    <a href="feedback.html">Feedback</a>
-    <a href="developer.html">Developers</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="terms.html">Terms</a>
+    <a href="/simulator">Simulator</a>
+    <a href="/challenges">Challenges</a>
+    <a href="/leaderboard">Leaderboard</a>
+    <a href="/learn">Learn</a>
+    <a href="/gallery">Gallery</a>
+    <a href="/kmap">K-Map</a>
+    <a href="/boolean-algebra-truth-table">Boolean Builder</a>
+    <a href="/verilog-testbench-generator">HDL Testbenches</a>
+    <a href="/logisim-alternative">Logisim Alternative</a>
+    <a href="/circuitverse-alternative">CircuitVerse Alternative</a>
+    <a href="/about">About</a>
+    <a href="/help">Guide</a>
+    <a href="/feedback">Feedback</a>
+    <a href="/developer">Developers</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
     <a href="/llms.txt">LLMs.txt</a>
     <a href="https://nodesimapp.com" target="_blank" rel="noopener noreferrer">NodeSim (Analog)</a>
   </nav>
@@ -727,7 +750,7 @@
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <button type="button" id="pwa-install-btn" class="hl-btn-primary" style="flex:1">Install Offline App</button>
-      <a href="simulator.html" class="hl-btn-secondary" style="flex:1">Open Studio Now &rarr;</a>
+      <a href="/simulator" class="hl-btn-secondary" style="flex:1">Open Studio Now &rarr;</a>
     </div>
   </div>
 </div>
@@ -786,8 +809,8 @@
           <div class="hl-code-foot">Full Studio exports Verilog/SV/VHDL testbenches (_tb), Arduino, C, JS &amp; JSON.</div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a id="sim-launch-link" href="simulator.html?tmpl=halfadder" class="hl-btn-primary" style="flex:1;white-space:nowrap;padding:12px 16px">Open Simulator &rarr;</a>
-          <a id="sim-challenge-link" href="challenges.html#half-adder" class="hl-btn-secondary" style="flex:1;white-space:nowrap;padding:12px 16px">Solve Challenge &rarr;</a>
+          <a id="sim-launch-link" href="/simulator?tmpl=halfadder" class="hl-btn-primary" style="flex:1;white-space:nowrap;padding:12px 16px">Open Simulator &rarr;</a>
+          <a id="sim-challenge-link" href="/challenges#half-adder" class="hl-btn-secondary" style="flex:1;white-space:nowrap;padding:12px 16px">Solve Challenge &rarr;</a>
         </div>
       </div>
     </div>
@@ -872,9 +895,9 @@
   };
 
   var presetMeta = {
-    half_adder: { sim: 'simulator.html?tmpl=halfadder', chal: 'challenges.html#half-adder' },
-    mux_2to1:   { sim: 'simulator.html?tmpl=mux', chal: 'challenges.html#mux2-nand' },
-    adder_4bit: { sim: 'simulator.html?tmpl=fulladder', chal: 'challenges.html#rca4' }
+    half_adder: { sim: '/simulator?tmpl=halfadder', chal: '/challenges#half-adder' },
+    mux_2to1:   { sim: '/simulator?tmpl=mux', chal: '/challenges#mux2-nand' },
+    adder_4bit: { sim: '/simulator?tmpl=fulladder', chal: '/challenges#rca4' }
   };
 
   function renderLogic() {
@@ -997,14 +1020,14 @@
   }
 
   var searchItems = [
-    { title: 'Open GateMeld Logic Simulator Studio', tag: 'Simulator', href: 'simulator.html' },
-    { title: '40 Digital Logic Circuit Challenges', tag: 'Challenges', href: 'challenges.html' },
-    { title: 'Karnaugh Map (K-Map) Solver (2–5 Vars)', tag: 'K-Map', href: 'kmap.html' },
-    { title: 'Digital Logic Tutorial (Gates, Flip-Flops)', tag: 'Learn', href: 'learn.html' },
-    { title: '15 Pre-Built Circuit Examples', tag: 'Gallery', href: 'gallery.html' },
-    { title: 'Global Challenge Leaderboard', tag: 'Rankings', href: 'leaderboard.html' },
-    { title: 'User Guide, Shortcuts & HDL Exports', tag: 'Guide', href: 'help.html' },
-    { title: 'Send Feedback or Report Bug', tag: 'Support', href: 'feedback.html' }
+    { title: 'Open GateMeld Logic Simulator Studio', tag: 'Simulator', href: '/simulator' },
+    { title: '40 Digital Logic Circuit Challenges', tag: 'Challenges', href: '/challenges' },
+    { title: 'Karnaugh Map (K-Map) Solver (2–5 Vars)', tag: 'K-Map', href: '/kmap' },
+    { title: 'Digital Logic Tutorial (Gates, Flip-Flops)', tag: 'Learn', href: '/learn' },
+    { title: '15 Pre-Built Circuit Examples', tag: 'Gallery', href: '/gallery' },
+    { title: 'Global Challenge Leaderboard', tag: 'Rankings', href: '/leaderboard' },
+    { title: 'User Guide, Shortcuts & HDL Exports', tag: 'Guide', href: '/help' },
+    { title: 'Send Feedback or Report Bug', tag: 'Support', href: '/feedback' }
   ];
 
   function filterSearch(query) {

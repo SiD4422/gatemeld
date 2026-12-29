@@ -3,13 +3,13 @@
 (function () {
   if (document.getElementById('nx-nav')) return;
   var LINKS = [
-    ['Simulator', '/simulator.html', ['/simulator.html', '/simulator']],
-    ['Challenges', '/challenges.html', ['/challenges.html', '/challenges']],
-    ['Leaderboard', '/leaderboard.html', ['/leaderboard.html', '/leaderboard']],
-    ['Learn', '/learn.html', ['/learn.html', '/learn']],
-    ['Gallery', '/gallery.html', ['/gallery.html', '/gallery']],
-    ['K-Map', '/kmap.html', ['/kmap.html', '/kmap']],
-    ['About', '/about.html', ['/about.html', '/about']]
+    ['Simulator', '/simulator', ['/simulator.html', '/simulator']],
+    ['Challenges', '/challenges', ['/challenges.html', '/challenges']],
+    ['Leaderboard', '/leaderboard', ['/leaderboard.html', '/leaderboard']],
+    ['Learn', '/learn', ['/learn.html', '/learn']],
+    ['Gallery', '/gallery', ['/gallery.html', '/gallery']],
+    ['K-Map', '/kmap', ['/kmap.html', '/kmap']],
+    ['About', '/about', ['/about.html', '/about']]
   ];
   var path = location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
   var user = null;
@@ -45,7 +45,7 @@
   var dlSvg = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>';
 
   h.innerHTML =
-    '<a class="nx-brand" href="/index.html" aria-label="GateMeld by Nodexi home">' + brandSvg + '<span>GateMeld</span><small class="nx-by">by Nodexi</small></a>' +
+    '<a class="nx-brand" href="/" aria-label="GateMeld by Nodexi home">' + brandSvg + '<span>GateMeld</span><small class="nx-by">by Nodexi</small></a>' +
     '<div class="nx-links" id="nx-links" role="navigation" aria-label="Primary">' + links + '</div>' +
     '<div class="nx-right">' +
       '<button class="nx-btn" id="nx-install" type="button" aria-label="Install GateMeld as an offline desktop or mobile app" title="Install GateMeld App (Offline PC / Mobile)" hidden>' + dlSvg + '<span>Install App</span></button>' +

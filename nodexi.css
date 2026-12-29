@@ -140,7 +140,16 @@ textarea:focus-visible, [tabindex]:focus-visible { outline: none; box-shadow: va
 #nx-nav .user-pill button { width:28px; height:28px; border-radius:50%; border:0; background:var(--nx-surface-2);
   color:var(--nx-text-2); cursor:pointer; font-size:14px; }
 #nx-nav .user-pill button:hover { background:var(--nx-surface-3); color:var(--nx-text); }
-@media (max-width: 1260px) {
+@media (max-width: 1260px) and (min-width: 961px) {
+  #nx-nav { padding:0 12px; gap:6px; }
+  #nx-nav .nx-brand-name { font-size:15px; }
+  #nx-nav .nx-links { gap:1px; }
+  #nx-nav .nx-link { padding:6px 8px; font-size:13px; }
+  #nx-nav .nx-right { gap:6px; }
+  #nx-nav .nx-cta { padding:6px 10px; font-size:12.5px; }
+  #nx-nav .gx-chip-name { max-width:78px; }
+}
+@media (max-width: 960px) {
   #nx-nav { padding:0 14px; gap:10px; }
   #nx-nav .nx-menu-btn { display:inline-flex; }
   #nx-nav .nx-links { position:absolute; left:0; right:0; top:var(--nx-nav-h); margin:0; padding:10px 14px 14px;

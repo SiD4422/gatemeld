@@ -11,6 +11,10 @@
 - Pre-Built Circuit Gallery (15 Interactive Templates): {{SITE_URL}}/gallery
 - Guide, Keyboard Shortcuts & Troubleshooting FAQ: {{SITE_URL}}/help
 - Global Challenge Leaderboard & Certificates (`/verify`): {{SITE_URL}}/leaderboard
+- Online Logisim Alternative (No Java, Offline PWA): {{SITE_URL}}/logisim-alternative
+- Offline CircuitVerse & Logic.ly Alternative (Zero Sign-up): {{SITE_URL}}/circuitverse-alternative
+- Verilog, SystemVerilog & VHDL Auto Testbench Generator: {{SITE_URL}}/verilog-testbench-generator
+- Boolean Expression to Logic Circuit & Truth Table (`/simulator?expr=`): {{SITE_URL}}/boolean-algebra-truth-table
 - About GateMeld by Nodexi & Simulator Comparison: {{SITE_URL}}/about
 - Architecture & Contributors: {{SITE_URL}}/developer
 - Visitor Feedback Thread: {{SITE_URL}}/feedback
