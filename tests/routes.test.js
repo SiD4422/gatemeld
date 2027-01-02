@@ -98,4 +98,19 @@ test('all indexable pages meet SEO/AEO/GEO/AIO/SXO structural quality gates', ()
   assert(idx.includes('href="landing.css"') && !idx.includes('tailwindcss.com'), 'index.html must use static landing.css without third-party Tailwind CDN');
 });
 
+test('landing hero exposes quick interactive tool paths and graceful offline-safe community stats keepalive', () => {
+  const idx = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  for (const href of ['/challenges', '/kmap', '/boolean-algebra-truth-table', '/simulator', '/leaderboard']) {
+    assert(idx.includes(`href="${href}"`), `index.html missing quick-launch or stat link ${href}`);
+  }
+  assert(idx.includes('data-preset-launch="adder_4bit"'), 'index.html missing above-the-fold 4-bit adder launcher');
+  assert(idx.includes('/rest/v1/rpc/get_leaderboard'), 'index.html missing non-blocking Supabase keepalive read');
+  assert(idx.includes('navigator.onLine === false'), 'index.html community pulse must remain offline-safe');
+
+  const keepaliveWf = path.join(root, '.github/workflows/supabase-keepalive.yml');
+  assert(fs.existsSync(keepaliveWf), 'missing .github/workflows/supabase-keepalive.yml');
+  const wf = fs.readFileSync(keepaliveWf, 'utf8');
+  assert(wf.includes('https://gatemeld.com/nx-config.js') && wf.includes('/rest/v1/rpc/get_leaderboard'));
+});
+
 console.log(`routes & seo tests: ${passed} passed`);

@@ -1,0 +1,46 @@
+name: Supabase Keepalive
+
+on:
+  schedule:
+    # Run every 3 days to prevent Free-tier 7-day inactivity pause on gatemeld-production
+    - cron: '17 6 */3 * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping-leaderboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ping GateMeld public Supabase RPC
+        run: |
+          node <<'EOF'
+          (async () => {
+            const cfgRes = await fetch('https://gatemeld.com/nx-config.js');
+            if (!cfgRes.ok) throw new Error('nx-config.js HTTP ' + cfgRes.status);
+            const cfgText = await cfgRes.text();
+            const m = /window\.NX_CONFIG\s*=\s*(\{[\s\S]*?\});/.exec(cfgText);
+            if (!m) throw new Error('NX_CONFIG block missing');
+            const cfg = JSON.parse(m[1]);
+            if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
+              console.log('Cloud accounts not configured on gatemeld.com; skipping ping.');
+              return;
+            }
+            const res = await fetch(cfg.supabaseUrl.replace(/\/+$/, '') + '/rest/v1/rpc/get_leaderboard', {
+              method: 'POST',
+              headers: {
+                apikey: cfg.supabaseAnonKey,
+                authorization: 'Bearer ' + cfg.supabaseAnonKey,
+                'content-type': 'application/json',
+              },
+              body: '{}',
+            });
+            if (!res.ok) throw new Error('get_leaderboard RPC HTTP ' + res.status);
+            const rows = await res.json();
+            console.log('Keepalive OK: HTTP ' + res.status + ' (' + (Array.isArray(rows) ? rows.length : 0) + ' rows)');
+          })().catch((err) => {
+            console.error(err && err.message ? err.message : err);
+            process.exit(1);
+          });
+          EOF

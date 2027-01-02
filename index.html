@@ -177,6 +177,13 @@
             </button>
           </div>
 
+          <nav class="hl-quick-links" aria-label="Quick interactive tools">
+            <a href="/challenges" class="hl-quick-pill">40 Challenges <span aria-hidden="true">&rarr;</span></a>
+            <a href="/kmap" class="hl-quick-pill">K-Map Solver <span aria-hidden="true">&rarr;</span></a>
+            <a href="/boolean-algebra-truth-table" class="hl-quick-pill">Truth Table &rarr; Circuit</a>
+            <button type="button" class="hl-quick-pill hl-quick-pill-accent" data-preset-launch="adder_4bit">Preview 4-Bit Adder</button>
+          </nav>
+
           <div class="hl-mini-feats">
             <div class="hl-mini-feat">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
@@ -425,6 +432,7 @@
           </svg>
 
           <div class="hl-pill-bar" role="group" aria-label="Interactive Half Adder controls">
+            <span class="hl-live-tag"><span class="hl-live-dot" aria-hidden="true"></span>Live</span>
             <button type="button" id="ctrl-btn-a" class="hl-pin-btn hi">Input A: 1</button>
             <button type="button" id="ctrl-btn-b" class="hl-pin-btn lo">Input B: 0</button>
             <span class="hl-pill-sep" aria-hidden="true"></span>
@@ -444,22 +452,22 @@
   <!-- 2. FLOATING STATS BAR -->
   <section id="stats" class="hl-stats-wrap" aria-label="Platform highlights">
     <div class="hl-stats-card">
-      <div class="hl-stat">
+      <a href="/challenges" class="hl-stat">
         <div class="hl-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-        <div><div class="hl-stat-val">40</div><div class="hl-stat-lbl">Digital Challenges</div></div>
-      </div>
-      <div class="hl-stat">
+        <div><div class="hl-stat-val">40</div><div id="stat-chal-lbl" class="hl-stat-lbl">Digital Challenges</div></div>
+      </a>
+      <a href="/simulator" class="hl-stat">
         <div class="hl-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></div>
         <div><div class="hl-stat-val">46+</div><div class="hl-stat-lbl">Components &amp; Buses</div></div>
-      </div>
-      <div class="hl-stat">
+      </a>
+      <a href="/verilog-testbench-generator" class="hl-stat">
         <div class="hl-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
         <div><div class="hl-stat-val">9+</div><div class="hl-stat-lbl">Code Export Formats</div></div>
-      </div>
-      <div class="hl-stat">
+      </a>
+      <a href="/leaderboard" class="hl-stat">
         <div class="hl-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></div>
-        <div><div class="hl-stat-val">Free</div><div class="hl-stat-lbl">For Everyone</div></div>
-      </div>
+        <div><div class="hl-stat-val">Free</div><div id="stat-lb-lbl" class="hl-stat-lbl">For Everyone</div></div>
+      </a>
     </div>
   </section>
 
@@ -1081,13 +1089,46 @@
     document.getElementById('sim-btn-b').addEventListener('click', function () { toggleHeroPin('B'); });
     document.getElementById('sim-btn-sel').addEventListener('click', function () { toggleHeroPin('SEL'); });
 
-    document.querySelectorAll('#sim-modal [data-preset], .deck-card[data-preset]').forEach(function (btn) {
+    document.querySelectorAll('#sim-modal [data-preset], .deck-card[data-preset], [data-preset-launch]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        state.simPreset = btn.dataset.preset;
+        state.simPreset = btn.dataset.preset || btn.dataset.presetLaunch;
         renderSimModal();
         openModal('sim-modal');
       });
     });
+
+    (function syncCommunityPulse() {
+      var cfg = window.NX_CONFIG;
+      if (!cfg || !cfg.supabaseUrl || !cfg.supabaseAnonKey) return;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+      if (typeof fetch !== 'function') return;
+      var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 2800) : null;
+      fetch(cfg.supabaseUrl.replace(/\/+$/, '') + '/rest/v1/rpc/get_leaderboard', {
+        method: 'POST',
+        headers: {
+          'apikey': cfg.supabaseAnonKey,
+          'authorization': 'Bearer ' + cfg.supabaseAnonKey,
+          'content-type': 'application/json'
+        },
+        body: '{}',
+        signal: ctrl ? ctrl.signal : undefined
+      })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (rows) {
+          if (!Array.isArray(rows) || !rows.length) return;
+          var best = rows.reduce(function (m, row) {
+            var v = Number(row && row.solved_count) || 0;
+            return v > m ? v : m;
+          }, 0);
+          var lbl = document.getElementById('stat-chal-lbl');
+          if (lbl && best > 0) lbl.textContent = 'Challenges \u00B7 Top: ' + best + '/40';
+          var lbLbl = document.getElementById('stat-lb-lbl');
+          if (lbLbl) lbLbl.textContent = rows.length + ' Ranked Builder' + (rows.length === 1 ? '' : 's');
+        })
+        .catch(function () {})
+        .finally(function () { if (timer) clearTimeout(timer); });
+    })();
     document.querySelectorAll('#sim-modal [data-lang]').forEach(function (btn) {
       btn.addEventListener('click', function () { state.codeLang = btn.dataset.lang; renderSimModal(); });
     });
